@@ -343,10 +343,29 @@
     i.value = decodeURIComponent(m[1]);
     return true;
   }
-  function recalcular(intentos) {
+  // El tema arma el Total con LS.data.cart.total, que se completa recién cuando terminó de cargar.
+  // Si se recalcula antes, el Total queda solo con el envío (pasó en vivo el 29/11 17:44, se volvió atrás).
+  // Por eso se espera a que la página esté completa y ese dato tenga el monto, y después se controla.
+  function temaListo() {
     var L = window.LS;
-    if (L && typeof L.calculateShippingOnCart === 'function' && conCodigoPostal()) {
-      try { L.calculateShippingOnCart(); } catch (e) {}
+    return d.readyState === 'complete' && L && typeof L.calculateShippingOnCart === 'function' &&
+      L.data && L.data.cart && L.data.cart.total > 0;
+  }
+  function totalMostrado() {
+    var t = d.querySelector('.js-cart-total');
+    var m = t && (t.textContent || '').replace(/\s/g, '').match(/\$([\d.]+)(,(\d{1,2}))?/);
+    return m ? +m[1].replace(/\./g, '') + (m[3] ? +('0.' + m[3]) : 0) : 0;
+  }
+  function recalcular(intentos) {
+    if (temaListo() && conCodigoPostal()) {
+      setTimeout(function () {
+        try { window.LS.calculateShippingOnCart(); } catch (e) {}
+        // Control: el Total nunca puede ser menor que los productos.
+        setTimeout(function () {
+          var prod = window.LS.data.cart.total / 100, tot = totalMostrado();
+          if (tot && tot + 1 < prod) { try { window.LS.calculateShippingOnCart(); } catch (e) {} }
+        }, 5000);
+      }, 1200);
       return;
     }
     if (intentos > 0) setTimeout(function () { recalcular(intentos - 1); }, 500);
@@ -363,7 +382,7 @@
       if (!n || n.exp !== g.expiresAt || n.firma !== f) {
         sessionStorage.removeItem(CACHE);
         sessionStorage.removeItem(NOTA);
-        recalcular(20);
+        recalcular(40);
         return;
       }
     }
