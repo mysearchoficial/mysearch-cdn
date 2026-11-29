@@ -3,7 +3,9 @@
    "Agregar al carrito" carga los productos por separado (3 localizadores, 1 tarjeta y 2 Key Tag negros)
    y lleva al carrito. El precio del kit sale de dos descuentos: el 3x2 de Wigy en localizadores y la
    promoción de Tiendanube "Black Friday kit" ($39.510 fijos solo sobre la "Tarjeta Localizadora MySearch (Kit Black Friday)", carrito desde $173.500).
-   Se muestra solo del 25/11/2026 al 01/12/2026 00:00 (hora Argentina).
+   Se muestra desde el 25/11/2026 y NO se apaga sola (decisión de Matías, 29/11): se apaga a mano con window.msBF = 0
+   en el sello. Ojo: el precio depende de la promoción «Black Friday kit» de Tiendanube; si esa promo vence o se
+   desactiva con el kit todavía visible, el carrito no aplica el descuento.
    Para verlo fuera de fecha: ?msbf=1 en la URL de la ficha (queda guardado en ese navegador; ?msbf=0 lo apaga). */
 !function () {
   var d = document, H = d.documentElement, IDS = ['334471967', '375874883'];
@@ -16,7 +18,7 @@
   var forzado = false;
   try { forzado = localStorage.getItem('msbf') === '1'; } catch (e) {}
   var ahora = Date.now();
-  if (!forzado && (ahora < DESDE || ahora >= HASTA)) return;
+  if (!forzado && (ahora < DESDE || window.msBF === 0 || window.msBF === false)) return;
   if (!IDS.some(function (id) { return d.querySelector('[data-store^="product-image-' + id + '"]'); })) return;
   var esTarjeta = !!d.querySelector('[data-store^="product-image-375874883"]');
 
@@ -66,7 +68,7 @@
     '<div class="mbf-band"><b>KIT BLACK FRIDAY</b><span><em>3 CUOTAS SIN INTERÉS</em><em>ENVÍO GRATIS</em></span></div>' +
     '<div class="mbf-in"><i class="mbf-rd"></i><div class="mbf-l">' +
     '<p>3 localizadores<br>+ 1 tarjeta<br>+ 2 Key Tag</p>' +
-    '<small>Solo válido hasta el 30/11</small>' +
+    (ahora < HASTA ? '<small>Solo válido hasta el 30/11</small>' : '') +
     '<div class="mbf-th"><i style="background-image:url(' + IMG_LOC3 + ')"></i><b>+</b><i style="background-image:url(' + IMG_TARJ + ')"></i><b>+</b><i><span style="left:-6px"></span><span style="left:9px"></span></i></div>' +
     '</div><div class="mbf-r">' +
     '<small>por transferencia</small><strong>$120.636</strong><s>$134.040 con tarjeta</s>' +

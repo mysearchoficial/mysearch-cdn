@@ -1,14 +1,17 @@
 /* My Search · Black Friday: barra negra con cuenta regresiva arriba de todo.
    Va dentro del encabezado fijo del tema, así que acompaña al bajar (celular y computadora).
-   Mientras está, se oculta la barra de anuncios (slot before_main_content de NubeSDK, 53px). Termina el martes 01/12/2026 a las 00:00 (hora Argentina)
-   y a esa hora se saca sola y vuelve la barra de anuncios. Para probar fuera de fecha: ?msbt=1 */
+   Mientras está, se oculta la barra de anuncios (slot before_main_content de NubeSDK, 53px).
+   NO se apaga sola (decisión de Matías, 29/11): se apaga a mano con window.msBF = 0 en el sello, antes de la línea de ms.js.
+   Pasado el 01/12/2026 00:00 deja de mostrar la cuenta regresiva y queda «BLACK FRIDAY · Ver el kit · 42% OFF» hasta que se apague.
+   Para probar antes de fecha: ?msbt=1 */
 !function () {
   var d = document, html = d.documentElement;
   var INI = new Date('2026-11-25T00:00:00-03:00').getTime();
   var FIN = new Date('2026-12-01T00:00:00-03:00').getTime();
   var forzar = /[?&]msbt=1/.test(location.search);
   var ahora = Date.now();
-  if (!forzar && (ahora < INI || ahora >= FIN)) return;
+  if (window.msBF === 0 || window.msBF === false) return;
+  if (!forzar && ahora < INI) return;
   if (d.getElementById('msbt')) return;
 
   var LOC = '/productos/localizador-mysearch/';
@@ -25,6 +28,7 @@
     '#msbt .b{background:#1c1d21;border:1px solid #3a3d44;border-radius:5px;padding:3px 7px;font-size:16px;font-weight:800;min-width:44px;text-align:center;font-variant-numeric:tabular-nums;color:#fff;line-height:1.3}' +
     '#msbt .b small{font-size:10px;color:#9aa0ab;font-weight:600;margin-left:2px}' +
     '#msbt .cta{color:#fff;font-weight:700;font-size:13px;border-bottom:1px solid #E3262F;padding-bottom:1px;white-space:nowrap}' +
+    '#msbt.fin .l,#msbt.fin .c{display:none!important}#msbt.fin .cta{display:inline!important}' +
     '@media(max-width:767px){#msbt{height:46px;gap:8px;padding:0 10px}#msbt .l,#msbt .cta{display:none}#msbt .t{font-size:11px;padding:4px 7px}#msbt .b{min-width:0;font-size:14px;padding:3px 5px}#msbt .c{gap:4px}}' +
     '@media(max-width:340px){#msbt .t{font-size:10px;padding:3px 5px}#msbt .b{font-size:13px;padding:2px 4px}#msbt .b small{font-size:9px}}';
 
@@ -57,7 +61,7 @@
   var celdas, timer;
   function tick() {
     var r = FIN - Date.now();
-    if (r <= 0 && !forzar) { sacar(); return; }
+    if (r <= 0 && !forzar) { bar.classList.add('fin'); clearInterval(timer); return; }
     r = Math.max(0, r);
     var s = Math.floor(r / 1e3), D = Math.floor(s / 86400), H = Math.floor(s % 86400 / 3600), M = Math.floor(s % 3600 / 60), S = s % 60;
     celdas = celdas || bar.querySelectorAll('[data-u]');
