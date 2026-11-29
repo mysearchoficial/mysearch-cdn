@@ -206,7 +206,8 @@
    Si algo falla, va a /comprar/ como antes.
    También reemplaza, en el carrito, la barra de Wigy "Envío gratis / 3 Cuotas sin intereses" (169380):
    Wigy la calcula mal cuando hay un pack (kit nativo) y el carrito cambia sin recargar (resta dos veces
-   el descuento del pack), y sus etiquetas se pisaban. La nuestra usa el Total real del carrito,
+   el descuento del pack), y sus etiquetas se pisaban. La nuestra usa el Total real del carrito
+   (sin el envío para la meta de envío gratis, desde el 29/11),
    con las mismas metas ($95.000 envío gratis, $120.000 tres cuotas) y etiquetas alineadas a su marca. */
 !function () {
   var d = document, META_ENVIO = 95000, META_CUOTAS = 120000;
@@ -233,6 +234,21 @@
   }
   function plata(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
   var POS_ENVIO = (META_ENVIO / META_CUOTAS * 100).toFixed(2);
+  // Costo de envío que está sumando el Total (0 si es gratis o no se calculó). El envío gratis se gana
+  // con el monto de los productos, así que la barra lo descuenta; transf-carrito.js también lo usa.
+  function envioDe(tot) {
+    var modal = tot.closest('#modal-cart');
+    var els = [].filter.call(d.querySelectorAll('#shipping-cost, .js-shipping-cost'), function (e) {
+      return !!e.closest('#modal-cart') === !!modal && (!modal || modal.contains(e));
+    });
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].offsetParent === null) continue;
+      var v = num(els[i].textContent);
+      if (v) return v;
+    }
+    return 0;
+  }
+  window.msEnvioCarrito = envioDe;
 
   function metas() {
     [].forEach.call(d.querySelectorAll('.js-cart-total'), function (tot) {
@@ -248,12 +264,13 @@
           '<div class="mm-lab"><span style="left:' + POS_ENVIO + '%"><b>Envío gratis</b>' + plata(META_ENVIO) + '</span><span style="left:100%"><b>3 Cuotas sin intereses</b>' + plata(META_CUOTAS) + '</span></div>';
         caja.insertBefore(el, fila);
       }
-      var t = total >= META_CUOTAS ? '¡<b>3 Cuotas sin intereses</b> desbloqueado! 🎉'
-        : total >= META_ENVIO ? 'Te faltan <b>' + plata(META_CUOTAS - total) + '</b> para 3 Cuotas sin intereses'
-        : 'Te faltan <b>' + plata(META_ENVIO - total) + '</b> para Envío gratis';
+      var prod = total - envioDe(tot);
+      var t = prod < META_ENVIO ? 'Te faltan <b>' + plata(META_ENVIO - prod) + '</b> para Envío gratis'
+        : total < META_CUOTAS ? 'Te faltan <b>' + plata(META_CUOTAS - total) + '</b> para 3 Cuotas sin intereses'
+        : '¡<b>3 Cuotas sin intereses</b> desbloqueado! 🎉';
       var p = el.querySelector('.mm-t'); if (p.innerHTML !== t) p.innerHTML = t;
-      el.querySelector('.mm-bar i').style.width = Math.min(100, total / META_CUOTAS * 100).toFixed(1) + '%';
-      el.querySelector('.mm-dot.e').classList.toggle('ok', total >= META_ENVIO);
+      el.querySelector('.mm-bar i').style.width = Math.min(100, prod / META_CUOTAS * 100).toFixed(1) + '%';
+      el.querySelector('.mm-dot.e').classList.toggle('ok', prod >= META_ENVIO);
       el.querySelector('.mm-dot.c').classList.toggle('ok', total >= META_CUOTAS);
     });
   }
@@ -299,6 +316,62 @@
       if (!abrir()) location.href = '/comprar/';
     }).catch(function () { location.href = '/comprar/'; });
   };
+}();
+
+/* Envío del carrito siempre al día (desde el 29/11/2026).
+   El tema guarda 30 minutos las opciones de envío que calculó (sessionStorage "shippingData") y, cada
+   vez que se carga una página, las vuelve a mostrar sin fijarse si el carrito cambió. Ejemplo: el
+   cliente calcula el envío con 1 localizador ($11.082,96), suma el pack y el carrito sigue cobrando
+   envío aunque la checkout lo da gratis; o al revés, promete "Gratis" y la checkout cobra el envío.
+   Anotamos para qué carrito se calculó cada envío; si al cargar la página el carrito es otro, borramos
+   lo guardado y le pedimos al tema que recalcule con el mismo código postal. */
+!function () {
+  var d = document, CACHE = 'shippingData', NOTA = 'ms_envio_carrito';
+  function leer(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function anotar(v) { try { sessionStorage.setItem(NOTA, JSON.stringify(v)); } catch (e) {} }
+  function firma() {
+    var c = window.LS && window.LS.cart;
+    if (!c || !c.items) return null;
+    return c.items.map(function (i) { return i.id + ':' + i.quantity; }).sort().join(',') + '|' + c.subtotal;
+  }
+  function conCodigoPostal() {
+    var i = d.querySelector('#cart-shipping-container .js-shipping-input, #shipping-zipcode');
+    if (!i) return false;
+    if (i.value && i.value.trim()) return true;
+    var m = d.cookie.match(/(?:^|;\s*)(?:calculator_zipcode|ns-zipcode)=([^;]+)/);
+    if (!m) return false;
+    i.value = decodeURIComponent(m[1]);
+    return true;
+  }
+  function recalcular(intentos) {
+    var L = window.LS;
+    if (L && typeof L.calculateShippingOnCart === 'function' && conCodigoPostal()) {
+      try { L.calculateShippingOnCart(); } catch (e) {}
+      return;
+    }
+    if (intentos > 0) setTimeout(function () { recalcular(intentos - 1); }, 500);
+  }
+  var revisado = false;
+  function revisar() {
+    var f = firma();
+    if (!f) return;
+    var g = leer(CACHE), n = leer(NOTA);
+    if (!g) { revisado = true; if (n) sessionStorage.removeItem(NOTA); return; }
+    if (!revisado) {
+      revisado = true;
+      // Al cargar la página: si el envío guardado es de otro carrito (o no sabemos de cuál), se recalcula.
+      if (!n || n.exp !== g.expiresAt || n.firma !== f) {
+        sessionStorage.removeItem(CACHE);
+        sessionStorage.removeItem(NOTA);
+        recalcular(20);
+        return;
+      }
+    }
+    // Envío nuevo calculado por el tema: anotamos para qué carrito fue.
+    if (!n || n.exp !== g.expiresAt) anotar({ exp: g.expiresAt, firma: f });
+  }
+  function arrancar() { revisar(); setInterval(revisar, 1000); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arrancar); else arrancar();
 }();
 
 /* ---- kit-bf.js ---- */
@@ -633,7 +706,7 @@
 /* My Search · Línea "O $X con Transferencia" en el carrito (desde el 26/11/2026).
    El tema oculta su línea de precio por transferencia cuando el carrito tiene promociones
    (Kit Black Friday, 3x2 de localizadores). En ese caso agregamos la nuestra, con el Total del
-   carrito menos 10%, y la recalculamos cada vez que cambia el Total. Si la línea del tema está
+   carrito menos 10% de los productos (el envío no tiene descuento), y la recalculamos cada vez que cambia el Total. Si la línea del tema está
    visible, la nuestra no aparece. */
 !function () {
   var d = document, DESC = 0.10;
@@ -653,7 +726,9 @@
       var mia = caja.querySelector('.ms-transf');
       var total = num(tot.textContent);
       if (temaOk || !total || !visible(tot)) { if (mia) mia.remove(); return; }
-      var txt = 'O ' + plata(Math.round(total * (1 - DESC) * 100) / 100) + ' con Transferencia';
+      // El 10% es solo sobre los productos: el envío se cobra entero (igual que la checkout).
+      var envio = typeof window.msEnvioCarrito === 'function' ? window.msEnvioCarrito(tot) : 0;
+      var txt = 'O ' + plata(Math.round(((total - envio) * (1 - DESC) + envio) * 100) / 100) + ' con Transferencia';
       if (!mia) {
         mia = d.createElement('div');
         mia.className = 'ms-transf font-small text-right';

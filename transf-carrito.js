@@ -1,7 +1,7 @@
 /* My Search · Línea "O $X con Transferencia" en el carrito (desde el 26/11/2026).
    El tema oculta su línea de precio por transferencia cuando el carrito tiene promociones
    (Kit Black Friday, 3x2 de localizadores). En ese caso agregamos la nuestra, con el Total del
-   carrito menos 10%, y la recalculamos cada vez que cambia el Total. Si la línea del tema está
+   carrito menos 10% de los productos (el envío no tiene descuento), y la recalculamos cada vez que cambia el Total. Si la línea del tema está
    visible, la nuestra no aparece. */
 !function () {
   var d = document, DESC = 0.10;
@@ -21,7 +21,9 @@
       var mia = caja.querySelector('.ms-transf');
       var total = num(tot.textContent);
       if (temaOk || !total || !visible(tot)) { if (mia) mia.remove(); return; }
-      var txt = 'O ' + plata(Math.round(total * (1 - DESC) * 100) / 100) + ' con Transferencia';
+      // El 10% es solo sobre los productos: el envío se cobra entero (igual que la checkout).
+      var envio = typeof window.msEnvioCarrito === 'function' ? window.msEnvioCarrito(tot) : 0;
+      var txt = 'O ' + plata(Math.round(((total - envio) * (1 - DESC) + envio) * 100) / 100) + ' con Transferencia';
       if (!mia) {
         mia = d.createElement('div');
         mia.className = 'ms-transf font-small text-right';
