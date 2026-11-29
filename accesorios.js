@@ -7,7 +7,7 @@
    el bundle de Wigy, sus checks de arriba, el botón nativo y el bloque de complementarios de Wigy. */
 !function () {
   var d = document, H = d.documentElement;
-  var IMG = 'https://cdn.jsdelivr.net/gh/mysearchoficial/mysearch-cdn@9b5494ef4fa61ab8e10ad48acc3084068cd62c36/img/acc/';
+  var IMG = 'https://cdn.jsdelivr.net/gh/mysearchoficial/mysearch-cdn@9d907284a173b61a90116dd5981011a382d68a72/img/acc/';
   var RTE = 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/';
   var LLEGA = ['¿Cuándo me llega?', 'Si pagás antes de las 13 h (días hábiles), sale ese día por Andreani. Tarda 2 a 3 días hábiles; a la Patagonia, 3 a 5.'];
   var TRAE = ['¿Trae el localizador?', 'No, se compra aparte. Lo podés sumar acá abajo.'];
