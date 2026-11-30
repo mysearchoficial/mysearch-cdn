@@ -62,7 +62,9 @@
     // packs, kit, nota del ahorro y botón. Va con !important porque Wigy pone estilos en línea («order: unset»).
     '.wigy-widget-bundle-cantidad .nube-column:has(> #msbf){display:flex!important;flex-direction:column!important;align-items:stretch!important}' +
     '.nube-column:has(> #msbf) > *{order:0!important}.nube-column:has(> #msbf) > #msbf{order:1!important}' +
-    '.nube-column:has(> #msbf) > .mspk-nt{order:2!important}.nube-column:has(> #msbf) > .wigy-bundle-cantidad-boton{order:3!important}';
+    '.nube-column:has(> #msbf) > .mspk-nt{order:2!important}.nube-column:has(> #msbf) > .wigy-bundle-cantidad-boton{order:3!important}' +
+    // Desde el 30/11 Wigy mete el botón dentro de su propia caja: esa caja va debajo del kit.
+    '.nube-column:has(> #msbf) > .nube-box:has(> .wigy-bundle-cantidad-boton){order:3!important}';
 
   var html = '<div class="mbf" id="msbf" role="radio" tabindex="0">' +
     '<div class="mbf-band"><b>KIT BLACK FRIDAY</b><span><em>3 CUOTAS SIN INTERÉS</em><em>ENVÍO GRATIS</em></span></div>' +

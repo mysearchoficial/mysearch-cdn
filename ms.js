@@ -1,5 +1,21 @@
 /* My Search · ms.js — generado por build.sh, no editar a mano. */
 
+/* ---- wigy-caja.js ---- */
+/* Wigy · caja del botón «Agregar al carrito» (30/11/2026)
+   Wigy empezó a envolver el botón en una caja propia con display:flex en fila. Los bloques que el sello
+   agrega después del botón (nota del ahorro, reseñas, videos, FAQ, ficha técnica) quedaban adentro de esa
+   caja y se veían en columnas angostas, una al lado de la otra. Esto la vuelve una columna. */
+(function () {
+  var d = document;
+  if (d.getElementById('mswc-css')) return;
+  var st = d.createElement('style');
+  st.id = 'mswc-css';
+  st.textContent =
+    '.wigy-widget-bundle-cantidad .nube-box:has(> .wigy-bundle-cantidad-boton){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}' +
+    '.wigy-widget-bundle-cantidad .nube-box:has(> .wigy-bundle-cantidad-boton)>*{width:auto!important;max-width:100%!important;flex:none!important}';
+  (d.head || d.documentElement).appendChild(st);
+})();
+
 /* ---- bf-timer.js ---- */
 /* My Search · Black Friday: barra negra con cuenta regresiva arriba de todo.
    Va dentro del encabezado fijo del tema, así que acompaña al bajar (celular y computadora).
@@ -462,7 +478,9 @@
     // packs, kit, nota del ahorro y botón. Va con !important porque Wigy pone estilos en línea («order: unset»).
     '.wigy-widget-bundle-cantidad .nube-column:has(> #msbf){display:flex!important;flex-direction:column!important;align-items:stretch!important}' +
     '.nube-column:has(> #msbf) > *{order:0!important}.nube-column:has(> #msbf) > #msbf{order:1!important}' +
-    '.nube-column:has(> #msbf) > .mspk-nt{order:2!important}.nube-column:has(> #msbf) > .wigy-bundle-cantidad-boton{order:3!important}';
+    '.nube-column:has(> #msbf) > .mspk-nt{order:2!important}.nube-column:has(> #msbf) > .wigy-bundle-cantidad-boton{order:3!important}' +
+    // Desde el 30/11 Wigy mete el botón dentro de su propia caja: esa caja va debajo del kit.
+    '.nube-column:has(> #msbf) > .nube-box:has(> .wigy-bundle-cantidad-boton){order:3!important}';
 
   var html = '<div class="mbf" id="msbf" role="radio" tabindex="0">' +
     '<div class="mbf-band"><b>KIT BLACK FRIDAY</b><span><em>3 CUOTAS SIN INTERÉS</em><em>ENVÍO GRATIS</em></span></div>' +
