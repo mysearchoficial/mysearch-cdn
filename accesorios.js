@@ -61,7 +61,7 @@
   var css =
     'html.msac #single-product .col>.mb-4~.js-nubesdk-slot,html.msac #product_form>.js-nubesdk-slot,html.msac #product_form>.form-row,' +
     'html.msac #product_form>.js-product-variants,html.msac #product_form>.js-last-product,html.msac #product_form>.text-accent,' +
-    'html.msac .wigy-widget-bundle-complementarios:not(.wigy-widget-bundle-complementarios-cart){display:none!important}' +
+    msW('html.msac .wigy-widget-bundle-complementarios:not(.wigy-widget-bundle-complementarios-cart)') + '{display:none!important}' +
     '.msac-z,.msac-a{font-family:Inter,sans-serif;color:#13294b;text-align:left}' +
     '.msac-a{margin:4px 0 22px}' +
     '.msac-env{display:inline-flex;align-items:center;gap:8px;background:#13294b;color:#fff;border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;margin-bottom:16px}' +

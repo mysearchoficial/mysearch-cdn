@@ -8,7 +8,7 @@
   var st = d.createElement('style');
   st.id = 'mswc-css';
   st.textContent =
-    '.wigy-widget-bundle-cantidad .nube-box:has(> .wigy-bundle-cantidad-boton){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}' +
-    '.wigy-widget-bundle-cantidad .nube-box:has(> .wigy-bundle-cantidad-boton)>*{width:auto!important;max-width:100%!important;flex:none!important}';
+    msW('.wigy-widget-bundle-cantidad .nube-box:has(> .wigy-bundle-cantidad-boton)') + '{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}' +
+    msW('.wigy-widget-bundle-cantidad .nube-box:has(> .wigy-bundle-cantidad-boton)>*') + '{width:auto!important;max-width:100%!important;flex:none!important}';
   (d.head || d.documentElement).appendChild(st);
 })();

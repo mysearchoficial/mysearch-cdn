@@ -11,7 +11,7 @@
   if (!esLoc && !esTarj) return;
 
   var css =
-    'html:not(.msbf-on) .wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton[data-ms-tot]::after{content:" · " attr(data-ms-tot)!important}' +
+    msW('html:not(.msbf-on) .wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton[data-ms-tot]::after') + '{content:" · " attr(data-ms-tot)!important}' +
     '#msl-bar{display:none!important}#msbar{display:none}' +
     '@media(max-width:767px){' +
     '#msbar{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#faf8f3;border-top:2px solid #13294b;box-shadow:0 -6px 20px rgba(19,41,75,.08);font-family:Inter,sans-serif;box-sizing:border-box}' +
@@ -32,7 +32,7 @@
   bar.innerHTML = '<div><small></small><b></b></div><a href="#" role="button">Agregar al carrito</a>';
   var sm = bar.querySelector('small'), pr = bar.querySelector('b');
 
-  function principal() { return d.querySelector('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton'); }
+  function principal() { return d.querySelector(msW('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton')); }
   function os() {
     var v = [].map.call(d.querySelectorAll('select[name^="dc_dim_334471967"]'), function (s) { return s.value === 'iOS' ? 'iPhone' : 'Android'; });
     if (!v.length) return '';
@@ -43,10 +43,10 @@
   // Complementarios tildados en el pack: precio y nombre corto ("cargador").
   function extras(card) {
     var tot = 0, nombres = [];
-    [].forEach.call(card.querySelectorAll('.wigy-complementary-check.wigy-checked'), function (ck) {
-      var w = ck.closest('.wigy-complementary-product') || ck.parentNode;
-      var p = w && w.querySelector('.wigy-price-promo');
-      var t = w && w.querySelector('.wigy-complementary-title');
+    [].forEach.call(card.querySelectorAll(msW('.wigy-complementary-check.wigy-checked')), function (ck) {
+      var w = ck.closest(msW('.wigy-complementary-product')) || ck.parentNode;
+      var p = w && w.querySelector(msW('.wigy-price-promo'));
+      var t = w && w.querySelector(msW('.wigy-complementary-title'));
       if (p) { tot += num(p.textContent); nombres.push(((t && t.textContent) || 'extra').trim().split(/\s+/)[0].toLowerCase()); }
     });
     return { tot: tot, nombres: nombres };
@@ -64,7 +64,7 @@
       boton('');
       cl = 'k'; a = '<i>BLACK FRIDAY</i>Kit completo'; b = '$120.636<em>42% OFF</em>';
     } else {
-      var card = d.querySelector('.wigy-bundle-cantidad-producto.wigy-selected');
+      var card = d.querySelector(msW('.wigy-bundle-cantidad-producto.wigy-selected'));
       if (!card) { bar.style.display = 'none'; boton(''); return; }
       var tx = (card.innerText || card.textContent).replace(/\s+/g, ' ');
       var n = +((tx.match(/Lleva (\d+)/) || [])[1] || 1);

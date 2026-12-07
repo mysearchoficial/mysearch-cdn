@@ -19,7 +19,7 @@
   var css =
     '#msfx-os,#mspk-mix,#msfx-units,.msfx-for{display:none!important}' +
     '.mso{display:block;background:#fff;color:#13294b;font-family:Inter,sans-serif;text-align:left;white-space:normal;cursor:default;line-height:1.3}' +
-    '.wigy-bundle-cantidad-producto .mso{border-top:1px solid #e6e8ee;margin:12px -14px -14px;padding:12px 14px 14px;border-radius:0 0 12px 12px}' +
+    msW('.wigy-bundle-cantidad-producto .mso') + '{border-top:1px solid #e6e8ee;margin:12px -14px -14px;padding:12px 14px 14px;border-radius:0 0 12px 12px}' +
     '#msbf .mso{padding:12px 14px 14px}#msbf:not(.on) .mso{display:none}' +
     '.mso .h{margin:0 0 8px;padding:0;font:700 13px Inter,sans-serif!important;color:#13294b;text-transform:none;letter-spacing:0}' +
     '.mso .h b{font-weight:700}.mso .h .t2,.mso.mix .h .t1{display:none}.mso.mix .h .t2{display:inline}' +
@@ -71,8 +71,8 @@
   function selects() { return [].slice.call(d.querySelectorAll('select[name^="dc_dim_334471967"]')); }
   function estado() { return selects().map(function (s) { return s.value === 'iOS' ? 'iPhone' : s.value === 'Android' ? 'Android' : null; }); }
   function pintar() {
-    var viejo = d.querySelector('.wigy-bundle-cantidad-producto .mso');
-    var card = H.classList.contains('msbf-on') ? null : d.querySelector('.wigy-bundle-cantidad-producto.wigy-selected');
+    var viejo = d.querySelector(msW('.wigy-bundle-cantidad-producto .mso'));
+    var card = H.classList.contains('msbf-on') ? null : d.querySelector(msW('.wigy-bundle-cantidad-producto.wigy-selected'));
     if (!card) { if (viejo) viejo.remove(); firma = ''; return; }
     var oss = estado(), n = Math.max(oss.length, 1);
     if (n < 2) mix = false;
@@ -94,11 +94,21 @@
     firma = ''; setTimeout(pintar, 20);
   }
   d.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.wigy-bundle-cantidad,#msbf')) { setTimeout(pintar, 120); setTimeout(pintar, 500); }
+    if (e.target.closest && e.target.closest(msW('.wigy-bundle-cantidad,#msbf'))) { setTimeout(pintar, 120); setTimeout(pintar, 500); }
   }, true);
   setInterval(pintar, 700);
+  // Desde diciembre de 2026 el script v6 del sello no encuentra el título de Wigy (clases con prefijo) y no arma su
+  // selector #msfx-os; sin una elección guardada, frena «Agregar al carrito» sin avisar. Si falta, se pone
+  // uno oculto con los mismos atributos para que v6 guarde la elección.
+  function sostenV6() {
+    if (d.getElementById('msfx-os') || !d.body) return;
+    var s = d.createElement('div'); s.id = 'msfx-os'; s.hidden = true;
+    s.innerHTML = OS.map(function (o) { return '<button type="button" data-msfx-os="' + o + '"></button>'; }).join('');
+    d.body.appendChild(s);
+  }
   // Si nadie eligió todavía, arranca en Android (como hasta ahora).
   function iniciar() {
+    sostenV6();
     if (!d.querySelector('#msfx-os [data-msfx-os].on')) {
       var b = d.querySelector('#msfx-os [data-msfx-os="Android"]'); if (b) b.click();
     }

@@ -20,9 +20,9 @@
 
   d.addEventListener('click', function (e) {
     var t = e.target;
-    var btn = t.closest && t.closest('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton');
+    var btn = t.closest && t.closest(msW('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton'));
     if (!btn || H.classList.contains('msbf-on')) return;
-    var card = d.querySelector('.wigy-bundle-cantidad-producto.wigy-selected');
+    var card = d.querySelector(msW('.wigy-bundle-cantidad-producto.wigy-selected'));
     var tx = card ? (card.innerText || card.textContent || '').replace(/\s+/g, ' ') : '';
     if (+((tx.match(/Lleva (\d+)/) || [])[1] || 1) !== 3) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -30,9 +30,9 @@
     var pasos = [[['add_to_cart', KIT],
       ['kit_selections', JSON.stringify([{ kit_component_id: COMP, variant_id: TARJ_V, quantity: 3 }])],
       ['quantity', '1']]];
-    [].forEach.call(card.querySelectorAll('.wigy-complementary-check.wigy-checked'), function (ck) {
-      var w = ck.closest('.wigy-complementary-product') || ck.parentNode;
-      var ti = ((w && w.querySelector('.wigy-complementary-title')) || {}).textContent || '';
+    [].forEach.call(card.querySelectorAll(msW('.wigy-complementary-check.wigy-checked')), function (ck) {
+      var w = ck.closest(msW('.wigy-complementary-product')) || ck.parentNode;
+      var ti = ((w && w.querySelector(msW('.wigy-complementary-title'))) || {}).textContent || '';
       EXTRA.forEach(function (x) { if (x[0].test(ti)) pasos.push([['add_to_cart', x[1]], ['quantity', '1']]); });
     });
     // Abre el carrito lateral con el pack (carrito-lateral.js). Si no está, va a /comprar/ como antes.

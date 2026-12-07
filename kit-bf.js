@@ -54,17 +54,17 @@
     S + ' .mbf-r u{display:block;text-decoration:none;margin:4px 0 5px;color:' + R2 + ';font:700 11.5px Inter,sans-serif;line-height:1.25}' +
     S + ' .mbf-r em{display:inline-block;font:800 11px Inter,sans-serif;font-style:normal;background:' + R + ';color:#fff;border-radius:99px;padding:3px 8px}' +
     '@media (max-width:374px){' + S + ' .mbf-band em:last-child{display:none}' + S + ' .mbf-in{gap:7px;padding:11px 9px 12px}' + S + ' .mbf-l p{font-size:13px}' + S + ' .mbf-l small{font-size:11px}' + S + ' .mbf-th{display:none}' + S + ' .mbf-l small{margin-bottom:0}' + S + ' .mbf-r strong{font-size:18px}}' +
-    'html.msbf-on .wigy-bundle-cantidad-producto.wigy-selected{border-color:#ddd!important}' +
-    'html.msbf-on .wigy-bundle-cantidad-radio.wigy-checked{border-color:#ccc!important}' +
-    'html.msbf-on .wigy-bundle-cantidad-radio-dot{display:none!important}' +
-    'html.msbf-on.msbf-on .wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton::after{content:" · $120.636"!important}' +
+    msW('html.msbf-on .wigy-bundle-cantidad-producto.wigy-selected') + '{border-color:#ddd!important}' +
+    msW('html.msbf-on .wigy-bundle-cantidad-radio.wigy-checked') + '{border-color:#ccc!important}' +
+    msW('html.msbf-on .wigy-bundle-cantidad-radio-dot') + '{display:none!important}' +
+    msW('html.msbf-on.msbf-on .wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton::after') + '{content:" · $120.636"!important}' +
     // Orden visual fijo, aunque Wigy reordene el bloque al redibujarlo (por ejemplo, mientras agrega al carrito):
     // packs, kit, nota del ahorro y botón. Va con !important porque Wigy pone estilos en línea («order: unset»).
-    '.wigy-widget-bundle-cantidad .nube-column:has(> #msbf){display:flex!important;flex-direction:column!important;align-items:stretch!important}' +
+    msW('.wigy-widget-bundle-cantidad .nube-column:has(> #msbf)') + '{display:flex!important;flex-direction:column!important;align-items:stretch!important}' +
     '.nube-column:has(> #msbf) > *{order:0!important}.nube-column:has(> #msbf) > #msbf{order:1!important}' +
-    '.nube-column:has(> #msbf) > .mspk-nt{order:2!important}.nube-column:has(> #msbf) > .wigy-bundle-cantidad-boton{order:3!important}' +
+    '.nube-column:has(> #msbf) > .mspk-nt{order:2!important}' + msW('.nube-column:has(> #msbf) > .wigy-bundle-cantidad-boton') + '{order:3!important}' +
     // Desde el 30/11 Wigy mete el botón dentro de su propia caja: esa caja va debajo del kit.
-    '.nube-column:has(> #msbf) > .nube-box:has(> .wigy-bundle-cantidad-boton){order:3!important}';
+    msW('.nube-column:has(> #msbf) > .nube-box:has(> .wigy-bundle-cantidad-boton)') + '{order:3!important}';
 
   var html = '<div class="mbf" id="msbf" role="radio" tabindex="0">' +
     '<div class="mbf-band"><b>KIT BLACK FRIDAY</b><span><em>3 CUOTAS SIN INTERÉS</em><em>ENVÍO GRATIS</em></span></div>' +
@@ -147,18 +147,18 @@
       } else if (!estado.on) desdeWigy();
       estado.on = true; pintar(); return;
     }
-    if (estado.on && t.closest && t.closest('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton')) {
+    if (estado.on && t.closest && t.closest(msW('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad-boton'))) {
       e.preventDefault(); e.stopImmediatePropagation();
-      agregarKit(t.closest('.wigy-bundle-cantidad-boton')); return;
+      agregarKit(t.closest(msW('.wigy-bundle-cantidad-boton'))); return;
     }
-    if (t.closest && t.closest('.wigy-bundle-cantidad-producto')) { estado.on = false; pintar(); }
+    if (t.closest && t.closest(msW('.wigy-bundle-cantidad-producto'))) { estado.on = false; pintar(); }
   }, true);
   d.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'msbf') { e.preventDefault(); estado.on = true; pintar(); }
   });
 
   function poner() {
-    var cards = d.querySelectorAll('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad');
+    var cards = d.querySelectorAll(msW('.wigy-widget-bundle-cantidad .wigy-bundle-cantidad'));
     var ult = cards[cards.length - 1];
     if (!ult || !ult.parentNode) return;
     var k = d.getElementById('msbf');
@@ -166,7 +166,7 @@
     // Wigy redibuja el bloque (por ejemplo, después de agregar al carrito) y deja su botón
     // arriba del kit. Se vuelve a ordenar: packs, kit, nota del ahorro y botón.
     if (k.previousElementSibling !== ult) ult.parentNode.insertBefore(k, ult.nextSibling);
-    var btn = ult.parentNode.querySelector(':scope > .wigy-bundle-cantidad-boton');
+    var btn = ult.parentNode.querySelector(msW(':scope > .wigy-bundle-cantidad-boton'));
     var nt = ult.parentNode.querySelector(':scope > .mspk-nt');
     if (btn && nt && (nt.compareDocumentPosition(btn) & 2 || k.compareDocumentPosition(nt) & 2)) ult.parentNode.insertBefore(nt, btn);
   }
