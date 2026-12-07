@@ -223,6 +223,19 @@ window.msW = function (sel) {
     s.innerHTML = OS.map(function (o) { return '<button type="button" data-msfx-os="' + o + '"></button>'; }).join('');
     d.body.appendChild(s);
   }
+  // v6 guarda la elección solo cuando se toca un [data-msfx-os] y la pierde cuando Wigy redibuja los packs.
+  // Antes de que v6 mire el clic en «Agregar al carrito» (escucha en document), se le pasa lo que muestran los selects.
+  window.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest(msW('.wigy-bundle-cantidad-boton'))) return;
+    var oss = estado(), todos = oss.length && oss.every(function (x) { return x && x === oss[0]; }) ? oss[0] : null;
+    sostenV6();
+    var b = todos && d.querySelector('#msfx-os [data-msfx-os="' + todos + '"]');
+    if (b) { b.click(); return; }
+    oss.forEach(function (o, i) {
+      var u = o && d.querySelector('.mso [data-msfx-u="' + i + '"][data-o="' + o + '"]');
+      if (u) u.click();
+    });
+  }, true);
   // Si nadie eligió todavía, arranca en Android (como hasta ahora).
   function iniciar() {
     sostenV6();
