@@ -1485,6 +1485,8 @@ try {
       'html.msenc-colfija.msl .section-single-product>.col-md-8>[data-store^="product-image"]{position:static}' +
       'html.msnuevo .section-single-product>.col>.page-header{padding-top:0}' +
       'html.msnuevo.msl .section-single-product>.col-md-8>[data-store^="product-image"]{top:112px}' +
+      /* sin los scripts viejos no está html.msl: la galería se fija igual mientras baja la columna de compra */
+      'html.msnuevo:not(.msenc-colfija) .section-single-product>.col-md-8>[data-store^="product-image"]{position:sticky;top:112px;z-index:1}' +
       /* con la caja de compra propia (html.msp-on) se saca de arriba lo que ella ya dice */
       'html.msnuevo.msp-on .section-single-product>.col>.labels{display:none}' +
       'html.msnuevo.msp-on .section-single-product [data-store^="product-price-"],html.msnuevo.msp-on .section-single-product [data-nubesdk-slot="after_product_detail_price"]{display:none}' +
