@@ -8,9 +8,9 @@
    Wigy la calcula mal cuando hay un pack (kit nativo) y el carrito cambia sin recargar (resta dos veces
    el descuento del pack), y sus etiquetas se pisaban. La nuestra usa el Total real del carrito
    (sin el envío para la meta de envío gratis, desde el 29/11),
-   con las mismas metas ($95.000 envío gratis, $120.000 tres cuotas) y etiquetas alineadas a su marca. */
+   con las mismas metas ($95.000 envío gratis, $145.000 tres cuotas) y etiquetas alineadas a su marca. */
 !function () {
-  var d = document, META_ENVIO = 95000, META_CUOTAS = 120000;
+  var d = document, META_ENVIO = 95000, META_CUOTAS = 145000;
   var AZ = '#13294b', LIMA = '#d6f367';
 
   var css = '[data-component-id^="wigy-bp-169380"]{display:none!important}' +

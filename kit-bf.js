@@ -18,7 +18,7 @@
   var forzado = false;
   try { forzado = localStorage.getItem('msbf') === '1'; } catch (e) {}
   var ahora = Date.now();
-  if (!forzado && (ahora < DESDE || window.msBF === 0 || window.msBF === false)) return;
+  if (!forzado && (ahora < DESDE || ahora > Date.parse('2026-12-31T23:59:59-03:00') || window.msBF === 0 || window.msBF === false)) return;
   if (!IDS.some(function (id) { return d.querySelector('[data-store^="product-image-' + id + '"]'); })) return;
   var esTarjeta = !!d.querySelector('[data-store^="product-image-375874883"]');
 
@@ -67,14 +67,14 @@
     msW('.nube-column:has(> #msbf) > .nube-box:has(> .wigy-bundle-cantidad-boton)') + '{order:3!important}';
 
   var html = '<div class="mbf" id="msbf" role="radio" tabindex="0">' +
-    '<div class="mbf-band"><b>KIT BLACK FRIDAY</b><span><em>3 CUOTAS SIN INTERÉS</em><em>ENVÍO GRATIS</em></span></div>' +
+    '<div class="mbf-band"><b>KIT BLACK FRIDAY</b><span><em>ENVÍO GRATIS</em></span></div>' +
     '<div class="mbf-in"><i class="mbf-rd"></i><div class="mbf-l">' +
     '<p>3 localizadores<br>+ 1 tarjeta<br>+ 2 Key Tag</p>' +
     (ahora < HASTA ? '<small>Solo válido hasta el 30/11</small>' : '') +
     '<div class="mbf-th"><i style="background-image:url(' + IMG_LOC3 + ')"></i><b>+</b><i style="background-image:url(' + IMG_TARJ + ')"></i><b>+</b><i><span style="left:-6px"></span><span style="left:9px"></span></i></div>' +
     '</div><div class="mbf-r">' +
     '<small>por transferencia</small><strong>$120.636</strong><s>$134.040 con tarjeta</s>' +
-    '<u>3 cuotas sin interés<br>de $44.680</u><em>Ahorrás $88.964 · 42%</em>' +
+    '<em>Ahorrás $80.424 · 40%</em>' +
     '</div></div>' +
     '<div class="mso"></div></div>';
 

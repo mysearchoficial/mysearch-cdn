@@ -2,7 +2,7 @@
    Va dentro del encabezado fijo del tema, así que acompaña al bajar (celular y computadora).
    Mientras está, se oculta la barra de anuncios (slot before_main_content de NubeSDK, 53px).
    NO se apaga sola (decisión de Matías, 29/11): se apaga a mano con window.msBF = 0 en el sello, antes de la línea de ms.js.
-   Pasado el 01/12/2026 00:00 deja de mostrar la cuenta regresiva y queda «BLACK FRIDAY · Ver el kit · 42% OFF» hasta que se apague.
+   Pasado el 01/12/2026 00:00 deja de mostrar la cuenta regresiva y queda «BLACK FRIDAY · Ver el kit · 40% OFF» hasta el 31/12/2026 23:59 (después se apaga sola).
    Para probar antes de fecha: ?msbt=1 */
 !function () {
   var d = document, html = d.documentElement;
@@ -10,7 +10,7 @@
   var FIN = new Date('2026-12-01T00:00:00-03:00').getTime();
   var forzar = /[?&]msbt=1/.test(location.search);
   var ahora = Date.now();
-  if (window.msBF === 0 || window.msBF === false) return;
+  if (window.msBF === 0 || window.msBF === false || Date.now() > Date.parse('2026-12-31T23:59:59-03:00')) return;
   if (!forzar && ahora < INI) return;
   if (d.getElementById('msbt')) return;
 
@@ -39,7 +39,7 @@
   bar.setAttribute('aria-label', 'Black Friday: ver el Kit Black Friday');
   bar.innerHTML = '<span class="t">BLACK FRIDAY</span><span class="l">Termina en</span>' +
     '<span class="c" role="timer"><span class="b" data-u="d"></span><span class="b" data-u="h"></span><span class="b" data-u="m"></span><span class="b" data-u="s"></span></span>' +
-    '<span class="cta">Ver el kit · 42% OFF →</span>';
+    '<span class="cta">Ver el kit · 40% OFF →</span>';
 
   // En las fichas que ya muestran el kit (Localizador y Tarjeta), en vez de cambiar de página, baja hasta el kit.
   bar.addEventListener('click', function (e) {

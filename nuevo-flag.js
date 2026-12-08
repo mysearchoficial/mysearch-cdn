@@ -1,11 +1,22 @@
-/* Bandera de lo nuevo, sin Wigy (07/12/2026): ?nuevo=1 lo prende en este navegador, ?nuevo=0 lo apaga.
-   Con la bandera, build.sh deja afuera los scripts viejos que dependen de Wigy (van envueltos en if (!window.msNuevo)). */
+/* Bandera de lo nuevo, sin Wigy: ?nuevo=1 lo prende en este navegador por 24 h, ?nuevo=0 lo apaga.
+   Con la bandera, build.sh deja afuera los scripts viejos que dependen de Wigy y se ve una etiqueta para salir. */
 !function () {
-  var q = location.search.match(/[?&]nuevo=([01])/), on = false;
+  var q = location.search.match(/[?&]nuevo=([01])/), on = false, DIA = 864e5;
   try {
-    if (q) { if (q[1] === '1') localStorage.setItem('msnuevo', '1'); else localStorage.removeItem('msnuevo'); }
-    on = localStorage.getItem('msnuevo') === '1';
+    if (q) { if (q[1] === '1') localStorage.setItem('msnuevo', String(Date.now())); else localStorage.removeItem('msnuevo'); }
+    var t = +localStorage.getItem('msnuevo');
+    on = t > 0 && Date.now() - t < DIA;
+    if (!on) localStorage.removeItem('msnuevo');
   } catch (e) {}
   window.msNuevo = on;
-  if (on) document.documentElement.classList.add('msnuevo');
+  if (!on) return;
+  document.documentElement.classList.add('msnuevo');
+  var poner = function () {
+    if (!document.body || document.getElementById('msnuevo-tag')) return;
+    var a = document.createElement('a');
+    a.id = 'msnuevo-tag'; a.href = '?nuevo=0'; a.textContent = 'Versión nueva · salir';
+    a.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483647;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
+    document.body.appendChild(a);
+  };
+  if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
 }();

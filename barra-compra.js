@@ -62,7 +62,7 @@
     var kit = H.classList.contains('msbf-on'), cl = '', a, b;
     if (kit) {
       boton('');
-      cl = 'k'; a = '<i>BLACK FRIDAY</i>Kit completo'; b = '$120.636<em>42% OFF</em>';
+      cl = 'k'; a = '<i>BLACK FRIDAY</i>Kit completo'; b = '$120.636<em>40% OFF</em>';
     } else {
       var card = d.querySelector(msW('.wigy-bundle-cantidad-producto.wigy-selected'));
       if (!card) { bar.style.display = 'none'; boton(''); return; }
