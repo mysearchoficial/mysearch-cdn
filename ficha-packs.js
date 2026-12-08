@@ -20,16 +20,22 @@
     // Valores reales de la variante del Localizador y cómo se muestran.
     os: [['iOS', 'iPhone'], ['Android', 'Android']],
     locUrl: '/productos/localizador-mysearch/',
-    // Accesorios por uso. Precio, variantes y stock se leen de su ficha.
-    acc: {
-      auto: { id: '375889757', url: '/productos/funda-imantada-para-localizador-mysearch-1rekf/', nombre: 'Funda imantada', corto: 'funda', razon: 'Se pega sola a cualquier metal: auto, moto o camioneta', props: [] },
-      llaves: { id: '334472124', url: '/productos/key-tag/', nombre: 'Key Tag', corto: 'Key Tag', razon: 'Va en las llaves, la mochila, la cartera o la valija', props: ['Color'], pref: 'Negro' },
-      'mascota-perro': { id: '334472039', url: '/productos/collar-perro/', nombre: 'Collar para perro', corto: 'collar', razon: 'Soporte con tornillo: el localizador no se sale', props: ['Color', 'Talle'] },
-      'mascota-gato': { id: '334472089', url: '/productos/collar-gato/', nombre: 'Collar para gato', corto: 'collar', razon: 'Soporte para tu localizador MySearch', props: ['Color'] }
-    },
+    // Accesorios ofrecidos como renglones dentro de la tarjeta elegida (en: en qué ficha; fila: cuántos se ven de entrada;
+    // hoja: si salen en la hoja "¿Le sumás algo?"). Precio, variantes, stock e imagen se leen de su ficha.
+    acc: [
+      { k: 'funda', en: 'loc', id: '375889757', url: '/productos/funda-imantada-para-localizador-mysearch-1rekf/', nombre: 'Funda imantada', corto: 'funda', uso: 'auto', props: [], hoja: 1 },
+      { k: 'keytag', en: 'loc', id: '334472124', url: '/productos/key-tag/', nombre: 'Key Tag', corto: 'Key Tag', uso: 'llaves', props: ['Color'], pref: 'Negro', hoja: 2 },
+      { k: 'perro', en: 'loc', id: '334472039', url: '/productos/collar-perro/', nombre: 'Collar para perro', corto: 'collar', uso: 'mascota-perro', props: ['Color', 'Talle'], hoja: 3 },
+      { k: 'gato', en: 'loc', id: '334472089', url: '/productos/collar-gato/', nombre: 'Collar para gato', corto: 'collar', uso: 'mascota-gato', props: ['Color'] },
+      { k: 'tarjeta', en: 'loc', id: '375874883', url: '/productos/tarjeta-localizadora-mysearch-1pxep/', nombre: 'Tarjeta Localizadora', corto: 'tarjeta', uso: 'billetera', props: [] },
+      { k: 'cargador', en: 'tarj', id: '375890360', url: '/productos/cargador-inalambrico-mysearch-83pei/', nombre: 'Cargador inalámbrico', corto: 'cargador', props: [], hoja: 1, respaldo: { lista: 23900, precio: 19900 } },
+      { k: 'loc1', en: 'tarj', id: '334471967', url: '/productos/localizador-mysearch/', nombre: 'Localizador MySearch', corto: 'localizador', props: ['Celular'], os: true, soloHoja: true, hoja: 2 }
+    ],
     img: {
-      loc: 'https://acdn-us.mitiendanube.com/stores/007/481/104/products/pieza-1-portada-17a2c5d753519ee10417946976935073-240-0.webp',
-      tarj: 'https://acdn-us.mitiendanube.com/stores/007/481/104/products/uc-7f9e7136cfdaa32cfe17949304044449-240-0.webp',
+      loc: 'https://media.mysearchoficial.com/packs/loc-1.webp',
+      loc3: 'https://media.mysearchoficial.com/packs/loc-3.webp',
+      tarj: 'https://media.mysearchoficial.com/packs/tarj-1.webp',
+      tarj3: 'https://media.mysearchoficial.com/packs/tarj-3.webp',
       key: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/ms-th-keytag.jpg',
       app: { iOS: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-app-findmy.png', Android: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-app-findhub.png' }
     },
@@ -47,8 +53,8 @@
 
   function caer(e) {
     try { if (window.console) console.error('ficha-packs: se deja el formulario nativo', e); } catch (x) {}
-    H.classList.remove('msp-on', 'msp-bar-on', 'msp-sel');
-    [root, bar, st].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    H.classList.remove('msp-on', 'msp-bar-on', 'msp-sel', 'msp-hoja');
+    [root, bar, st, d.getElementById('msp-hoja')].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
     // La página oculta con su propio CSS el botón, la cantidad y las variantes del formulario nativo (el sello de
     // Wigy); acá se vuelven a mostrar para que la ficha siga siendo comprable.
     if (!d.getElementById('msp-fallback')) {
@@ -126,14 +132,13 @@
       return { k: k, titulo: titulo, sub: sub, precio: precio, transf: t, ahorro: bt - t, pct: bt > 0 ? Math.round((bt - t) / bt * 100) : 0, etiqueta: etiqueta, thumb: thumb };
     }
     var KITB = 3 * L.precio + T.precio + CFG.keytag.cant * CFG.keytag.precio;
-    var KITD = CFG.kit.hasta.slice(8, 10) + '/' + CFG.kit.hasta.slice(5, 7);
     var PACKS = esLoc ? [
       pack('1', '1 localizador', '', L.precio, L.precio, CFG.img.loc, ''),
-      pack('3', '3 localizadores', '', 3 * L.precio, 2 * L.precio, CFG.img.loc, ''),
+      pack('3', '3 localizadores', '', 3 * L.precio, 2 * L.precio, CFG.img.loc3, ''),
       pack('kit', '3 localizadores<br>+ 1 tarjeta<br>+ 2 Key Tag', '', KITB, CFG.kit.precio, CFG.img.loc, '')
     ] : [
       pack('1', '1 tarjeta', '', T.precio, T.precio, CFG.img.tarj, ''),
-      pack('3', '3 tarjetas', '', 3 * T.precio, CFG.pack3Tarj.precio, CFG.img.tarj, ''),
+      pack('3', '3 tarjetas', '', 3 * T.precio, CFG.pack3Tarj.precio, CFG.img.tarj3, ''),
       pack('kit', 'Esta tarjeta<br>+ 3 localizadores<br>+ 2 Key Tag', '', KITB, CFG.kit.precio, CFG.img.tarj, '')
     ];
     PACKS.forEach(function (x) { if (x.ahorro > 0) x.etiqueta = 'Ahorrás ' + plata(x.ahorro) + ' · ' + x.pct + '%'; });
@@ -146,7 +151,7 @@
       if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iOS';
       return 'Android';
     }
-    var est = { k: kitVigente() ? 'kit' : '3', os: detectarOs(), mezcla: false, mix: [], uso: null, masc: 'perro', acc: false, sel: {}, extra: false, agregando: false, error: false };
+    var est = { k: kitVigente() ? 'kit' : '3', os: detectarOs(), mezcla: false, mix: [], accs: {}, mas: false, agregando: false, error: false };
     var ACC = {};
 
     function pk() { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].k === est.k) return PACKS[i]; return PACKS[0]; }
@@ -202,37 +207,44 @@
       return vivos.map(function (o) { return c[o] + ' ' + osNombre(o); }).join(', ');
     }
 
-    // ---------- accesorio ----------
-    function accClave() {
-      if (est.uso === 'auto' || est.uso === 'llaves') return est.uso;
-      if (est.uso === 'mascota') return 'mascota-' + est.masc;
-      return null;
-    }
+    // ---------- accesorios ----------
+    function lista() { return CFG.acc.filter(function (c) { return c.en === (esLoc ? 'loc' : 'tarj'); }); }
+    function accCfg(k) { for (var i = 0; i < CFG.acc.length; i++) if (CFG.acc[i].k === k) return CFG.acc[i]; return null; }
     function accDisponibles(A) { return (A.vs || []).filter(function (v) { return v.disp; }); }
-    function accVariante(clave) {
-      var A = ACC[clave], c = CFG.acc[clave];
+    function accSel(k) { return (est.accs[k] || { sel: {} }).sel; }
+    function accVariante(k) {
+      var A = ACC[k], c = accCfg(k);
       if (!A || A.estado !== 'ok') return null;
       var vs = accDisponibles(A);
       if (!vs.length) return null;
-      var m = vs.filter(function (v) {
-        return c.props.every(function (_, i) { return est.sel[i] === undefined || v.o[i] === est.sel[i]; });
-      })[0];
-      var libre = c.props.every(function (_, i) { return est.sel[i] === undefined; });
-      var p = libre && c.pref && vs.filter(function (v) { return v.o[0] === c.pref; })[0];
+      var sel = accSel(k);
+      var m = vs.filter(function (v) { return c.props.every(function (_, i) { return sel[i] === undefined || v.o[i] === sel[i]; }); })[0];
+      var libre = c.props.every(function (_, i) { return sel[i] === undefined; });
+      var pf = c.os ? est.os : c.pref;
+      var p = libre && pf && vs.filter(function (v) { return v.o[0] === pf; })[0];
       return p || m || vs[0];
     }
-    // Lo que se ofrece ahora: null si no hay nada que ofrecer.
-    function accOfrecido() {
-      var k = accClave();
-      if (!k || !esLoc) return null;
-      if (est.k === 'kit' && k === 'llaves') return null;
-      var v = accVariante(k);
-      return v ? { clave: k, cfg: CFG.acc[k], v: v, A: ACC[k] } : null;
+    function accValores(k, i) {
+      var A = ACC[k], c = accCfg(k), sel = accSel(k), out = [];
+      accDisponibles(A).forEach(function (v) {
+        var ok = c.props.every(function (_, j) { return j === i || sel[j] === undefined || v.o[j] === sel[j]; });
+        if (ok && v.o[i] && out.indexOf(v.o[i]) < 0) out.push(v.o[i]);
+      });
+      return out;
     }
-    function accActivo() { var o = accOfrecido(); return o && est.acc ? o : null; }
+    // Los cargados que tienen alguna variante con stock, en el orden de CFG.
+    function accOfrecidos() {
+      var r = [];
+      lista().forEach(function (c) {
+        var v = accVariante(c.k);
+        if (v) r.push({ clave: c.k, cfg: c, v: v, A: ACC[c.k] });
+      });
+      return r;
+    }
+    function accActivos() { return accOfrecidos().filter(function (a) { return est.accs[a.clave] && est.accs[a.clave].on; }); }
     function cargarAcc(k) {
       if (ACC[k]) return;
-      var c = CFG.acc[k], o = ACC[k] = { estado: 'cargando' };
+      var c = accCfg(k), o = ACC[k] = { estado: 'cargando' };
       var ca = leerCache('msp-acc-' + c.id);
       if (ca) { o.vs = ca.vs; o.img = ca.img; o.estado = 'ok'; return; }
       fetch(c.url, { credentials: 'same-origin' }).then(function (r) {
@@ -244,21 +256,23 @@
         var im = doc.querySelector('meta[property="og:image"]');
         o.vs = vs; o.img = im ? im.getAttribute('content') || '' : ''; o.estado = 'ok';
         guardarCache('msp-acc-' + c.id, { vs: vs, img: o.img });
-      }).catch(function () { o.estado = 'error'; }).then(function () { seg(pintar)(); });
+      }).catch(function () {
+        if (c.respaldo) { o.vs = [{ id: null, o: [null, null, null], stock: null, disp: true, precio: c.respaldo.precio, lista: c.respaldo.lista, transf: tr(c.respaldo.precio) }]; o.img = ''; o.estado = 'ok'; }
+        else o.estado = 'error';
+      }).then(function () { seg(pintar)(); });
     }
 
     // ---------- cuentas ----------
-    function accTransf() { var a = accActivo(); return a ? a.v.transf : 0; }
-    function accPrecio() { var a = accActivo(); return a ? a.v.precio : 0; }
-    function cargTransf() { return esTarj && est.extra ? tr(CFG.cargador.precio) : 0; }
-    function cargPrecio() { return esTarj && est.extra ? CFG.cargador.precio : 0; }
-    function total() { return pk().transf + accTransf() + cargTransf(); }
-    function totalTarjeta() { return pk().precio + accPrecio() + cargPrecio(); }
+    function accTransf() { return accActivos().reduce(function (t, a) { return t + a.v.transf; }, 0); }
+    function accPrecio() { return accActivos().reduce(function (t, a) { return t + a.v.precio; }, 0); }
+    function total() { return pk().transf + accTransf(); }
+    function totalTarjeta() { return pk().precio + accPrecio(); }
+    function textoAcc() { var a = accActivos(); return a.length === 1 ? ' + ' + a[0].cfg.corto : a.length ? ' + ' + a.length + ' accesorios' : ''; }
     function etiqueta() {
       var k = est.k, n = unidades(k);
       var x = k === 'kit' ? 'el kit' : esLoc ? (n === 1 ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
-      var o = osTexto(), a = accActivo();
-      return 'Agregar ' + x + (o ? ' · ' + o : '') + (a ? ' + ' + a.cfg.corto : '') + (esTarj && est.extra ? ' + cargador' : '');
+      var o = osTexto();
+      return 'Agregar ' + x + (o ? ' · ' + o : '') + textoAcc();
     }
 
     // ---------- estilos ----------
@@ -340,26 +354,45 @@
       S + ' .p-pl button:disabled{color:#8a90a0;cursor:default}' +
       S + ' .p-pl button small{display:block;font:500 10px Inter,sans-serif}' +
       S + ' .p-lk{display:block;margin:10px 0 0;padding:4px 0;border:0;background:none;color:' + AZ + ';font:600 12.5px Inter,sans-serif;text-decoration:underline;text-align:left;cursor:pointer}' +
-      // uso y accesorio
-      S + ' .p-chips{display:flex;flex-wrap:wrap;gap:8px}' +
-      S + ' .p-chips button{min-width:0;height:40px;margin:0;padding:0 14px;border:1.5px solid #d5d9e2;border-radius:999px;background:#fff;color:' + AZ + ';font:700 14px Inter,sans-serif;cursor:pointer}' +
-      S + ' .p-chips button[aria-pressed=true]{border-color:' + AZ + ';background:' + AZ + ';color:#fff}' +
-      S + ' .p-chips.s{margin:10px 0 0}' +
-      S + ' .p-chips.s button{height:34px;font-size:13px}' +
-      S + ' .p-ar{display:block;margin:10px 0 0;border:2px solid #e3e1d8;border-radius:14px;background:#fff;overflow:hidden}' +
-      S + ' .p-ar.on{border-color:' + AZ + ';box-shadow:0 6px 18px rgba(19,41,75,.14)}' +
-      S + ' .p-ar label{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:10px 12px;cursor:pointer}' +
+      // renglones de accesorio dentro de la tarjeta, como el cargador de la versión vieja
+      S + ' .p-fs{margin:12px 0 0}' +
+      S + ' .p-ar{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;column-gap:10px;align-items:center;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#f7f5ef;cursor:pointer;color:' + AZ + '}' +
+      S + ' .p-ar.on{box-shadow:inset 0 0 0 1.5px ' + AZ + '}' +
       S + ' .p-ar input{width:22px;height:22px;margin:0;accent-color:' + AZ + ';cursor:pointer}' +
-      S + ' .p-ar .p-im{width:44px;height:44px}' +
-      S + ' .p-ar b{display:block;font:700 14.5px "Plus Jakarta Sans",Inter,sans-serif}' +
-      S + ' .p-ar small{display:block;margin-top:2px;font:500 12px Inter,sans-serif;color:#5d6678}' +
-      S + ' .p-ar .p-ap{text-align:right;white-space:nowrap}' +
-      S + ' .p-ar .p-ap strong{display:block;font:800 17px "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
-      S + ' .p-vs{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px 54px}' +
-      S + ' .p-vs label{display:flex;align-items:center;gap:6px;padding:0;cursor:default;font:600 12px Inter,sans-serif;color:#5d6678;grid-template-columns:none}' +
-      S + ' .p-vs select{height:36px;max-width:100%;border:1.5px solid #d5d9e2;border-radius:8px;padding:0 8px;background:#fff;color:' + AZ + ';font:600 14px Inter,sans-serif}' +
-      S + ' .p-nota{margin:10px 0 0;font:500 13px Inter,sans-serif;color:#5d6678}' +
-      S + ' .p-nota a{color:' + AZ + ';font-weight:600}' +
+      S + ' .p-ai{display:block;width:40px;height:40px;border-radius:8px;border:1px solid #e3e1d8;background:#fff center/contain no-repeat}' +
+      S + ' .p-ld .p-ai{background:#eeece6;border-color:#eeece6}' +
+      S + ' .p-an{min-width:0}' +
+      S + ' .p-an b{display:block;font:600 13.5px Inter,sans-serif;line-height:1.25}' +
+      S + ' .p-ap{text-align:right;white-space:nowrap;line-height:1.15}' +
+      S + ' .p-ap s{display:block;font:500 11.5px Inter,sans-serif;color:#8a90a0;font-variant-numeric:tabular-nums}' +
+      S + ' .p-ap strong{display:block;font:800 15px "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
+      S + ' .p-av{display:block;margin:6px 0 0;font:600 11px Inter,sans-serif;color:#5d6678}' +
+      S + ' .p-av select{display:block;width:100%;max-width:150px;height:34px;margin-top:2px;border:1.5px solid #d5d9e2;border-radius:8px;padding:0 6px;background:#fff;color:' + AZ + ';font:600 13.5px Inter,sans-serif}' +
+      S + ' .p-av select:focus-visible,' + S + ' .p-ar input:focus-visible{outline:3px solid #5b8def;outline-offset:2px}' +
+      S + ' .p-ar.h{grid-template-columns:40px minmax(0,1fr) auto auto;background:#fff;border:1.5px solid #e3e1d8;cursor:default}' +
+      S + ' .p-ar.h.on{border-color:' + AZ + ';box-shadow:none}' +
+      // hoja
+      '#msp-hoja{position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;font-family:Inter,sans-serif;color:' + AZ + ';opacity:0;transition:opacity .2s;pointer-events:none}' +
+      '#msp-hoja.on{opacity:1;pointer-events:auto}' +
+      '#msp-hoja *{box-sizing:border-box}' +
+      '#msp-hoja .p-bg{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(11,11,12,.55)}' +
+      '#msp-hoja .p-sh{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));background:#faf8f3;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .25s}' +
+      '#msp-hoja.on .p-sh{transform:none}' +
+      '#msp-hoja .p-ht{margin:0 34px 12px 0;font:800 20px "Plus Jakarta Sans",Inter,sans-serif}' +
+      '#msp-hoja .p-x2{position:absolute;right:10px;top:10px;width:40px;height:40px;margin:0;border:0;border-radius:50%;background:#eceae4;color:' + AZ + ';font:400 24px/1 Inter,sans-serif;cursor:pointer}' +
+      '#msp-hoja .p-ar{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;column-gap:10px;align-items:center;margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid #e3e1d8;cursor:default}' +
+      '#msp-hoja .p-ar.on{border-color:' + AZ + '}' +
+      '#msp-hoja .p-ai{display:block;width:40px;height:40px;border-radius:8px;border:1px solid #e3e1d8;background:#fff center/contain no-repeat}' +
+      '#msp-hoja .p-an{min-width:0}#msp-hoja .p-an b{display:block;font:600 13.5px Inter,sans-serif;line-height:1.25}' +
+      '#msp-hoja .p-ap{text-align:right;white-space:nowrap;line-height:1.15}#msp-hoja .p-ap s{display:block;font:500 11.5px Inter,sans-serif;color:#8a90a0}#msp-hoja .p-ap strong{display:block;font:800 15px "Plus Jakarta Sans",Inter,sans-serif}' +
+      '#msp-hoja .p-av{display:block;margin:6px 0 0;font:600 11px Inter,sans-serif;color:#5d6678}#msp-hoja .p-av select{display:block;width:100%;max-width:150px;height:34px;margin-top:2px;border:1.5px solid #d5d9e2;border-radius:8px;padding:0 6px;background:#fff;color:' + AZ + ';font:600 13.5px Inter,sans-serif}' +
+      '#msp-hoja .p-su{min-width:76px;height:36px;margin:0;padding:0 10px;border:1.5px solid ' + AZ + ';border-radius:10px;background:#fff;color:' + AZ + ';font:700 13.5px Inter,sans-serif;cursor:pointer}' +
+      '#msp-hoja .p-su[aria-pressed=true]{background:' + AZ + ';color:#fff}' +
+      '#msp-hoja .p-add{display:block;width:100%;min-height:54px;margin:12px 0 0;padding:8px 12px;border:0;border-radius:14px;background:' + AZ + ';color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}' +
+      '#msp-hoja .p-lk{display:block;width:100%;margin:6px 0 0;padding:10px 0;border:0;background:none;color:' + AZ + ';font:600 14px Inter,sans-serif;text-decoration:underline;text-align:center;cursor:pointer}' +
+      '#msp-hoja button:focus-visible,#msp-hoja select:focus-visible{outline:3px solid #5b8def;outline-offset:2px}' +
+      'html.msp-hoja{overflow:hidden}' +
+      '@media(min-width:768px){#msp-hoja .p-sh{left:50%;right:auto;bottom:auto;top:50%;width:440px;max-width:92vw;border-radius:18px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s,opacity .2s}#msp-hoja.on .p-sh{transform:translate(-50%,-50%);opacity:1}}' +
       S + ' .p-x{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border:2px solid #e3e1d8;border-radius:14px;background:#fff;font:600 13.5px Inter,sans-serif;cursor:pointer}' +
       S + ' .p-x input{flex:none;width:22px;height:22px;margin:0;accent-color:' + AZ + ';cursor:pointer}' +
       S + ' .p-x span{flex:1;min-width:0}' +
@@ -401,7 +434,7 @@
       h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' + (RIB[x.k] ? '<div class="p-rib">' + RIB[x.k] + '</div>' : '') +
         '<div class="p-hd" role="radio" tabindex="-1" aria-checked="false" data-r="' + x.k + '">' +
         '<i class="p-rd"></i>' +
-        (kit ? '' : '<span class="p-im" style="background-image:url(' + x.thumb + ')">' + (n > 1 ? '<b>x' + n + '</b>' : '') + '</span>') +
+        (kit ? '' : '<span class="p-im" style="background-image:url(' + x.thumb + ')"></span>') +
         '<div class="p-m"><b>' + x.titulo + '</b></div>' +
         '<div class="p-pr"></div>' +
         (x.etiqueta || kit ? '<div class="p-fo">' +
@@ -410,8 +443,6 @@
         '</div><div class="p-pie"></div></div>';
     });
     h += '</div>';
-    if (esTarj) h += '<label class="p-x"><input type="checkbox" id="msp-extra"><span>Sumá el cargador inalámbrico</span><b>' + plata(CFG.cargador.precio) + '</b></label>';
-    if (esLoc) h += '<div class="p-z" id="msp-u"></div>';
     h += '<button type="button" class="p-add" id="msp-add"></button><div id="msp-err" role="alert"></div>';
     root.innerHTML = h;
     form.parentNode.insertBefore(root, form);
@@ -421,8 +452,7 @@
     bar.innerHTML = '<div><small></small><strong></strong></div><button type="button">Agregar</button>';
     d.body.appendChild(bar);
 
-    var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err'), elExtra = root.querySelector('#msp-extra');
-    var elU = root.querySelector('#msp-u');
+    var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err');
     var bSm = bar.querySelector('small'), bPr = bar.querySelector('strong'), bBtn = bar.querySelector('button');
 
     // ---------- vistas ----------
@@ -456,40 +486,38 @@
       return '<p class="p-ql">¿Qué celular usás?</p>' + botonesOs('os', est.os, -1) +
         (n === 3 && hayTotal(3) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk" data-act="cada" data-f="cada">¿En casa hay iPhone y Android? Elegí uno por uno ›</button>' : '');
     }
-    function htmlUso() {
-      var U = [['auto', 'Auto'], ['llaves', 'Llaves/mochila'], ['mascota', 'Mascota'], ['billetera', 'Billetera']];
-      var s = '<p class="p-ql">¿Dónde lo vas a usar?</p><div class="p-chips" role="group" aria-label="Uso">' + U.map(function (u) {
-        return '<button type="button" data-act="uso" data-v="' + u[0] + '" data-f="uso' + u[0] + '" aria-pressed="' + (est.uso === u[0] ? 'true' : 'false') + '">' + u[1] + '</button>';
-      }).join('') + '</div>';
-      if (est.uso === 'mascota') {
-        s += '<div class="p-chips s" role="group" aria-label="Mascota">' + [['perro', 'Perro'], ['gato', 'Gato']].map(function (m) {
-          return '<button type="button" data-act="masc" data-v="' + m[0] + '" data-f="masc' + m[0] + '" aria-pressed="' + (est.masc === m[0] ? 'true' : 'false') + '">' + m[1] + '</button>';
-        }).join('') + '</div>';
-      }
-      if (est.uso === 'billetera') {
-        return s + '<p class="p-nota">Para la billetera hay una más finita: la <a href="/productos/tarjeta-localizadora-mysearch-1pxep/">Tarjeta Localizadora</a>.</p>';
-      }
-      var k = accClave();
-      if (!k) return s;
-      var A = ACC[k], c = CFG.acc[k];
-      if (est.k === 'kit' && k === 'llaves') return s + '<p class="p-nota">El kit ya trae 2 Key Tag.</p>';
-      if (!A || A.estado === 'cargando') return s + '<p class="p-nota">Buscando ' + esc(c.nombre.toLowerCase()) + '…</p>';
-      if (A.estado === 'error') return s;
-      var o = accOfrecido();
-      if (!o) return s + '<p class="p-nota">Por ahora no hay stock de ' + esc(c.nombre.toLowerCase()) + '.</p>';
-      var v = o.v, im = A.img ? 'background-image:url(' + esc(A.img) + ')' : '';
-      s += '<div class="p-ar' + (est.acc ? ' on' : '') + '"><label><input type="checkbox" data-act="tilde" data-f="tilde"' + (est.acc ? ' checked' : '') + '>' +
-        '<span class="p-im" style="' + im + '"></span><span><b>' + esc(c.nombre) + '</b><small>' + esc(c.razon) + '</small></span>' +
-        '<span class="p-ap"><strong>+' + plata(v.transf) + '</strong><small>' + plata(v.precio) + ' con tarjeta</small></span></label>';
-      var vs = accDisponibles(A), sel = '';
-      c.props.forEach(function (nom, i) {
-        var vals = []; vs.forEach(function (x) { if (x.o[i] && vals.indexOf(x.o[i]) < 0) vals.push(x.o[i]); });
+    function nomOpcion(c, x) { if (c.os) for (var i = 0; i < CFG.os.length; i++) if (CFG.os[i][0] === x) return CFG.os[i][1]; return x; }
+    function htmlFila(a, modo) {
+      var c = a.cfg, v = a.v, on = !!(est.accs[c.k] && est.accs[c.k].on), im = a.A.img ? 'background-image:url(' + esc(a.A.img) + ')' : '';
+      var pr = (v.lista > v.precio ? '<s>' + plata(v.lista) + '</s>' : '') + '<strong>' + plata(v.precio) + '</strong>';
+      var sel = '';
+      if (on) c.props.forEach(function (nom, i) {
+        var vals = accValores(c.k, i);
         if (vals.length < 2) return;
-        sel += '<label>' + esc(nom) + '<select data-act="var" data-i="' + i + '" data-f="var' + i + '">' + vals.map(function (x) {
-          return '<option value="' + esc(x) + '"' + (v.o[i] === x ? ' selected' : '') + '>' + esc(x) + '</option>';
+        sel += '<label class="p-av">' + esc(nom) + '<select data-act="var" data-k="' + c.k + '" data-i="' + i + '" data-f="' + modo + 'var' + c.k + i + '">' + vals.map(function (x) {
+          return '<option value="' + esc(x) + '"' + (v.o[i] === x ? ' selected' : '') + '>' + esc(nomOpcion(c, x)) + '</option>';
         }).join('') + '</select></label>';
       });
-      return s + (sel ? '<div class="p-vs">' + sel + '</div>' : '') + '</div>';
+      var ctl = modo === 'hoja'
+        ? '<button type="button" class="p-su" data-act="sumar" data-k="' + c.k + '" data-f="hs' + c.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ Sumado' : 'Sumar') + '</button>'
+        : '<input type="checkbox" data-act="tilde" data-k="' + c.k + '" data-f="t' + c.k + '"' + (on ? ' checked' : '') + ' aria-label="Sumar ' + esc(c.nombre) + '">';
+      return '<div class="p-ar' + (on ? ' on' : '') + (modo === 'hoja' ? ' h' : '') + '">' +
+        (modo === 'hoja' ? '' : ctl) + '<span class="p-ai" style="' + im + '"></span>' +
+        '<span class="p-an"><b>' + esc(c.nombre) + '</b>' + sel + '</span><span class="p-ap">' + pr + '</span>' + (modo === 'hoja' ? ctl : '') + '</div>';
+    }
+    // Renglones dentro de la tarjeta elegida: los 3 primeros y "Ver más accesorios ›".
+    function htmlFilas() {
+      var of = accOfrecidos().filter(function (a) { return !a.cfg.soloHoja; }), s = '';
+      var cargando = lista().some(function (c) { return !c.soloHoja && (!ACC[c.k] || ACC[c.k].estado === 'cargando'); });
+      if (!of.length) {
+        if (!cargando) return '';
+        for (var q = 0; q < (esLoc ? 3 : 1); q++) s += '<div class="p-ar p-ld"><span class="p-ai"></span><span class="p-an"><b>&nbsp;</b></span></div>';
+        return '<div class="p-fs">' + s + '</div>';
+      }
+      var tope = esLoc ? 3 : of.length;
+      of.forEach(function (a, i) { if (i < tope || est.mas) s += htmlFila(a, 'fila'); });
+      if (of.length > tope) s += '<button type="button" class="p-lk" data-act="mas" data-f="mas">' + (est.mas ? '‹ Ver menos' : 'Ver más accesorios ›') + '</button>';
+      return '<div class="p-fs">' + s + '</div>';
     }
     function htmlPrecio(x) {
       if (sinStock(x.k)) return '<strong>Sin stock</strong>';
@@ -511,17 +539,15 @@
         r.setAttribute('aria-checked', on ? 'true' : 'false'); r.setAttribute('aria-disabled', g ? 'true' : 'false'); r.tabIndex = on ? 0 : -1;
         ponerHtml(c.querySelector('.p-pr'), htmlPrecio(x));
         var pie = c.querySelector('.p-pie');
-        ponerHtml(pie, on && !g && nLoc(k) ? htmlCelular() : '');
+        ponerHtml(pie, on && !g ? htmlCelular() + htmlFilas() : '');
       });
       root.classList.toggle('k', est.k === 'kit');
-      if (elU) ponerHtml(elU, htmlUso());
-      if (elExtra) elExtra.checked = est.extra;
       var tot = total();
       elAdd.disabled = est.agregando || sinActual; elAdd.setAttribute('aria-busy', est.agregando ? 'true' : 'false');
       elAdd.textContent = sinActual ? 'Sin stock' : est.agregando ? 'Agregando…' : etiqueta();
       var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
       ponerHtml(elErr, msg);
-      var nom = (est.k === 'kit' ? 'Kit' : sel.titulo) + (osTexto() ? ' · ' + osTexto() : '') + (accActivo() ? ' + ' + accActivo().cfg.corto : '') + (esTarj && est.extra ? ' + cargador' : '');
+      var nom = (est.k === 'kit' ? 'Kit' : sel.titulo) + (osTexto() ? ' · ' + osTexto() : '') + textoAcc();
       var fb = est.k + nom + tot + est.agregando + sinActual;
       if (fb !== ultimo) {
         ultimo = fb;
@@ -537,10 +563,10 @@
     var oyentes = { cambio: [], agregado: [] };
     function emitir(ev, dato) { (oyentes[ev] || []).forEach(function (f) { try { f(dato); } catch (e) {} }); }
     function elegidoBase() {
-      var a = accActivo();
+      var a = accActivos(), u = a.filter(function (x) { return x.cfg.uso; })[0];
       return { producto: esLoc ? 'localizador' : 'tarjeta', pack: est.k, unidades: unidades(est.k), os: cuenta(osLista()),
-        uso: est.uso ? (est.uso === 'mascota' ? 'mascota-' + est.masc : est.uso) : null,
-        accesorio: a ? { id: a.cfg.id, variante: a.v.id } : null, cargador: !!(esTarj && est.extra),
+        uso: u ? u.cfg.uso : null,
+        accesorios: a.map(function (x) { return { id: x.cfg.id, variante: x.v.id }; }), cargador: a.some(function (x) { return x.clave === 'cargador'; }),
         total: total(), totalTarjeta: totalTarjeta() };
     }
     function elegido() { var e = elegidoBase(); e.pasos = pasos(); return e; }
@@ -552,12 +578,20 @@
       pintar();
     }
     function guardarUso() {
-      try { if (est.uso) localStorage.setItem('msuso', est.uso === 'mascota' ? 'mascota-' + est.masc : est.uso); else localStorage.removeItem('msuso'); } catch (e) {}
+      var u = accActivos().filter(function (x) { return x.cfg.uso; })[0];
+      try { if (u) localStorage.setItem('msuso', u.cfg.uso); else localStorage.removeItem('msuso'); } catch (e) {}
     }
-    function usoCambio() {
-      est.acc = false; est.sel = {};
-      var k = accClave(); if (k && esLoc) cargarAcc(k);
+    function conmutar(k, on) {
+      est.accs[k] = est.accs[k] || { on: false, sel: {} };
+      est.accs[k].on = on === undefined ? !est.accs[k].on : on;
       guardarUso();
+    }
+    function fijarVar(k, i2, valor) {
+      var st2 = est.accs[k].sel, c2 = accCfg(k);
+      st2[i2] = valor;
+      c2.props.forEach(function (_, j) {
+        if (j !== i2 && st2[j] !== undefined && !accDisponibles(ACC[k]).some(function (v) { return v.o[i2] === valor && v.o[j] === st2[j]; })) delete st2[j];
+      });
     }
     root.addEventListener('click', seg(function (e) {
       var t = e.target, b = t.closest && t.closest('[data-act]');
@@ -568,18 +602,19 @@
         else if (a === 'mos') { est.mix[i] = v; }
         else if (a === 'cada') { est.mezcla = true; est.mix = repartir(3, est.os); }
         else if (a === 'unica') { est.mezcla = false; est.os = est.mix[0] || est.os; }
-        else if (a === 'uso') { est.uso = est.uso === v ? null : v; usoCambio(); }
-        else if (a === 'masc') { est.masc = v; usoCambio(); }
+        else if (a === 'mas') { est.mas = !est.mas; }
         else return;
         est.error = false; pintar(); return;
       }
+      var ar = t.closest && t.closest('.p-ar');
+      if (ar && !t.closest('select,input,.p-av')) { var ck = ar.querySelector('[data-act="tilde"]'); if (ck) { conmutar(ck.getAttribute('data-k')); pintar(); } return; }
       var r = t.closest && t.closest('.p-c');
       if (r && !t.closest('.p-pie')) elegir(r.getAttribute('data-c'));
     }));
     root.addEventListener('change', seg(function (e) {
       var t = e.target;
-      if (t.getAttribute('data-act') === 'tilde') { est.acc = t.checked; pintar(); }
-      else if (t.getAttribute('data-act') === 'var') { est.sel[+t.getAttribute('data-i')] = t.value; pintar(); }
+      if (t.getAttribute('data-act') === 'tilde') { conmutar(t.getAttribute('data-k'), t.checked); pintar(); }
+      else if (t.getAttribute('data-act') === 'var') { fijarVar(t.getAttribute('data-k'), +t.getAttribute('data-i'), t.value); pintar(); }
     }));
     root.addEventListener('keydown', seg(function (e) {
       var r = e.target.closest && e.target.closest('[role="radio"]');
@@ -596,7 +631,6 @@
       elegir(nx.k);
       root.querySelector('[data-r="' + nx.k + '"]').focus();
     }));
-    if (elExtra) elExtra.addEventListener('change', seg(function () { est.extra = elExtra.checked; pintar(); }));
 
     function pasosLoc() {
       var c = cuenta(osLista());
@@ -618,14 +652,12 @@
           ['kit_selections', JSON.stringify([{ kit_component_id: CFG.pack3Tarj.componente, variant_id: CFG.pack3Tarj.variante, quantity: 3 }])],
           ['quantity', '1']]];
       }
-      var a = accActivo();
-      if (a) {
+      accActivos().forEach(function (a) {
         var s = [['add_to_cart', a.cfg.id]];
         a.v.o.forEach(function (x, i) { if (x) s.push(['variation[' + i + ']', x]); });
         s.push(['quantity', '1']);
         p.push(s);
-      }
-      if (esTarj && est.extra) p.push([['add_to_cart', CFG.cargador.id], ['quantity', '1']]);
+      });
       return p;
     }
     function post(campos) {
@@ -683,6 +715,12 @@
         var kc = root.querySelector('[data-c="kit"]'); if (kc) kc.remove();
         PACKS = PACKS.filter(function (x) { return x.k !== 'kit'; }); est.k = '3'; pintar(); return;
       }
+      var abrio = false;
+      try { abrio = ofrecerHoja(); } catch (e) { abrio = false; cerrarHoja(true); }
+      if (!abrio) agregarYa();
+    }
+    function agregarYa() {
+      if (est.agregando || sinStock(est.k)) return;
       var ps = pasos(), kit = est.k === 'kit', antes = null, nativo = typeof window.msCarrito === 'function', ev = elegido(), val = totalTarjeta();
       est.agregando = true; est.error = false; pintar();
       carritoServidor().then(function (a) {
@@ -697,6 +735,65 @@
         est.agregando = false; pintar(); emitir('agregado', ev);
         if (!nativo) location.href = '/comprar/';
       }).catch(function () { est.agregando = false; est.error = kit ? 'kit' : 'gen'; try { pintar(); } catch (e) { caer(e); } });
+    }
+
+    // ---------- hoja "¿Le sumás algo?" (una vez por sesión, solo si no sumó ningún accesorio) ----------
+    var hoja = null, hojaPrev = null;
+    function hojaVista() {
+      return accOfrecidos().filter(function (a) { return a.cfg.hoja; }).sort(function (x, y) { return x.cfg.hoja - y.cfg.hoja; }).slice(0, 3);
+    }
+    function pintarHoja() {
+      if (!hoja) return;
+      ponerHtml(hoja.querySelector('.p-hl'), hojaVista().map(function (a) { return htmlFila(a, 'hoja'); }).join(''));
+    }
+    function cerrarHoja(sinAgregar) {
+      if (!hoja) return;
+      var h = hoja; hoja = null;
+      H.classList.remove('msp-hoja');
+      h.classList.remove('on');
+      setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 220);
+      d.removeEventListener('keydown', teclaHoja, true);
+      try { if (hojaPrev && hojaPrev.focus) hojaPrev.focus(); } catch (e) {}
+    }
+    function teclaHoja(e) { if (e.key === 'Escape') { e.preventDefault(); salirHoja(); } }
+    function salirHoja() { // "No, gracias": agrega solo el pack
+      try { Object.keys(est.accs).forEach(function (k) { est.accs[k].on = false; }); guardarUso(); } catch (e) {}
+      cerrarHoja(); agregarYa();
+    }
+    function sumarHoja() { cerrarHoja(); agregarYa(); }
+    function ofrecerHoja() {
+      var ya = false;
+      try { ya = !!sessionStorage.getItem('msp-hoja'); } catch (e) {}
+      if (ya || hoja || accActivos().length) return false;
+      var vs = hojaVista();
+      if (!vs.length) return false;
+      try { sessionStorage.setItem('msp-hoja', '1'); } catch (e) {}
+      hojaPrev = d.activeElement;
+      hoja = d.createElement('div');
+      hoja.id = 'msp-hoja'; hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-modal', 'true'); hoja.setAttribute('aria-label', '¿Le sumás algo?');
+      hoja.innerHTML = '<div class="p-bg" data-hoja="no"></div><div class="p-sh"><button type="button" class="p-x2" data-hoja="no" aria-label="Cerrar">×</button>' +
+        '<p class="p-ht">¿Le sumás algo?</p><div class="p-hl"></div>' +
+        '<button type="button" class="p-add" data-hoja="si">Agregar al carrito</button><button type="button" class="p-lk p-no" data-hoja="no">No, gracias</button></div>';
+      hoja.addEventListener('click', function (e) {
+        var t = e.target, b = t.closest && t.closest('[data-hoja],[data-act]');
+        if (!b) return;
+        try {
+          var h2 = b.getAttribute('data-hoja');
+          if (h2 === 'si') { sumarHoja(); return; }
+          if (h2 === 'no') { salirHoja(); return; }
+          if (b.getAttribute('data-act') === 'sumar') { conmutar(b.getAttribute('data-k')); pintar(); pintarHoja(); }
+        } catch (err) { if (hoja) sumarHoja(); }
+      });
+      hoja.addEventListener('change', function (e) {
+        var t = e.target;
+        try { if (t.getAttribute('data-act') === 'var') { fijarVar(t.getAttribute('data-k'), +t.getAttribute('data-i'), t.value); pintar(); pintarHoja(); } } catch (err) {}
+      });
+      d.body.appendChild(hoja);
+      pintarHoja();
+      H.classList.add('msp-hoja');
+      d.addEventListener('keydown', teclaHoja, true);
+      setTimeout(function () { if (hoja) { hoja.classList.add('on'); var pb = hoja.querySelector('[data-hoja="si"]'); if (pb) pb.focus(); } }, 10);
+      return true;
     }
     elAdd.addEventListener('click', seg(agregar));
     bBtn.addEventListener('click', seg(agregar));
@@ -742,6 +839,8 @@
       }).catch(function () {});
     }
 
+    pintar();
+    lista().forEach(function (c) { cargarAcc(c.k); });
     pintar();
     window.msPacks = { el: root, elegido: elegido, on: function (ev, fn) { if (oyentes[ev] && typeof fn === 'function') oyentes[ev].push(fn); }, montadoMs: Math.round(t0) };
     H.classList.add('msp-on');

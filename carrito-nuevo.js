@@ -104,7 +104,8 @@
   /* Qué sugerir: lista ordenada de candidatos; se ofrece el primero con stock */
   function candidatos(S, u) {
     var c = [], acc = CFG.porUso[u];
-    function acce(k) { if (k && !S[k] && !(S.kit && k === 'K') && !(k === 'T' && S.tarjeta)) c.push({ t: 'acc', k: k }); }
+    // El Key Tag se ofrece siempre (con el kit o si ya tiene uno): el cliente decide si quiere más.
+    function acce(k) { if (k && (k === 'K' || !S[k]) && !(k === 'T' && S.tarjeta)) c.push({ t: 'acc', k: k }); }
     if (S.L > 0 && S.L < 3 && !S.kit) {
       var v = S.v.iOS > S.v.Android ? 'iOS' : S.v.Android > S.v.iOS ? 'Android' : (S.ult || 'Android');
       c.push({ t: 'x2', v: v, falta: 3 - S.L });
@@ -113,7 +114,7 @@
     }
     if (S.L >= 3) {
       if (u === 'billetera' && S.tarjeta) { if (!S.C) c.push({ t: 'acc', k: 'C' }); } else acce(acc);
-      if (S.kit) { acce('F'); acce('C'); } else if (!acc) acce('K');
+      acce('F'); acce('K'); if (S.tarjeta) acce('C'); acce('T');
       return c;
     }
     if (S.tarjeta) { acce('C'); return c; }

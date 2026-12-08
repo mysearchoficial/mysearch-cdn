@@ -100,8 +100,6 @@
       'html.msenc-colfija.msl .section-single-product>.col-md-8>[data-store^="product-image"]{position:static}' +
       'html.msnuevo .section-single-product>.col>.page-header{padding-top:0}' +
       'html.msnuevo.msl .section-single-product>.col-md-8>[data-store^="product-image"]{top:112px}' +
-      /* sin los scripts viejos no está html.msl: la galería se fija igual mientras baja la columna de compra */
-      'html.msnuevo:not(.msenc-colfija) .section-single-product>.col-md-8>[data-store^="product-image"]{position:sticky;top:112px;z-index:1}' +
       /* con la caja de compra propia (html.msp-on) se saca de arriba lo que ella ya dice */
       'html.msnuevo.msp-on .section-single-product>.col>.labels{display:none}' +
       'html.msnuevo.msp-on .section-single-product [data-store^="product-price-"],html.msnuevo.msp-on .section-single-product [data-nubesdk-slot="after_product_detail_price"]{display:none}' +
@@ -121,7 +119,7 @@
   var path = location.pathname;
   var soloEnvio = /\/productos\/(funda|cargador)/.test(path);
   function texto() {
-    if (ahora < DESDE) return { href: LOC, html: '<span><b>Kit Black Friday</b> hasta el 31/12 · <u>Ver el kit →</u></span>' };
+    if (ahora < DESDE) return { href: LOC, html: '<span><b>Kit Black Friday</b> · <u>Ver el kit →</u></span>' };
     if (soloEnvio) return { href: '', html: '<span>Envío gratis desde $95.000</span>' };
     return { href: LOC, html: '<span><b>3x2 en localizadores</b> · Envío gratis desde $95.000</span>' };
   }
@@ -147,16 +145,7 @@
     var ck = d.querySelector('.js-notification-cookie-banner .col');
     if (ck && !ck.getAttribute('data-ms')) { ck.setAttribute('data-ms', '1'); ck.textContent = 'Usamos cookies para que la tienda funcione.'; }
   }
-  function fijar() {
-    var c = d.querySelector('.section-single-product>.col'), g = d.querySelector('.section-single-product>.col-md-8 .row');
-    if (!c || !g) return;
-    H.classList.toggle('msenc-colfija', innerWidth >= 1024 && c.offsetHeight + 40 < g.offsetHeight);
-  }
-  function arrancar() {
-    poner();
-    fijar();
-    setTimeout(fijar, 1500); setTimeout(fijar, 4000);
-    addEventListener('resize', fijar);
-  }
+  // Nada queda fijo al bajar (ni fotos ni columna de compra): al dueño no le gusta que se muevan solas.
+  function arrancar() { poner(); }
   if (d.body) arrancar(); else d.addEventListener('DOMContentLoaded', arrancar);
 }();
