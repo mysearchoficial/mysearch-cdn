@@ -15,7 +15,7 @@
     if (!document.body || document.getElementById('msnuevo-tag')) return;
     var a = document.createElement('a');
     a.id = 'msnuevo-tag'; a.href = '?nuevo=0'; a.textContent = 'Versión nueva · salir';
-    a.style.cssText = 'position:fixed;left:8px;bottom:84px;z-index:2147483000;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
+    a.style.cssText = 'position:fixed;left:8px;top:100px;z-index:2147483000;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
     document.body.appendChild(a);
   };
   if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);

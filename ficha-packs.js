@@ -355,7 +355,9 @@
       S + ' .p-pl button small{display:block;font:500 10px Inter,sans-serif}' +
       S + ' .p-lk{display:block;margin:10px 0 0;padding:4px 0;border:0;background:none;color:' + AZ + ';font:600 12.5px Inter,sans-serif;text-decoration:underline;text-align:left;cursor:pointer}' +
       // renglones de accesorio dentro de la tarjeta, como el cargador de la versión vieja
-      S + ' .p-fs{margin:12px 0 0}' +
+      S + ' .p-fs{margin:0}' +
+      S + ' .p-h2{margin:0 0 8px;font:800 15px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + '}' +
+      S + ' .p-u2{margin:16px 0 0}' +
       S + ' .p-ar{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;column-gap:10px;align-items:center;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#f7f5ef;cursor:pointer;color:' + AZ + '}' +
       S + ' .p-ar.on{box-shadow:inset 0 0 0 1.5px ' + AZ + '}' +
       S + ' .p-ar input{width:22px;height:22px;margin:0;accent-color:' + AZ + ';cursor:pointer}' +
@@ -418,7 +420,8 @@
         '#msp-bar strong{display:block;margin-top:2px;font:800 20px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + ';white-space:nowrap}' +
         '#msp-bar button{flex:none;height:46px;margin:0;padding:0 18px;border:0;border-radius:14px;background:' + AZ + ';color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}#msp-bar.k button{background:' + R + '}' +
         '#msp-bar button:disabled{opacity:.65}' +
-        'html.msp-bar-on .btn-whatsapp,html.msp-bar-on .js-btn-fixed-bottom{transform:translateY(calc(-1 * var(--msp-bh,0px)))}' +
+        'html.msp-bar-on .btn-whatsapp,html.msp-bar-on .js-btn-fixed-bottom{transform:translateY(calc(-1 * var(--msp-wa,0px)))}' +
+        'html.msp-bar-pad body{padding-bottom:var(--msp-bh,76px)!important}' +
         'html.msp-sel:not(.msp-bar-on) .btn-whatsapp,html.msp-sel:not(.msp-bar-on) .js-btn-fixed-bottom{opacity:0;pointer-events:none}' +
       '}' +
       '@media(max-width:374px){#msp-bar{gap:8px;padding-left:12px;padding-right:12px}#msp-bar strong{font-size:18px}#msp-bar button{padding:0 12px;font-size:14px}}';
@@ -443,7 +446,7 @@
         '</div><div class="p-pie"></div></div>';
     });
     h += '</div>';
-    h += '<button type="button" class="p-add" id="msp-add"></button><div id="msp-err" role="alert"></div>';
+    h += '<button type="button" class="p-add" id="msp-add"></button><div id="msp-err" role="alert"></div><div class="p-z p-u2" id="msp-u"></div>';
     root.innerHTML = h;
     form.parentNode.insertBefore(root, form);
 
@@ -452,7 +455,7 @@
     bar.innerHTML = '<div><small></small><strong></strong></div><button type="button">Agregar</button>';
     d.body.appendChild(bar);
 
-    var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err');
+    var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err'), elU = root.querySelector('#msp-u');
     var bSm = bar.querySelector('small'), bPr = bar.querySelector('strong'), bBtn = bar.querySelector('button');
 
     // ---------- vistas ----------
@@ -512,12 +515,12 @@
       if (!of.length) {
         if (!cargando) return '';
         for (var q = 0; q < (esLoc ? 3 : 1); q++) s += '<div class="p-ar p-ld"><span class="p-ai"></span><span class="p-an"><b>&nbsp;</b></span></div>';
-        return '<div class="p-fs">' + s + '</div>';
+        return '<div class="p-fs"><p class="p-h2">Sumale a tu pedido</p>' + s + '</div>';
       }
       var tope = esLoc ? 3 : of.length;
       of.forEach(function (a, i) { if (i < tope || est.mas) s += htmlFila(a, 'fila'); });
       if (of.length > tope) s += '<button type="button" class="p-lk" data-act="mas" data-f="mas">' + (est.mas ? '‹ Ver menos' : 'Ver más accesorios ›') + '</button>';
-      return '<div class="p-fs">' + s + '</div>';
+      return '<div class="p-fs"><p class="p-h2">Sumale a tu pedido</p>' + s + '</div>';
     }
     function htmlPrecio(x) {
       if (sinStock(x.k)) return '<strong>Sin stock</strong>';
@@ -539,7 +542,7 @@
         r.setAttribute('aria-checked', on ? 'true' : 'false'); r.setAttribute('aria-disabled', g ? 'true' : 'false'); r.tabIndex = on ? 0 : -1;
         ponerHtml(c.querySelector('.p-pr'), htmlPrecio(x));
         var pie = c.querySelector('.p-pie');
-        ponerHtml(pie, on && !g ? htmlCelular() + htmlFilas() : '');
+        ponerHtml(pie, on && !g ? htmlCelular() : '');
       });
       root.classList.toggle('k', est.k === 'kit');
       var tot = total();
@@ -547,6 +550,7 @@
       elAdd.textContent = sinActual ? 'Sin stock' : est.agregando ? 'Agregando…' : etiqueta();
       var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
       ponerHtml(elErr, msg);
+      ponerHtml(elU, htmlFilas());
       var nom = (est.k === 'kit' ? 'Kit' : sel.titulo) + (osTexto() ? ' · ' + osTexto() : '') + textoAcc();
       var fb = est.k + nom + tot + est.agregando + sinActual;
       if (fb !== ultimo) {
@@ -805,21 +809,37 @@
       var cs = getComputedStyle(c);
       return cs.display === 'none' || cs.visibility === 'hidden' ? 0 : c.offsetHeight;
     }
-    var fuera = false;
+    // En celular la barra está desde que carga; solo se esconde mientras el botón principal se ve entero (nunca falta un botón).
+    var btnVisible = false;
     function barra() {
       if (!bar.parentNode) return;
       var movil = window.matchMedia('(max-width:767px)').matches;
-      var mostrar = movil && fuera;
+      var mostrar = movil && !btnVisible, ck = movil ? cookies() : 0;
       bar.classList.toggle('on', mostrar);
       H.classList.toggle('msp-bar-on', mostrar);
-      if (mostrar) { bar.style.bottom = cookies() + 'px'; H.style.setProperty('--msp-bh', bar.offsetHeight + 'px'); }
+      H.classList.toggle('msp-bar-pad', movil);
+      if (movil) {
+        var bh = bar.offsetHeight + ck;
+        bar.style.bottom = ck + 'px';
+        H.style.setProperty('--msp-bh', bh + 'px');
+        // El WhatsApp flotante sube solo lo que falta para quedar por encima de la barra.
+        var wa = d.querySelector('.btn-whatsapp');
+        if (wa) {
+          var dy = parseFloat(H.style.getPropertyValue('--msp-wa')) || 0, nat = wa.getBoundingClientRect().bottom + (H.classList.contains('msp-bar-on') ? dy : 0);
+          H.style.setProperty('--msp-wa', mostrar ? Math.max(0, Math.round(nat - (window.innerHeight - bh - 8))) + 'px' : '0px');
+        }
+      }
     }
+    var rafB = 0;
+    function barraRaf() { if (!rafB) rafB = requestAnimationFrame(function () { rafB = 0; try { barra(); } catch (e) {} }); }
+    window.addEventListener('scroll', barraRaf, { passive: true });
+    [400, 1200, 2500].forEach(function (t) { setTimeout(function () { try { barra(); } catch (e) {} }, t); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         var r = es[es.length - 1];
-        fuera = !r.isIntersecting && r.boundingClientRect.bottom < 0;
+        btnVisible = r.isIntersecting && r.intersectionRatio >= 0.98;
         barra();
-      }).observe(elAdd);
+      }, { threshold: [0, 0.98, 1] }).observe(elAdd);
       new IntersectionObserver(function (es) { if (root.parentNode) H.classList.toggle('msp-sel', es[es.length - 1].isIntersecting); }).observe(root);
     }
     window.addEventListener('resize', barra);
@@ -839,7 +859,7 @@
       }).catch(function () {});
     }
 
-    pintar();
+    pintar(); barra();
     lista().forEach(function (c) { cargarAcc(c.k); });
     pintar();
     window.msPacks = { el: root, elegido: elegido, on: function (ev, fn) { if (oyentes[ev] && typeof fn === 'function') oyentes[ev].push(fn); }, montadoMs: Math.round(t0) };

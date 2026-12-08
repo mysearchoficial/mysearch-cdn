@@ -19,7 +19,7 @@ try {
     if (!document.body || document.getElementById('msnuevo-tag')) return;
     var a = document.createElement('a');
     a.id = 'msnuevo-tag'; a.href = '?nuevo=0'; a.textContent = 'Versión nueva · salir';
-    a.style.cssText = 'position:fixed;left:8px;bottom:84px;z-index:2147483000;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
+    a.style.cssText = 'position:fixed;left:8px;top:100px;z-index:2147483000;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
     document.body.appendChild(a);
   };
   if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
@@ -78,6 +78,77 @@ try {
 }();
 
 } catch (e) { if (window.console) console.error('ms.js: huecos.js', e); }
+
+/* ---- faq-plegable.js ---- */
+try {
+/* My Search · Preguntas frecuentes plegables.
+   El editor de páginas de Tiendanube borra <details>, así que la página trae cada pregunta como
+   <h3 class="msfaq-q"> seguida de su respuesta (<p>). Acá se arman las tarjetas plegables.
+   Sin este script la página se lee igual, con todas las respuestas a la vista. */
+!function () {
+  var d = document, qs = d.querySelectorAll('h3.msfaq-q');
+  if (!qs.length) return;
+  var st = d.createElement('style');
+  st.textContent =
+    '.msfaq{background:#fff;border:1px solid #e2e2dc;border-radius:12px;margin:0 0 10px;padding:0 16px}' +
+    '.msfaq h3.msfaq-q{margin:0!important;padding:15px 28px 15px 0!important;cursor:pointer;position:relative;font-size:16px!important}' +
+    '.msfaq h3.msfaq-q:after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid #13294b;border-bottom:2px solid #13294b;transform:rotate(45deg);transition:transform .2s}' +
+    '.msfaq.on h3.msfaq-q:after{transform:rotate(-135deg);margin-top:-2px}' +
+    '.msfaq .msfaq-a{display:none;padding:0 0 15px}.msfaq.on .msfaq-a{display:block}' +
+    '.msfaq .msfaq-a p{margin:0!important}';
+  d.head.appendChild(st);
+  [].forEach.call(qs, function (q) {
+    var a = q.nextElementSibling;
+    if (!a || a.tagName !== 'P') return;
+    var box = d.createElement('div'); box.className = 'msfaq';
+    var cuerpo = d.createElement('div'); cuerpo.className = 'msfaq-a';
+    q.parentNode.insertBefore(box, q);
+    box.appendChild(q); cuerpo.appendChild(a); box.appendChild(cuerpo);
+    q.setAttribute('role', 'button'); q.setAttribute('tabindex', '0'); q.setAttribute('aria-expanded', 'false');
+    function cambiar() { var on = box.classList.toggle('on'); q.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    q.addEventListener('click', cambiar);
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cambiar(); } });
+    if (q.id && location.hash === '#' + q.id) { box.classList.add('on'); q.setAttribute('aria-expanded', 'true'); }
+  });
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: faq-plegable.js', e); }
+
+/* ---- paginas.js ---- */
+try {
+/* My Search · Arreglos de las páginas de contenido (Preguntas frecuentes, ¿Quiénes somos?).
+   El editor de páginas de Tiendanube borra display, box-sizing y object-fit de los estilos inline:
+   los botones con fondo quedaban en línea y encimados. */
+!function () {
+  var d = document;
+  if (!d.body || !/template-page/.test(d.body.className)) return;
+  var st = d.createElement('style');
+  st.textContent =
+    '.template-page .user-content a[style*="background"]{display:block!important;box-sizing:border-box;max-width:100%;text-align:center;border-radius:12px}' +
+    '.template-page .user-content ul[style*="background"]{border-radius:12px}' +
+    '.template-page .user-content img[width][height]{object-fit:cover;object-position:center 30%}';
+  d.head.appendChild(st);
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: paginas.js', e); }
+
+/* ---- contacto.js ---- */
+try {
+/* My Search · Contacto: WhatsApp grande primero, horario, Instagram, mail, despacho y links a FAQ y garantía.
+   El texto de la página lo arma Tiendanube desde la configuración (solo texto plano): acá se reemplaza el párrafo de arriba.
+   Abajo sigue lo nativo (teléfonos, mail, dirección y el formulario). */
+!function () {
+  var d = document;
+  if (!d.body || !/template-contact/.test(d.body.className)) return;
+  var p = d.querySelector('.contact-page p.mb-4');
+  if (!p) return;
+  var box = d.createElement('div');
+  box.id = 'mscontacto';
+  box.innerHTML = "<div style=\"max-width:720px;margin:0 auto;box-sizing:border-box;overflow-wrap:break-word;\">\n<p style=\"margin:0 0 16px;font-size:16px;line-height:1.55;color:#181818;\">Escribinos y te contestamos nosotros, Matías y Franco. Del otro lado no hay un bot.</p>\n<a href=\"https://wa.me/5493816155468?text=Hola%21%20Tengo%20una%20consulta\" target=\"_blank\" rel=\"noopener\" style=\"display:block;box-sizing:border-box;max-width:100%;text-align:center;background:#1a9e4f;color:#ffffff;text-decoration:none;font-weight:700;font-size:19px;padding:20px 18px;border-radius:12px;margin:0 0 12px;\">Escribinos por WhatsApp<br><span style=\"font-weight:400;font-size:14px;\">+54 9 381 615-5468</span></a>\n<ul style=\"list-style:none;margin:18px 0 8px;padding:0;\">\n<li style=\"margin:0 0 12px;font-size:16px;line-height:1.45;color:#181818;\"><b>Horario:</b> todos los días de 8 a 20 h.</li>\n<li style=\"margin:0 0 12px;font-size:16px;line-height:1.45;color:#181818;\"><b>Instagram:</b> <a href=\"https://www.instagram.com/mysearchoficial/\" target=\"_blank\" rel=\"noopener\" style=\"color:#13294b;\">@mysearchoficial</a></li>\n<li style=\"margin:0 0 12px;font-size:16px;line-height:1.45;color:#181818;\"><b>Mail:</b> <a href=\"mailto:mysearchoficial@gmail.com\" style=\"color:#13294b;word-break:break-all;\">mysearchoficial@gmail.com</a></li>\n<li style=\"margin:0 0 12px;font-size:16px;line-height:1.45;color:#181818;\"><b>Envíos:</b> despachamos de lunes a viernes. Si comprás antes de las 13 h, sale ese mismo día.</li>\n</ul>\n<h2 style=\"margin:26px 0 10px;font-size:22px;line-height:1.25;color:#13294b;\">Antes de escribir</h2>\n<a href=\"/preguntas-frecuentes/\" style=\"display:block;box-sizing:border-box;max-width:100%;text-align:center;background:#d6f367;color:#13294b;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:12px;margin:0 0 12px;\">Preguntas frecuentes</a>\n<a href=\"/preguntas-frecuentes/#garantia\" style=\"display:block;box-sizing:border-box;max-width:100%;text-align:center;background:#d6f367;color:#13294b;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:12px;margin:0 0 12px;\">Garantía de 30 días</a>\n<h2 style=\"margin:26px 0 10px;font-size:22px;line-height:1.25;color:#13294b;\">¿Preferís dejar un mensaje?</h2>\n<p style=\"margin:0 0 15px;font-size:15px;line-height:1.55;color:#181818;\">Completá el formulario y te respondemos por mail.</p>\n</div>";
+  p.parentNode.replaceChild(box, p);
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: contacto.js', e); }
 
 /* ---- sello-wigy.js ---- */
 try {
@@ -1153,7 +1224,7 @@ try {
   var d = document, H = d.documentElement;
   var IMG = 'https://cdn.jsdelivr.net/gh/mysearchoficial/mysearch-cdn@9d907284a173b61a90116dd5981011a382d68a72/img/acc/';
   var RTE = 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/';
-  var LLEGA = ['¿Cuándo me llega?', 'Despachamos dentro de las 24 h hábiles de tu compra, por Andreani. Tarda 2 a 3 días hábiles; a la Patagonia, 3 a 5.'];
+  var LLEGA = ['¿Cuándo me llega?', 'Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente, por Andreani. Tarda 2 a 3 días hábiles; a la Patagonia, 3 a 5.'];
   var TRAE = ['¿Trae el localizador?', 'No, se compra aparte. Lo podés sumar acá abajo.'];
   var LOC = { id: '334471967', url: '/productos/localizador-mysearch/', nombre: 'Localizador MySearch', th: RTE + 'ms-th-localizador.jpg', os: true };
   var TARJ = { id: '375874883', url: '/productos/tarjeta-localizadora-mysearch-1pxep/', nombre: 'Tarjeta Localizadora', th: RTE + 'ms-th-tarjeta.jpg' };
@@ -1896,7 +1967,9 @@ try {
       S + ' .p-pl button small{display:block;font:500 10px Inter,sans-serif}' +
       S + ' .p-lk{display:block;margin:10px 0 0;padding:4px 0;border:0;background:none;color:' + AZ + ';font:600 12.5px Inter,sans-serif;text-decoration:underline;text-align:left;cursor:pointer}' +
       // renglones de accesorio dentro de la tarjeta, como el cargador de la versión vieja
-      S + ' .p-fs{margin:12px 0 0}' +
+      S + ' .p-fs{margin:0}' +
+      S + ' .p-h2{margin:0 0 8px;font:800 15px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + '}' +
+      S + ' .p-u2{margin:16px 0 0}' +
       S + ' .p-ar{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;column-gap:10px;align-items:center;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#f7f5ef;cursor:pointer;color:' + AZ + '}' +
       S + ' .p-ar.on{box-shadow:inset 0 0 0 1.5px ' + AZ + '}' +
       S + ' .p-ar input{width:22px;height:22px;margin:0;accent-color:' + AZ + ';cursor:pointer}' +
@@ -1959,7 +2032,8 @@ try {
         '#msp-bar strong{display:block;margin-top:2px;font:800 20px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + ';white-space:nowrap}' +
         '#msp-bar button{flex:none;height:46px;margin:0;padding:0 18px;border:0;border-radius:14px;background:' + AZ + ';color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}#msp-bar.k button{background:' + R + '}' +
         '#msp-bar button:disabled{opacity:.65}' +
-        'html.msp-bar-on .btn-whatsapp,html.msp-bar-on .js-btn-fixed-bottom{transform:translateY(calc(-1 * var(--msp-bh,0px)))}' +
+        'html.msp-bar-on .btn-whatsapp,html.msp-bar-on .js-btn-fixed-bottom{transform:translateY(calc(-1 * var(--msp-wa,0px)))}' +
+        'html.msp-bar-pad body{padding-bottom:var(--msp-bh,76px)!important}' +
         'html.msp-sel:not(.msp-bar-on) .btn-whatsapp,html.msp-sel:not(.msp-bar-on) .js-btn-fixed-bottom{opacity:0;pointer-events:none}' +
       '}' +
       '@media(max-width:374px){#msp-bar{gap:8px;padding-left:12px;padding-right:12px}#msp-bar strong{font-size:18px}#msp-bar button{padding:0 12px;font-size:14px}}';
@@ -1984,7 +2058,7 @@ try {
         '</div><div class="p-pie"></div></div>';
     });
     h += '</div>';
-    h += '<button type="button" class="p-add" id="msp-add"></button><div id="msp-err" role="alert"></div>';
+    h += '<button type="button" class="p-add" id="msp-add"></button><div id="msp-err" role="alert"></div><div class="p-z p-u2" id="msp-u"></div>';
     root.innerHTML = h;
     form.parentNode.insertBefore(root, form);
 
@@ -1993,7 +2067,7 @@ try {
     bar.innerHTML = '<div><small></small><strong></strong></div><button type="button">Agregar</button>';
     d.body.appendChild(bar);
 
-    var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err');
+    var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err'), elU = root.querySelector('#msp-u');
     var bSm = bar.querySelector('small'), bPr = bar.querySelector('strong'), bBtn = bar.querySelector('button');
 
     // ---------- vistas ----------
@@ -2053,12 +2127,12 @@ try {
       if (!of.length) {
         if (!cargando) return '';
         for (var q = 0; q < (esLoc ? 3 : 1); q++) s += '<div class="p-ar p-ld"><span class="p-ai"></span><span class="p-an"><b>&nbsp;</b></span></div>';
-        return '<div class="p-fs">' + s + '</div>';
+        return '<div class="p-fs"><p class="p-h2">Sumale a tu pedido</p>' + s + '</div>';
       }
       var tope = esLoc ? 3 : of.length;
       of.forEach(function (a, i) { if (i < tope || est.mas) s += htmlFila(a, 'fila'); });
       if (of.length > tope) s += '<button type="button" class="p-lk" data-act="mas" data-f="mas">' + (est.mas ? '‹ Ver menos' : 'Ver más accesorios ›') + '</button>';
-      return '<div class="p-fs">' + s + '</div>';
+      return '<div class="p-fs"><p class="p-h2">Sumale a tu pedido</p>' + s + '</div>';
     }
     function htmlPrecio(x) {
       if (sinStock(x.k)) return '<strong>Sin stock</strong>';
@@ -2080,7 +2154,7 @@ try {
         r.setAttribute('aria-checked', on ? 'true' : 'false'); r.setAttribute('aria-disabled', g ? 'true' : 'false'); r.tabIndex = on ? 0 : -1;
         ponerHtml(c.querySelector('.p-pr'), htmlPrecio(x));
         var pie = c.querySelector('.p-pie');
-        ponerHtml(pie, on && !g ? htmlCelular() + htmlFilas() : '');
+        ponerHtml(pie, on && !g ? htmlCelular() : '');
       });
       root.classList.toggle('k', est.k === 'kit');
       var tot = total();
@@ -2088,6 +2162,7 @@ try {
       elAdd.textContent = sinActual ? 'Sin stock' : est.agregando ? 'Agregando…' : etiqueta();
       var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
       ponerHtml(elErr, msg);
+      ponerHtml(elU, htmlFilas());
       var nom = (est.k === 'kit' ? 'Kit' : sel.titulo) + (osTexto() ? ' · ' + osTexto() : '') + textoAcc();
       var fb = est.k + nom + tot + est.agregando + sinActual;
       if (fb !== ultimo) {
@@ -2346,21 +2421,37 @@ try {
       var cs = getComputedStyle(c);
       return cs.display === 'none' || cs.visibility === 'hidden' ? 0 : c.offsetHeight;
     }
-    var fuera = false;
+    // En celular la barra está desde que carga; solo se esconde mientras el botón principal se ve entero (nunca falta un botón).
+    var btnVisible = false;
     function barra() {
       if (!bar.parentNode) return;
       var movil = window.matchMedia('(max-width:767px)').matches;
-      var mostrar = movil && fuera;
+      var mostrar = movil && !btnVisible, ck = movil ? cookies() : 0;
       bar.classList.toggle('on', mostrar);
       H.classList.toggle('msp-bar-on', mostrar);
-      if (mostrar) { bar.style.bottom = cookies() + 'px'; H.style.setProperty('--msp-bh', bar.offsetHeight + 'px'); }
+      H.classList.toggle('msp-bar-pad', movil);
+      if (movil) {
+        var bh = bar.offsetHeight + ck;
+        bar.style.bottom = ck + 'px';
+        H.style.setProperty('--msp-bh', bh + 'px');
+        // El WhatsApp flotante sube solo lo que falta para quedar por encima de la barra.
+        var wa = d.querySelector('.btn-whatsapp');
+        if (wa) {
+          var dy = parseFloat(H.style.getPropertyValue('--msp-wa')) || 0, nat = wa.getBoundingClientRect().bottom + (H.classList.contains('msp-bar-on') ? dy : 0);
+          H.style.setProperty('--msp-wa', mostrar ? Math.max(0, Math.round(nat - (window.innerHeight - bh - 8))) + 'px' : '0px');
+        }
+      }
     }
+    var rafB = 0;
+    function barraRaf() { if (!rafB) rafB = requestAnimationFrame(function () { rafB = 0; try { barra(); } catch (e) {} }); }
+    window.addEventListener('scroll', barraRaf, { passive: true });
+    [400, 1200, 2500].forEach(function (t) { setTimeout(function () { try { barra(); } catch (e) {} }, t); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         var r = es[es.length - 1];
-        fuera = !r.isIntersecting && r.boundingClientRect.bottom < 0;
+        btnVisible = r.isIntersecting && r.intersectionRatio >= 0.98;
         barra();
-      }).observe(elAdd);
+      }, { threshold: [0, 0.98, 1] }).observe(elAdd);
       new IntersectionObserver(function (es) { if (root.parentNode) H.classList.toggle('msp-sel', es[es.length - 1].isIntersecting); }).observe(root);
     }
     window.addEventListener('resize', barra);
@@ -2380,7 +2471,7 @@ try {
       }).catch(function () {});
     }
 
-    pintar();
+    pintar(); barra();
     lista().forEach(function (c) { cargarAcc(c.k); });
     pintar();
     window.msPacks = { el: root, elegido: elegido, on: function (ev, fn) { if (oyentes[ev] && typeof fn === 'function') oyentes[ev].push(fn); }, montadoMs: Math.round(t0) };
@@ -2500,7 +2591,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "package",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra por Andreani, a tu casa o a sucursal. A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5).</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente, por Andreani a tu casa o a sucursal. A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5).</p>"
    }
   ],
   "tar": [
@@ -2537,7 +2628,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2564,7 +2655,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2596,7 +2687,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2608,7 +2699,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2640,7 +2731,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2672,7 +2763,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2704,7 +2795,7 @@ try {
    {
     "q": "¿Cuánto tarda en llegar?",
     "i": "return",
-    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+    "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
     "q": "¿Y si no me convence?",
@@ -2714,9 +2805,9 @@ try {
   ]
  },
  "corta": {
-  "tel": "543816155468",
+  "tel": "5493816155468",
   "horario": "de 8 a 20 h",
-  "despacho": "Despachamos dentro de las 24 h hábiles",
+  "despacho": "Sale el mismo día si comprás antes de las 13 h (lun. a vie.)",
   "garantiaLinea": "si no te sirve, te devolvemos la plata",
   "falla": "Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.",
   "waProducto": {
@@ -2734,7 +2825,7 @@ try {
   "transf": 10,
   "medios": "Pagás con Mercado Pago, tarjetas de crédito y débito, o transferencia.",
   "envios": [
-   "Despachamos dentro de las 24 h hábiles de tu compra por Andreani, a tu casa o a sucursal.",
+   "Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente, por Andreani a tu casa o a sucursal.",
    "A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5)."
   ],
   "gps": {
@@ -3135,7 +3226,7 @@ try {
      "i": "truck",
      "n": "24hs",
      "l": "Despacho",
-     "t": "Dentro de las 24 h hábiles de tu compra"
+     "t": "Mismo día si comprás antes de las 13 h"
     }
    ]
   },
@@ -3602,7 +3693,7 @@ try {
     return { e: e, t: t, s: s, i: ic };
   })();
   var RVCSS = ".msrv{padding:36px 0 30px;clear:both;width:100%;max-width:100vw;contain:inline-size}.msrv-in{max-width:min(1166px,100vw);margin:0 auto;padding:0 15px}.msrv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}.msrv-cta{display:flex;gap:10px;flex-wrap:wrap}.msrv-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}.msrv-col{flex:0 0 auto;max-width:100%;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;scroll-snap-align:start;background:#fff;border-radius:12px;padding:14px}.msrv-src{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#444;padding-top:5px;line-height:1.2}.msrv.n .msrv-strip{gap:10px;scroll-snap-type:x mandatory}.msrv.n .msrv-card{flex:0 0 100%;scroll-snap-align:start;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:10px}.msrv-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 2px}.msrv-wb{background:#1f2c34;color:#e9edef;border-radius:8px;padding:7px 9px 15px;font-size:var(--msrv-fs,11px);line-height:1.38;position:relative;font-family:\"Segoe UI\",Helvetica,Arial,sans-serif;word-wrap:break-word}.msrv-ig{display:flex;gap:7px;padding:4px 2px;font-size:var(--msrv-fs,11px);line-height:1.38;color:#262626;font-family:-apple-system,\"Segoe UI\",Helvetica,Arial,sans-serif}.msrv-m{position:fixed;inset:0;background:rgba(20,23,31,.6);z-index:100000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}html.msl .msrv h2{text-align:left!important;font-size:24px!important;color:#13294b!important}html.msl .msrv h2+p{text-align:left!important}.msrv *{box-sizing:border-box}.msrv-head h2{margin:0 0 4px}.msrv-head p{margin:0;color:#444;font-size:15px}.msrv-b{font:inherit;font-weight:600;font-size:14px;border-radius:99px;padding:11px 22px;cursor:pointer;border:2px solid #13294a;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}.msrv-b.f{background:#13294a;color:#fff!important}.msrv-b.o{background:transparent;color:#13294a!important}.msrv-hs{position:relative;padding:0 50px}.msrv-arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#13294a;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;display:flex;align-items:center;justify-content:center}.msrv-arr.l{left:0}.msrv-arr.r{right:0}.msrv-c{max-width:100%}.msrv-c img{display:block;width:100%;height:auto;border-radius:6px}.msrv-src svg{width:14px;height:14px;flex:0 0 auto}.msrv-src b{font-weight:600;color:#14171f}.msrv-dt{color:#777}.msrv-dt:before{content:\"·\";margin-right:5px}.msrv.c .msrv-head{flex-direction:column;align-items:center;text-align:center}.msrv.c .msrv-head p{margin-bottom:4px}.msrv-note{text-align:center;font-size:13px;color:#444;margin:12px 0 0}.msrv.n{padding:20px 0 18px}.msrv.n .msrv-head{display:block;text-align:center;margin-bottom:12px}.msrv.n .msrv-head p{font-size:13.5px;color:#555}.msrv.n .msrv-hs{padding:0}.msrv.n .msrv-src{font-size:10.5px}.msrv.n .msrv-src svg{width:13px;height:13px}.msrv-nav .msrv-arr{position:static;transform:none;width:32px;height:32px;font-size:17px}.msrv-nav span{font-size:12px;color:#666}.msrv.n .msrv-cta{justify-content:center;margin-top:12px}.msrv.n .msrv-b{padding:9px 16px;font-size:13px}.msrv-wb .tm{position:absolute;right:7px;bottom:3px;font-size:.78em;color:#8696a0}.msrv-ig+.msrv-ig{margin-top:6px}.msrv-ig .av{flex:0 0 2em;height:2em;border-radius:50%;background:#c7c7c7}.msrv-ig b{font-weight:600}.msrv-ig .mt{color:#8e8e8e;font-size:.85em}.msrv-tr{font-size:10.5px;color:#777;margin-top:2px}.msrv-lk{font:inherit;font-size:inherit;color:#13294a;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.msrv-shot{display:none;width:100%;border-radius:6px;margin-top:4px}.msrv-card.open .msrv-shot{display:block}.msrv-m.on{display:flex}.msrv-mb{background:#ebebe9;border-radius:16px;max-width:600px;width:100%;padding:20px;position:relative}.msrv-mb h3{margin:0 0 12px;color:#13294a}.msrv-mb .it{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px}.msrv-mb .it img{display:block;width:100%;border-radius:6px}.msrv-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;line-height:1}";
-  var RVWA = 'https://wa.me/543816155468?text=' + encodeURIComponent('Hola! Quiero contarles cómo me fue con mi localizador MySearch 🙂');
+  var RVWA = 'https://wa.me/5493816155468?text=' + encodeURIComponent('Hola! Quiero contarles cómo me fue con mi localizador MySearch 🙂');
   function rvU(k) { return 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-resena-' + k + '.webp'; }
   function rvB(s) { return esc(s).replace(/\n/g, '<br>'); }
   function rvS(a, t) { return '<span class="msrv-src">' + RV.i[a] + '<b>' + (a == 'ig' ? 'Instagram' : 'WhatsApp') + '</b><span class="msrv-dt">' + t + '</span></span>'; }

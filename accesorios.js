@@ -9,7 +9,7 @@
   var d = document, H = d.documentElement;
   var IMG = 'https://cdn.jsdelivr.net/gh/mysearchoficial/mysearch-cdn@9d907284a173b61a90116dd5981011a382d68a72/img/acc/';
   var RTE = 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/';
-  var LLEGA = ['¿Cuándo me llega?', 'Despachamos dentro de las 24 h hábiles de tu compra, por Andreani. Tarda 2 a 3 días hábiles; a la Patagonia, 3 a 5.'];
+  var LLEGA = ['¿Cuándo me llega?', 'Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente, por Andreani. Tarda 2 a 3 días hábiles; a la Patagonia, 3 a 5.'];
   var TRAE = ['¿Trae el localizador?', 'No, se compra aparte. Lo podés sumar acá abajo.'];
   var LOC = { id: '334471967', url: '/productos/localizador-mysearch/', nombre: 'Localizador MySearch', th: RTE + 'ms-th-localizador.jpg', os: true };
   var TARJ = { id: '375874883', url: '/productos/tarjeta-localizadora-mysearch-1pxep/', nombre: 'Tarjeta Localizadora', th: RTE + 'ms-th-tarjeta.jpg' };
