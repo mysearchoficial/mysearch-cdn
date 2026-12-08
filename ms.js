@@ -19,13 +19,65 @@ try {
     if (!document.body || document.getElementById('msnuevo-tag')) return;
     var a = document.createElement('a');
     a.id = 'msnuevo-tag'; a.href = '?nuevo=0'; a.textContent = 'Versión nueva · salir';
-    a.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483647;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
+    a.style.cssText = 'position:fixed;left:8px;bottom:84px;z-index:2147483000;background:#13294b;color:#fff;font:600 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;opacity:.85;text-decoration:none';
     document.body.appendChild(a);
   };
   if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
 }();
 
 } catch (e) { if (window.console) console.error('ms.js: nuevo-flag.js', e); }
+
+/* ---- sin-popup.js ---- */
+try {
+/* My Search · Sin el popup de $3.000 (Perfit / Marketing Nube) en las fichas y en el carrito.
+   Decisión de los dueños (07/12/2026): tapa la compra. En la home y el resto sigue igual. */
+!function () {
+  var d = document, b = d.body;
+  if (!b || !/\btemplate-(product|cart)\b/.test(b.className)) return;
+  var st = d.createElement('style');
+  st.textContent = '.p-layer{display:none!important}body.p-popup-open{overflow:auto!important}';
+  d.head.appendChild(st);
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: sin-popup.js', e); }
+
+/* ---- huecos.js ---- */
+try {
+/* My Search · Sin huecos en las fichas.
+   El CSS avanzado reserva alto fijo (min-height de 224 a 4.450 px) en los espacios donde dibuja Wigy, para que la
+   página no salte mientras carga. Cuando lo de adentro es más bajo que la reserva queda un hueco en blanco (en PC,
+   hasta 2.700 px en la Funda). Con lo nuevo (sin Wigy) la reserva no hace falta; con lo viejo se suelta apenas el
+   contenido ya se dibujó y dejó de cambiar de alto. */
+!function () {
+  var d = document;
+  if (!d.querySelector('[data-store^="product-info-"]')) return;
+  if (window.msNuevo) {
+    var st = d.createElement('style');
+    st.textContent = '[data-nubesdk-slot]{min-height:0!important}';
+    d.head.appendChild(st);
+    return;
+  }
+  var alto = {}, vueltas = 0;
+  function contenido(s) {
+    var h = 0;
+    for (var i = 0; i < s.children.length; i++) h += s.children[i].getBoundingClientRect().height;
+    return Math.round(h);
+  }
+  var t = setInterval(function () {
+    var slots = d.querySelectorAll('[data-nubesdk-slot]'), pendientes = 0;
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i], k = s.getAttribute('data-nubesdk-slot');
+      if (s.style.minHeight === '0px') continue;
+      if (parseFloat(getComputedStyle(s).minHeight) < 1) continue;
+      var h = contenido(s);
+      if (h > 40 && alto[k] === h) s.style.minHeight = '0px';
+      else { alto[k] = h; pendientes++; }
+    }
+    if (!pendientes || ++vueltas > 60) clearInterval(t);
+  }, 700);
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: huecos.js', e); }
 
 /* ---- sello-wigy.js ---- */
 try {
@@ -1124,8 +1176,8 @@ try {
     '334472124': {
       nombre: 'Key Tag', nota: 'Localizador no incluido', titulo: 'Elegí tu color', props: ['Color'],
       th: { Negro: 'ms-th-keytag-negro.jpg', Azul: 'ms-th-keytag-azul.jpg', _: 'ms-th-keytag-negro.jpg' },
-      checks: ['Para llevar tu localizador MySearch con la argolla', 'Va en las llaves, la mochila, la cartera o la valija', 'Localizador no incluido: lo comprás aparte', '30 días de garantía'],
-      faq: [TRAE, ['¿Dónde lo puedo usar?', 'En las llaves, la mochila, la cartera o la valija: donde entre la argolla.'], LLEGA],
+      checks: ['Estuche que protege tu localizador MySearch', 'Va en las llaves, la mochila, la cartera o la valija', 'Localizador no incluido: lo comprás aparte', '30 días de garantía'],
+      faq: [TRAE, ['¿Dónde lo puedo usar?', 'En tus llaves, la mochila, la cartera o la valija.'], LLEGA],
       comp: 'Completá tu Key Tag', con: LOC
     },
     '375889757': {
@@ -1329,13 +1381,179 @@ try {
 
 } catch (e) { if (window.console) console.error('ms.js: accesorios.js', e); }
 
+/* ---- encabezado.js ---- */
+try {
+/* My Search · encabezado compacto, barra de aviso y ficha en dos columnas (versión nueva, sin Wigy).
+   Corre solo con window.msNuevo (html.msnuevo). Solo CSS sobre el tema Lima y una barra propia; no mueve #msp ni los bloques.
+   - Celular y tablet (hasta 1023 px): barra de 32 px + encabezado de 56 px (menú, logo de 28 px, carrito con cantidad).
+   - Escritorio (desde 1024 px): barra de 32 px + una sola fila de 64 px (logo de 32 px, menú en línea, carrito).
+   - Barra de aviso de una línea, sin contador. Reemplaza a #msbt de bf-timer.js (que queda oculto por CSS).
+   - Ficha desde 1024 px: galería 58 % y columna de compra 42 % (queda fija mientras dura la galería).
+   - Aviso de cookies en una línea.
+   Para probar fechas: window.msAhora = <ms> antes del script. */
+!function () {
+  if (!window.msNuevo) return;
+  var d = document, H = d.documentElement;
+  if (d.getElementById('msenc-css')) return;
+
+  var AZ = '#13294b', LIMA = '#d6f367', R = '#E3262F';
+  var LOC = '/productos/localizador-mysearch/';
+  var DESDE = Date.parse('2027-01-01T00:00:00-03:00');
+  var ahora = +window.msAhora || Date.now();
+
+  var HD = 'header.js-head-main';
+  var ROW = HD + '>.container-fluid>.row';
+  var css =
+    /* barra de aviso */
+    'html.msenc-bar #msbt{display:none!important}' +
+    'html.msnuevo [data-nubesdk-slot="before_main_content"]{display:none!important}' +
+    '#msnb{display:flex;align-items:center;justify-content:center;height:32px;padding:0 12px;box-sizing:border-box;background:#0b0b0c;border-bottom:2px solid ' + R + ';color:#fff;font:600 12.5px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;position:relative;z-index:1041}' +
+    '#msnb b{font-weight:800;letter-spacing:.02em}' +
+    '#msnb u{text-decoration:none;margin-left:6px;color:' + LIMA + ';font-weight:700}' +
+    '#msnb span{overflow:hidden;text-overflow:ellipsis}' +
+    /* carrito: cantidad visible en todos los anchos, sin paréntesis */
+    'html.msnuevo #ajax-cart .btn>span.d-md-inline-block:not(.js-cart-widget-amount){display:none!important}' +
+    'html.msnuevo #ajax-cart .js-cart-widget-amount{display:inline-flex!important;position:absolute;top:-2px;right:-4px;min-width:17px;height:17px;margin:0;padding:0 4px;box-sizing:border-box;border-radius:9px;background:' + LIMA + ';color:' + AZ + ';font:800 10.5px/17px Inter,sans-serif;align-items:center;justify-content:center}' +
+    'html.msnuevo #ajax-cart .btn-utility{position:relative;padding:8px!important;display:inline-flex!important;align-items:center}' +
+    /* cookies: una línea */
+    'html.msnuevo .js-notification-cookie-banner{padding:6px 12px}' +
+    'html.msnuevo .js-notification-cookie-banner .row{flex-wrap:nowrap;margin:0}' +
+    'html.msnuevo .js-notification-cookie-banner .col{padding-right:8px;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    'html.msnuevo .js-notification-cookie-banner .btn{white-space:nowrap;padding:5px 12px;font-size:12px;letter-spacing:0}' +
+
+    /* celular y tablet: 56 px */
+    '@media(max-width:1023px){' +
+      'html.msnuevo ' + HD + '{display:block}' +
+      'html.msnuevo body.template-product ' + HD + '{position:static}' +
+      'html.msnuevo ' + HD + '>.container-fluid{padding:0}' +
+      'html.msnuevo ' + ROW + '{margin:0;height:56px;flex-wrap:nowrap;align-items:center}' +
+      '}@media(max-width:767px){html.msnuevo ' + ROW + '{height:55px}}@media(max-width:1023px){' +
+      'html.msnuevo ' + ROW + '>.col-utility.d-md-none{display:flex!important;flex:0 0 56px;max-width:56px;padding:0 0 0 6px!important;align-items:center}' +
+      'html.msnuevo ' + ROW + '>.col-utility.order-1{display:none!important}' +
+      'html.msnuevo ' + ROW + '>.col.text-center{flex:1 1 auto;min-width:0;margin:0;padding:0;max-width:none;text-align:center}' +
+      'html.msnuevo ' + ROW + '>.col-utility-cart{flex:0 0 56px;max-width:56px;width:56px;padding:0 8px 0 0!important;text-align:right}' +
+      'html.msnuevo ' + ROW + '>.col-utility-cart .utilities-container{display:block}' +
+      'html.msnuevo #logo{display:block;height:auto;width:100%;max-width:none}' +
+      'html.msnuevo #logo img.logo-img{height:28px!important;width:auto!important;max-width:none!important;max-height:28px!important;margin:0!important;padding:0!important}' +
+      'html.msnuevo ' + HD + ' .js-menu-and-banners-row{display:none!important}' +
+    '}' +
+
+    /* escritorio: una fila de 64 px */
+    '@media(min-width:1024px){' +
+      'html.msnuevo ' + HD + '>.container-fluid{display:flex;flex-wrap:nowrap;align-items:center;height:64px;padding:0 24px;max-width:1400px;margin:0 auto}' +
+      'html.msnuevo ' + ROW + '{display:contents}' +
+      'html.msnuevo ' + ROW + '>.col-utility.order-1{display:none!important}' +
+      'html.msnuevo ' + ROW + '>.col.text-center{order:1;flex:0 0 auto;width:auto;max-width:none;margin:0 28px 0 0;padding:0;text-align:left}' +
+      'html.msnuevo #logo{display:block;height:auto;width:auto;max-width:none}' +
+      'html.msnuevo #logo img.logo-img{height:32px!important;width:auto!important;max-width:none!important;max-height:32px!important;margin:0!important;display:block}' +
+      'html.msnuevo ' + ROW + '>.col-utility-cart{order:3;flex:0 0 auto;width:auto;max-width:none;padding:0;margin-left:auto}' +
+      'html.msnuevo ' + HD + ' .js-menu-and-banners-row{order:2;flex:1 1 auto;min-width:0;margin:0;border:0;height:64px;align-items:stretch}' +
+      'html.msnuevo ' + HD + ' .js-desktop-nav-col{padding:0;text-align:left;flex:1 1 auto;max-width:none}' +
+      'html.msnuevo ' + HD + ' .nav-desktop{height:64px}' +
+      'html.msnuevo ' + HD + ' .nav-desktop-list{display:flex;align-items:stretch;height:64px;padding:0;margin:0!important;overflow:visible}' +
+      'html.msnuevo ' + HD + ' .nav-desktop-list-arrow{display:none!important}' +
+      'html.msnuevo ' + HD + ' .nav-desktop-list>.nav-main-item{display:flex;align-items:center;height:64px;padding:0 13px;position:relative}' +
+      'html.msnuevo ' + HD + ' .nav-desktop-list .nav-item-container{display:flex;align-items:center;height:64px}' +
+      'html.msnuevo ' + HD + ' .nav-desktop-list>.nav-main-item>a,html.msnuevo ' + HD + ' .nav-desktop-list .nav-item-container>a{display:flex;align-items:center;height:64px;padding:0;font-size:14px;line-height:1;white-space:nowrap}' +
+      'html.msnuevo ' + HD + ' .nav-desktop-list>.nav-main-item:hover>a,html.msnuevo ' + HD + ' .nav-desktop-list>.nav-main-item:hover .nav-item-container>a{color:' + LIMA + '!important}' +
+      'html.msnuevo ' + HD + ' .nav-dropdown .desktop-dropdown{top:100%;left:0;width:max-content;min-width:230px;max-width:320px;padding:8px;background:' + AZ + ';border-radius:0 0 12px 12px;box-shadow:0 14px 30px rgba(11,22,43,.35)}' +
+      'html.msnuevo ' + HD + ' .desktop-list-subitems{margin:0;padding:0;list-style:none;column-count:1!important;border:0}' +
+      'html.msnuevo ' + HD + ' .desktop-list-subitems .nav-item{display:block;float:none!important;width:auto!important;padding:0;margin:0}' +
+      'html.msnuevo ' + HD + ' .desktop-list-subitems .nav-list-link{display:block;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:14px}' +
+      'html.msnuevo ' + HD + ' .desktop-list-subitems .nav-list-link:hover{background:rgba(255,255,255,.08)}' +
+
+      /* con muchos ítems (el menú de hoy tiene 8) se aprieta hasta 1199 px */
+      '}@media(min-width:1024px) and (max-width:1199px){' +
+      'html.msenc-m ' + HD + '>.container-fluid{padding:0 16px}' +
+      'html.msenc-m ' + ROW + '>.col.text-center{margin-right:18px}' +
+      'html.msenc-m ' + HD + ' .nav-desktop-list>.nav-main-item{padding:0 8px}' +
+      'html.msenc-m ' + HD + ' .nav-desktop-list>.nav-main-item>a,html.msenc-m ' + HD + ' .nav-desktop-list .nav-item-container>a{font-size:13px}' +
+      '}@media(min-width:1200px){' +
+      'html.msnuevo ' + HD + '>.container-fluid{max-width:1140px;padding:0 15px}' +
+      '}@media(min-width:1400px){' +
+      'html.msnuevo ' + HD + '>.container-fluid{max-width:1300px}' +
+      '}@media(min-width:1024px){' +
+      /* ficha en dos columnas */
+      'html.msnuevo .section-single-product{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:start}' +
+      'html.msnuevo .section-single-product>*{grid-column:1/-1}' +
+      'html.msnuevo .section-single-product>.col-md-8{grid-column:1;grid-row:1;max-width:none;width:auto;min-width:0;padding-right:20px;align-self:stretch}' +
+      'html.msnuevo .section-single-product>.col{grid-column:2;grid-row:1;max-width:none;width:auto;min-width:0;padding-top:0;align-self:start}' +
+      'html.msnuevo .section-single-product>#product-description{grid-column:1/-1;grid-row:2}' +
+      /* si la columna de compra es más corta que la galería, queda fija; si es más larga, queda fija la galería (regla del sello, html.msl) */
+      'html.msenc-colfija .section-single-product>.col{position:sticky;top:112px}' +
+      'html.msenc-colfija .section-single-product>#product-description{position:relative;z-index:2;background:#faf8f3}' +
+      'html.msenc-colfija.msl .section-single-product>.col-md-8>[data-store^="product-image"]{position:static}' +
+      'html.msnuevo .section-single-product>.col>.page-header{padding-top:0}' +
+      'html.msnuevo.msl .section-single-product>.col-md-8>[data-store^="product-image"]{top:112px}' +
+      /* con la caja de compra propia (html.msp-on) se saca de arriba lo que ella ya dice */
+      'html.msnuevo.msp-on .section-single-product>.col>.labels{display:none}' +
+      'html.msnuevo.msp-on .section-single-product [data-store^="product-price-"],html.msnuevo.msp-on .section-single-product [data-nubesdk-slot="after_product_detail_price"]{display:none}' +
+      'html.msnuevo.msp-on #mspx .b{display:none}' +
+      'html.msnuevo.msp-on #mspx{margin:0 0 4px;padding:0;border:0;box-shadow:none;background:none;max-width:none}' +
+      'html.msnuevo.msp-on #mspx .t{justify-content:flex-start;gap:14px}' +
+      'html.msnuevo.msp-on #mspx .t>div{display:flex;align-items:center;gap:8px}' +
+      'html.msnuevo.msp-on #mspx small{margin:0}' +
+      'html.msnuevo #single-product{padding-top:16px!important}' +
+      'html.msnuevo.msp-on .section-single-product .breadcrumbs{display:none}' +
+      'html.msnuevo .section-single-product h1.js-product-name{font-size:22px;line-height:1.15;margin:0 0 4px}' +
+    '}';
+
+  var st = d.createElement('style'); st.id = 'msenc-css'; st.textContent = css; (d.head || H).appendChild(st);
+
+  /* Barra de aviso */
+  var path = location.pathname;
+  var soloEnvio = /\/productos\/(funda|cargador)/.test(path);
+  function texto() {
+    if (ahora < DESDE) return { href: LOC, html: '<span><b>Kit Black Friday</b> hasta el 31/12 · <u>Ver el kit →</u></span>' };
+    if (soloEnvio) return { href: '', html: '<span>Envío gratis desde $95.000</span>' };
+    return { href: LOC, html: '<span><b>3x2 en localizadores</b> · Envío gratis desde $95.000</span>' };
+  }
+  var t = texto();
+  var bar = null;
+  if (t) {
+    bar = d.createElement(t.href ? 'a' : 'div');
+    bar.id = 'msnb';
+    if (t.href) {
+      bar.href = t.href;
+      bar.addEventListener('click', function (e) {
+        var p = d.getElementById('msp');
+        if (p && path.indexOf('/productos/localizador-mysearch') === 0) { e.preventDefault(); p.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+    }
+    bar.innerHTML = t.html;
+  }
+
+  function poner() {
+    var hd = d.querySelector(HD);
+    if (bar && hd && hd.parentNode && !d.getElementById('msnb')) { hd.parentNode.insertBefore(bar, hd); H.classList.add('msenc-bar'); }
+    if (d.querySelectorAll(HD + ' .js-nav-desktop-list>.nav-main-item').length > 6) H.classList.add('msenc-m');
+    var ck = d.querySelector('.js-notification-cookie-banner .col');
+    if (ck && !ck.getAttribute('data-ms')) { ck.setAttribute('data-ms', '1'); ck.textContent = 'Usamos cookies para que la tienda funcione.'; }
+  }
+  function fijar() {
+    var c = d.querySelector('.section-single-product>.col'), g = d.querySelector('.section-single-product>.col-md-8 .row');
+    if (!c || !g) return;
+    H.classList.toggle('msenc-colfija', innerWidth >= 1024 && c.offsetHeight + 40 < g.offsetHeight);
+  }
+  function arrancar() {
+    poner();
+    fijar();
+    setTimeout(fijar, 1500); setTimeout(fijar, 4000);
+    addEventListener('resize', fijar);
+  }
+  if (d.body) arrancar(); else d.addEventListener('DOMContentLoaded', arrancar);
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: encabezado.js', e); }
+
 /* ---- ficha-packs.js ---- */
 try {
-/* My Search · Selector de packs propio de las fichas del Localizador y la Tarjeta (desde el 07/12/2026).
-   Reemplaza el widget de packs de Wigy (descuento_cantidad) y los scripts que lo retocaban. Corre solo con
-   window.msNuevo. Se dibuja apenas está el DOM, antes del formulario nativo del producto (que queda oculto)
-   y no depende de Wigy. Lo único externo es window.msCarrito (carrito-lateral.js); si no está, POST a /comprar/.
-   Precios: salen de LS.variants de la ficha; lo que no está en la página va en CFG. */
+/* My Search · Selector de packs propio de las fichas del Localizador y la Tarjeta (versión 3, 08/12/2026).
+   Reemplaza el widget de packs de Wigy. Corre solo con window.msNuevo. Dibuja #msp antes del formulario nativo
+   del producto y, recién cuando terminó bien, pone html.msp-on (que oculta el formulario nativo y el widget de Wigy).
+   Si algo tira excepción se deshace todo y queda el formulario nativo. No lee el DOM de Wigy.
+   Lo externo: LS / data-variants de la página, las fichas de los accesorios (fetch) y window.msCarrito (carrito-lateral.js).
+   Precios y stock salen de la página; lo que no está va en CFG. */
 !function () {
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement;
@@ -1348,233 +1566,552 @@ try {
     keytag: { id: '334472124', variante: 'Negro', precio: 6900, cant: 2 },
     cargador: { id: '375890360', precio: 19900 },
     pack3Tarj: { id: '383780051', componente: 71589, variante: 1624006946, precio: 138369 },
-    kit: {
-      hasta: '2026-12-31T23:59:59-03:00',
-      tarjeta: '383743858', precio: 134040
+    kit: { hasta: '2026-12-31T23:59:59-03:00', tarjeta: '383743858', precio: 134040 },
+    // Valores reales de la variante del Localizador y cómo se muestran.
+    os: [['iOS', 'iPhone'], ['Android', 'Android']],
+    locUrl: '/productos/localizador-mysearch/',
+    // Accesorios por uso. Precio, variantes y stock se leen de su ficha.
+    acc: {
+      auto: { id: '375889757', url: '/productos/funda-imantada-para-localizador-mysearch-1rekf/', nombre: 'Funda imantada', corto: 'funda', razon: 'Se pega sola a cualquier metal: auto, moto o camioneta', props: [] },
+      llaves: { id: '334472124', url: '/productos/key-tag/', nombre: 'Key Tag', corto: 'Key Tag', razon: 'Va en las llaves, la mochila, la cartera o la valija', props: ['Color'], pref: 'Negro' },
+      'mascota-perro': { id: '334472039', url: '/productos/collar-perro/', nombre: 'Collar para perro', corto: 'collar', razon: 'Soporte con tornillo: el localizador no se sale', props: ['Color', 'Talle'] },
+      'mascota-gato': { id: '334472089', url: '/productos/collar-gato/', nombre: 'Collar para gato', corto: 'collar', razon: 'Soporte para tu localizador MySearch', props: ['Color'] }
     },
-    // El localizador es dual; en Tiendanube la variante sigue existiendo y siempre se manda esta.
-    variante: 'Android',
     img: {
       loc: 'https://acdn-us.mitiendanube.com/stores/007/481/104/products/pieza-1-portada-17a2c5d753519ee10417946976935073-240-0.webp',
-      tarj: 'https://acdn-us.mitiendanube.com/stores/007/481/104/products/uc-7f9e7136cfdaa32cfe17949304044449-240-0.webp',
-      key: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/ms-th-keytag.jpg'
-    }
+      tarj: 'https://acdn-us.mitiendanube.com/stores/007/481/104/products/uc-7f9e7136cfdaa32cfe17949304044449-240-0.webp'
+    },
+    cacheMin: 10
   };
 
   var esLoc = !!d.querySelector('[data-store^="product-image-' + CFG.loc + '"]');
-  var esTarj = !d.querySelector('[data-store^="product-image-' + CFG.loc + '"]') && !!d.querySelector('[data-store^="product-image-' + CFG.tarj + '"]');
+  var esTarj = !esLoc && !!d.querySelector('[data-store^="product-image-' + CFG.tarj + '"]');
   if (!esLoc && !esTarj) return;
   var ID = esLoc ? CFG.loc : CFG.tarj;
-  var KITT = '3 localizadores<br>+ 1 tarjeta<br>+ 2 Key Tag';
+  var OSV = CFG.os.map(function (x) { return x[0]; });
+  function osNombre(o) { for (var i = 0; i < CFG.os.length; i++) if (CFG.os[i][0] === o) return CFG.os[i][1]; return o; }
+
+  var root, bar, st;
+
+  function caer(e) {
+    try { if (window.console) console.error('ficha-packs: se deja el formulario nativo', e); } catch (x) {}
+    H.classList.remove('msp-on', 'msp-bar-on', 'msp-sel');
+    [root, bar, st].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    // La página oculta con su propio CSS el botón, la cantidad y las variantes del formulario nativo (el sello de
+    // Wigy); acá se vuelven a mostrar para que la ficha siga siendo comprable.
+    if (!d.getElementById('msp-fallback')) {
+      var f = 'html form[data-store="product-form-' + ID + '"] ', fb = d.createElement('style');
+      fb.id = 'msp-fallback';
+      fb.textContent = f + '.js-addtocart,' + f + '.btn-add-to-cart,' + f + '.js-product-variants{display:block!important}';
+      (d.head || H).appendChild(fb);
+    }
+    try { delete window.msPacks; } catch (x) { window.msPacks = undefined; }
+  }
 
   function montar() {
     var form = d.querySelector('form[data-store="product-form-' + ID + '"]') || d.querySelector('form.js-product-form');
-    if (!form || !form.parentNode || d.getElementById('msp')) return !!d.getElementById('msp');
+    if (!form || !form.parentNode || d.getElementById('msp')) return;
     var t0 = window.performance && performance.now ? performance.now() : 0;
 
-    // Precios de la ficha.
-    try {
-      var v = window.LS && LS.variants && LS.variants[0];
-      if (v && v.price_number) {
-        var p = CFG.precios[esLoc ? 'loc' : 'tarj'];
-        p.precio = v.price_number;
-        if (v.compare_at_price_number) p.lista = v.compare_at_price_number;
-      }
-    } catch (e) {}
+    // ---------- datos de la página ----------
+    function parseVars(doc) {
+      var c = doc.querySelector('[data-variants]');
+      try { return JSON.parse(c.getAttribute('data-variants')) || []; } catch (e) { return []; }
+    }
+    function num(s) { var m = String(s || '').match(/[\d.]+(,\d+)?/); return m ? +m[0].replace(/\./g, '').replace(',', '.') : 0; }
+    function norm(vs) {
+      return (vs || []).map(function (v) {
+        var n = typeof v.stock === 'number' ? v.stock : null;
+        var precio = +v.price_number || 0;
+        return {
+          id: v.id, o: [v.option0, v.option1, v.option2], stock: n,
+          disp: v.available !== false && !(n !== null && n <= 0),
+          precio: precio, lista: +v.compare_at_price_number || 0,
+          transf: v.price_with_payment_discount_short ? num(v.price_with_payment_discount_short) : Math.round(precio * (1 - CFG.transf))
+        };
+      });
+    }
+    var propias = norm(parseVars(d));
+    if (!propias.length && window.LS && LS.variants) propias = norm(LS.variants);
+    var pv = propias[0];
+    if (pv && pv.precio) {
+      var pp = CFG.precios[esLoc ? 'loc' : 'tarj'];
+      pp.precio = pv.precio;
+      if (pv.lista) pp.lista = pv.lista;
+    }
+
+    // Stock por sistema del Localizador. null en n = la tienda no publica la cantidad (solo "disponible").
+    var SO = {};
+    OSV.forEach(function (o) { SO[o] = { disp: true, n: null }; });
+    function cargarStockLoc(vs) {
+      var hay = false;
+      OSV.forEach(function (o) {
+        var v = vs.filter(function (x) { return x.o[0] === o; })[0];
+        if (v) hay = true;
+        SO[o] = v ? { disp: v.disp, n: v.stock } : { disp: false, n: null };
+      });
+      if (!hay) OSV.forEach(function (o) { SO[o] = { disp: true, n: null }; });
+      return hay;
+    }
+    function cap(o) { return SO[o].disp ? (SO[o].n === null ? 1e9 : SO[o].n) : 0; }
+
+    function leerCache(k) {
+      try { var c = JSON.parse(sessionStorage.getItem(k)); if (c && Date.now() - c.t < CFG.cacheMin * 6e4) return c.v; } catch (e) {}
+      return null;
+    }
+    function guardarCache(k, v) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} }
 
     var kitHasta = Date.parse(CFG.kit.hasta);
     function kitVigente() { return window.msBF !== 0 && window.msBF !== false && Date.now() < kitHasta; }
     function plata(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function tr(n) { return Math.round(n * (1 - CFG.transf)); }
 
+    // ---------- packs ----------
     var L = CFG.precios.loc, T = CFG.precios.tarj;
-    // Ahorro: lo mismo comprado de a uno (base, con tarjeta), pagado igual que el precio grande (transferencia).
-    function pack(k, titulo, sub, base, precio, thumbs, ids) {
-      var tr = Math.round(precio * (1 - CFG.transf)), bt = Math.round(base * (1 - CFG.transf));
-      return { k: k, titulo: titulo, sub: sub, precio: precio, transf: tr, ahorro: bt - tr, pct: Math.round((bt - tr) / bt * 100), thumbs: thumbs, ids: ids };
+    function pack(k, titulo, sub, base, precio, thumb, etiqueta) {
+      var t = tr(precio), bt = tr(base);
+      return { k: k, titulo: titulo, sub: sub, precio: precio, transf: t, tachado: bt > t ? bt : 0, ahorro: bt - t, etiqueta: etiqueta, thumb: thumb };
     }
     var KITB = 3 * L.precio + T.precio + CFG.keytag.cant * CFG.keytag.precio;
-    var KITI = [CFG.loc, CFG.kit.tarjeta, CFG.keytag.id];
+    var KITD = CFG.kit.hasta.slice(8, 10) + '/' + CFG.kit.hasta.slice(5, 7);
     var PACKS = esLoc ? [
-      pack('1', '1 localizador', '', L.precio, L.precio, [CFG.img.loc], [CFG.loc]),
-      pack('3', '3 localizadores', 'Llevás 3, pagás 2', 3 * L.precio, 2 * L.precio, [CFG.img.loc], [CFG.loc]),
-      pack('kit', KITT, '', KITB, CFG.kit.precio, [CFG.img.loc, CFG.img.tarj, CFG.img.key], KITI)
+      pack('1', '1 localizador', '', L.precio, L.precio, CFG.img.loc, ''),
+      pack('3', '3 localizadores', 'Llevás 3, pagás 2 · Envío gratis', 3 * L.precio, 2 * L.precio, CFG.img.loc, '3x2'),
+      pack('kit', 'El kit', '3 localizadores + 1 tarjeta + 2 Key Tag', KITB, CFG.kit.precio, CFG.img.loc, '')
     ] : [
-      pack('1', '1 tarjeta', '', T.precio, T.precio, [CFG.img.tarj], [CFG.tarj]),
-      pack('3', '3 tarjetas', 'Pack de 3 tarjetas', 3 * T.precio, CFG.pack3Tarj.precio, [CFG.img.tarj], [CFG.pack3Tarj.id]),
-      pack('kit', KITT, '', KITB, CFG.kit.precio, [CFG.img.loc, CFG.img.tarj, CFG.img.key], KITI)
+      pack('1', '1 tarjeta', '', T.precio, T.precio, CFG.img.tarj, ''),
+      pack('3', '3 tarjetas', 'Pack de 3 · Envío gratis', 3 * T.precio, CFG.pack3Tarj.precio, CFG.img.tarj, ''),
+      pack('kit', 'El kit', 'Esta tarjeta + 3 localizadores + 2 Key Tag', KITB, CFG.kit.precio, CFG.img.tarj, '')
     ];
+    PACKS.forEach(function (x) { if (!x.etiqueta && x.ahorro > 0) x.etiqueta = 'Ahorrás ' + plata(x.ahorro); });
     if (!kitVigente()) PACKS = PACKS.filter(function (x) { return x.k !== 'kit'; });
-    var RIB = { '3': esLoc ? 'MÁS ELEGIDO · 3x2 · ENVÍO GRATIS' : 'MÁS ELEGIDO · ENVÍO GRATIS' };
 
-    var est = { k: kitVigente() ? 'kit' : '3', extra: false, agregando: false, error: false };
+    // ---------- estado ----------
+    function detectarOs() {
+      var ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iOS';
+      return 'Android';
+    }
+    var est = { k: kitVigente() ? 'kit' : '3', os: detectarOs(), mezcla: false, mix: [], uso: null, masc: 'perro', acc: false, sel: {}, extra: false, agregando: false, error: false };
+    var ACC = {};
+
     function pk() { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].k === est.k) return PACKS[i]; return PACKS[0]; }
     function visibles() { return PACKS.filter(function (x) { return x.k !== 'kit' || kitVigente(); }); }
-    function conLoc(k) { return esLoc ? k !== 'tarj' : k === 'kit'; }
-    function unidades(k) { return k === 'kit' || (esLoc && k === '3') ? 3 : 1; }
-    function totalTarjeta() { return pk().precio + (esTarj && est.extra ? CFG.cargador.precio : 0); }
-    function etiqueta() {
-      var k = est.k, n = unidades(k), x = k === 'kit' ? 'el kit' : esLoc ? (n === 1 ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
-      return 'Agregar ' + x + (esTarj && est.extra ? ' + cargador' : '');
+    function nLoc(k) { return esLoc ? (k === '1' ? 1 : 3) : (k === 'kit' ? 3 : 0); }
+    function unidades(k) { return k === 'kit' ? 3 : esLoc ? (k === '1' ? 1 : 3) : (k === '1' ? 1 : 3); }
+    function hayTotal(n) { var s = 0; OSV.forEach(function (o) { s += Math.min(cap(o), 1e9); }); return s >= n; }
+    function sinStock(k) { var n = nLoc(k); return n > 0 && !hayTotal(n); }
+    function cuenta(lista) { var c = {}; OSV.forEach(function (o) { c[o] = 0; }); lista.forEach(function (o) { c[o]++; }); return c; }
+
+    // Reparte n unidades entre los sistemas con stock, empezando por el preferido.
+    function repartir(n, pref) {
+      var out = [], orden = [pref].concat(OSV.filter(function (o) { return o !== pref; })), c = {};
+      orden.forEach(function (o) { c[o] = 0; });
+      for (var i = 0; i < n; i++) {
+        var puesto = false;
+        for (var j = 0; j < orden.length && !puesto; j++) {
+          var o = orden[j];
+          if (c[o] < cap(o)) { c[o]++; out.push(o); puesto = true; }
+        }
+        if (!puesto) out.push(pref);
+      }
+      return out;
     }
-    function total() { var x = pk(); return x.transf + (esTarj && est.extra ? Math.round(CFG.cargador.precio * (1 - CFG.transf)) : 0); }
+    // Deja el estado de celular coherente con el stock y el pack elegido.
+    function acomodar() {
+      var n = nLoc(est.k);
+      if (!n) return;
+      if (est.mezcla && n === 3) {
+        var c = cuenta(est.mix), mal = est.mix.length !== 3;
+        OSV.forEach(function (o) { if (c[o] > cap(o)) mal = true; });
+        if (mal) est.mix = repartir(3, est.os);
+        return;
+      }
+      if (cap(est.os) >= n) return;
+      // Le queda stock de su sistema pero no alcanza para los 3: se muestra el reparto en vez de cambiarle el celular.
+      if (n === 3 && cap(est.os) > 0 && hayTotal(3)) { est.mezcla = true; est.mix = repartir(3, est.os); return; }
+      var otro = OSV.filter(function (o) { return o !== est.os && cap(o) >= n; })[0];
+      if (otro) { est.os = otro; return; }
+      if (n === 3 && hayTotal(3)) { est.mezcla = true; est.mix = repartir(3, est.os); }
+    }
+    function osLista() {
+      var n = nLoc(est.k);
+      if (!n) return [];
+      if (est.mezcla && n === 3) return est.mix.slice(0, 3);
+      var o = []; for (var i = 0; i < n; i++) o.push(est.os);
+      return o;
+    }
+    function osTexto() {
+      var l = osLista(); if (!l.length) return '';
+      var c = cuenta(l), vivos = OSV.filter(function (o) { return c[o] > 0; });
+      if (vivos.length === 1) return osNombre(vivos[0]);
+      return vivos.map(function (o) { return c[o] + ' ' + osNombre(o); }).join(', ');
+    }
+
+    // ---------- accesorio ----------
+    function accClave() {
+      if (est.uso === 'auto' || est.uso === 'llaves') return est.uso;
+      if (est.uso === 'mascota') return 'mascota-' + est.masc;
+      return null;
+    }
+    function accDisponibles(A) { return (A.vs || []).filter(function (v) { return v.disp; }); }
+    function accVariante(clave) {
+      var A = ACC[clave], c = CFG.acc[clave];
+      if (!A || A.estado !== 'ok') return null;
+      var vs = accDisponibles(A);
+      if (!vs.length) return null;
+      var m = vs.filter(function (v) {
+        return c.props.every(function (_, i) { return est.sel[i] === undefined || v.o[i] === est.sel[i]; });
+      })[0];
+      var libre = c.props.every(function (_, i) { return est.sel[i] === undefined; });
+      var p = libre && c.pref && vs.filter(function (v) { return v.o[0] === c.pref; })[0];
+      return p || m || vs[0];
+    }
+    // Lo que se ofrece ahora: null si no hay nada que ofrecer.
+    function accOfrecido() {
+      var k = accClave();
+      if (!k || !esLoc) return null;
+      if (est.k === 'kit' && k === 'llaves') return null;
+      var v = accVariante(k);
+      return v ? { clave: k, cfg: CFG.acc[k], v: v, A: ACC[k] } : null;
+    }
+    function accActivo() { var o = accOfrecido(); return o && est.acc ? o : null; }
+    function cargarAcc(k) {
+      if (ACC[k]) return;
+      var c = CFG.acc[k], o = ACC[k] = { estado: 'cargando' };
+      var ca = leerCache('msp-acc-' + c.id);
+      if (ca) { o.vs = ca.vs; o.img = ca.img; o.estado = 'ok'; return; }
+      fetch(c.url, { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.text();
+      }).then(function (h) {
+        var doc = new DOMParser().parseFromString(h, 'text/html'), vs = norm(parseVars(doc));
+        if (!vs.length) throw new Error('sin variantes');
+        var im = doc.querySelector('meta[property="og:image"]');
+        o.vs = vs; o.img = im ? im.getAttribute('content') || '' : ''; o.estado = 'ok';
+        guardarCache('msp-acc-' + c.id, { vs: vs, img: o.img });
+      }).catch(function () { o.estado = 'error'; }).then(function () { seg(pintar)(); });
+    }
+
+    // ---------- cuentas ----------
+    function accTransf() { var a = accActivo(); return a ? a.v.transf : 0; }
+    function accPrecio() { var a = accActivo(); return a ? a.v.precio : 0; }
+    function cargTransf() { return esTarj && est.extra ? tr(CFG.cargador.precio) : 0; }
+    function cargPrecio() { return esTarj && est.extra ? CFG.cargador.precio : 0; }
+    function total() { return pk().transf + accTransf() + cargTransf(); }
+    function totalTarjeta() { return pk().precio + accPrecio() + cargPrecio(); }
+    function etiqueta() {
+      var k = est.k, n = unidades(k);
+      var x = k === 'kit' ? 'el kit' : esLoc ? (n === 1 ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
+      var o = osTexto(), a = accActivo();
+      return 'Agregar ' + x + (o ? ' · ' + o : '') + (a ? ' + ' + a.cfg.corto : '') + (esTarj && est.extra ? ' + cargador' : '');
+    }
 
     // ---------- estilos ----------
-    var AZ = '#13294b', LIMA = '#d6f367', R = '#E3262F';
-    var S = '#msp';
+    var AZ = '#13294b', LIMA = '#d6f367', R = '#E3262F', S = '#msp';
     var css =
       'html.msp-on form[data-store="product-form-' + ID + '"],html.msp-on .wigy-widget-bundle-cantidad,html.msp-on .app-23370_wigy-widget-bundle-cantidad{display:none!important}' +
       S + '{display:block;margin:0 0 18px;font-family:Inter,sans-serif;color:' + AZ + ';text-align:left;line-height:1.3;-webkit-tap-highlight-color:transparent}' +
       S + ' *{box-sizing:border-box}' +
       S + ' .p-h{margin:0 0 10px;font:800 17px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + ';letter-spacing:0;text-transform:none}' +
-      S + ' .p-c{position:relative;margin:0 0 10px;border:2px solid #e3e1d8;border-radius:14px;overflow:hidden;background:#fff;color:' + AZ + '}' +
-      S + ' .p-c.on{border-color:' + AZ + ';box-shadow:0 6px 18px rgba(19,41,75,.14)}' +
-      S + ' .p-c.k{background:#0b0b0c;color:#fff;border-color:#3a2224}' +
-      S + ' .p-c.k.on{border-color:' + R + ';box-shadow:0 6px 18px rgba(227,38,47,.25)}' +
-      S + ' .p-rib{display:flex;justify-content:space-between;align-items:center;gap:6px;background:' + LIMA + ';color:' + AZ + ';padding:6px 12px;font:800 10.5px Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}' +
-      S + ' .p-c.k .p-rib{background:' + R + ';color:#fff}' +
-      S + ' .p-rib span{display:flex;gap:4px}' +
-      S + ' .p-rib em{font:800 9.5px Inter,sans-serif;font-style:normal;background:#0b0b0c;color:#fff;border-radius:99px;padding:3px 7px;letter-spacing:.1px}' +
-      S + ' .p-hd{display:grid;grid-template-columns:20px auto minmax(0,1fr) auto;column-gap:10px;row-gap:8px;align-items:center;padding:12px;cursor:pointer;outline:none}' +
-      S + ' .p-hd:focus-visible{outline:3px solid ' + AZ + ';outline-offset:-5px;border-radius:12px}' +
-      S + ' .p-c.k .p-hd:focus-visible{outline-color:' + LIMA + '}' +
-      S + ' .p-rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #9aa3b5;display:flex;align-items:center;justify-content:center}' +
+      S + ' .p-ql{margin:0 0 8px;font:700 14px Inter,sans-serif;color:' + AZ + '}' +
+      S + ' .p-z{margin:0 0 12px}' +
+      S + ' .p-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+      S + ' .p-seg button{min-width:0;height:48px;margin:0;padding:0 6px;border:1.5px solid #cfd3dc;border-radius:12px;background:#fff;color:' + AZ + ';font:700 15px Inter,sans-serif;cursor:pointer;line-height:1.1}' +
+      S + ' .p-seg button small{display:block;margin-top:1px;font:500 11px Inter,sans-serif;color:#5d6678}' +
+      S + ' .p-seg button[aria-pressed=true]{border-color:' + AZ + ';background:' + AZ + ';color:#fff}' +
+      S + ' .p-seg button[aria-pressed=true] small{color:#d7deea}' +
+      S + ' .p-seg button:disabled{background:#eceae4;border-color:#e3e1d8;color:#8a90a0;cursor:default}' +
+      S + ' .p-seg button:focus-visible,' + S + ' .p-chips button:focus-visible,' + S + ' .p-lk:focus-visible{outline:3px solid #5b8def;outline-offset:2px}' +
+      S + ' .p-mr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:0 0 8px}' +
+      S + ' .p-mr span{font:600 13px Inter,sans-serif;white-space:nowrap}' +
+      S + ' .p-mr .p-seg button{height:40px;font-size:14px}' +
+      S + ' .p-lk{display:block;margin:10px 0 0;padding:6px 0;border:0;background:none;color:' + AZ + ';font:600 13px Inter,sans-serif;text-decoration:underline;text-align:left;cursor:pointer}' +
+      S + ' .p-box{margin:0 0 12px;border:1px solid #e3e1d8;border-radius:12px;overflow:hidden;background:#fff}' +
+      S + ' .p-c{position:relative;background:#fff;color:' + AZ + '}' +
+      S + ' .p-c+.p-c{border-top:1px solid #e3e1d8}' +
+      S + ' .p-c.on{outline:2px solid ' + AZ + ';outline-offset:-2px;z-index:1}' +
+      S + ' .p-c.k.on{outline-color:' + R + '}' +
+      S + ' .p-c.g{background:#f3f2ee;color:#8a90a0}' +
+      S + ' .p-c.g.on{outline:0}' + S + ' .p-c.g .p-rd{border-color:#c4c8d0}' + S + ' .p-c.g.on .p-rd:after{display:none}' +
+      S + ' .p-hd{display:grid;grid-template-columns:20px 44px minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:center;padding:12px;min-height:68px;cursor:pointer;outline:none}' +
+      S + ' .p-c.g .p-hd{cursor:default}' +
+      S + ' .p-hd:focus-visible{outline:3px solid #5b8def;outline-offset:-5px;border-radius:12px}' +
+      S + ' .p-kh{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 12px Inter,sans-serif}' +
+      S + ' .p-kh b{color:' + R + ';font-weight:700;min-width:0}' +
+      S + ' .p-kh span{flex:none;color:' + AZ + '}' +
+      S + ' .p-rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #9aa3b5;display:flex;align-items:center;justify-content:center;background:#fff}' +
       S + ' .p-c.on .p-rd{border-color:' + AZ + '}' +
       S + ' .p-c.on .p-rd:after{content:"";width:10px;height:10px;border-radius:50%;background:' + AZ + '}' +
-      S + ' .p-c.k .p-rd{border-color:#6b6f78}' +
       S + ' .p-c.k.on .p-rd{border-color:' + R + '}' +
       S + ' .p-c.k.on .p-rd:after{background:' + R + '}' +
-      S + ' .p-im{position:relative;display:block;width:52px;height:52px;border-radius:10px;border:1px solid #e3e1d8;background:#fff center/contain no-repeat;overflow:hidden}' +
+      S + ' .p-im{position:relative;display:block;width:44px;height:44px;border-radius:9px;border:1px solid #e3e1d8;background:#fff center/contain no-repeat;overflow:hidden}' +
+      S + ' .p-c.g .p-im{opacity:.5}' +
       S + ' .p-im b{position:absolute;right:0;bottom:0;background:' + AZ + ';color:#fff;font:800 10px Inter,sans-serif;padding:2px 5px;border-radius:7px 0 0 0}' +
       S + ' .p-m{min-width:0}' +
-      S + ' .p-m b{display:block;font:700 14.5px "Plus Jakarta Sans",Inter,sans-serif;line-height:1.3}' +
-      S + ' .p-c.k .p-m b{font-size:13.5px}' +
-      S + ' .p-m small{display:block;margin-top:2px;font:500 12px Inter,sans-serif;color:#5d6678}' +
-      S + ' .p-c.k .p-m small{color:#b9bdc6}' +
+      S + ' .p-m b{display:block;font:700 16px "Plus Jakarta Sans",Inter,sans-serif;line-height:1.2}' +
+      S + ' .p-m small{display:block;margin-top:2px;font:500 13px Inter,sans-serif;color:#5d6678;line-height:1.3}' +
+      S + ' .p-m em{display:inline-block;margin-top:5px;background:' + LIMA + ';color:' + AZ + ';font:700 12px Inter,sans-serif;font-style:normal;border-radius:4px;padding:2px 7px;white-space:nowrap}' +
       S + ' .p-pr{text-align:right;line-height:1.15;white-space:nowrap}' +
-      S + ' .p-pr small{display:block;font:500 10.5px Inter,sans-serif;color:#5d6678}' +
-      S + ' .p-pr strong{display:block;font:800 21px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + '}' +
-      S + ' .p-pr s{display:block;text-decoration:none;margin-top:2px;font:500 11.5px Inter,sans-serif;color:#5d6678}' +
-      S + ' .p-c.k .p-pr small,' + S + ' .p-c.k .p-pr s{color:#b9bdc6}' +
-      S + ' .p-c.k .p-pr strong{color:#fff}' +
-      S + ' .p-ah{grid-column:2 / -1;justify-self:start;display:inline-block;max-width:100%;background:' + LIMA + ';color:' + AZ + ';font:800 11.5px Inter,sans-serif;border-radius:99px;padding:4px 10px;white-space:nowrap}' +
-      S + ' .p-c.k .p-ah{background:' + R + ';color:#fff}' +
-      S + ' .p-th{grid-column:2 / -1;display:flex;align-items:center;gap:4px}' +
-      S + ' .p-th i{display:block;width:36px;height:32px;border-radius:9px;border:1px solid #2a2c31;background:#fff center/contain no-repeat}' +
-      S + ' .p-th b{font-size:12px}' +
-      S + ' .p-pie{display:none;background:#fff;color:' + AZ + ';border-top:1px solid #e6e8ee;padding:12px 14px 14px}' +
+      S + ' .p-pr strong{display:block;font:800 20px "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;color:' + AZ + '}' +
+      S + ' .p-pr small{display:block;margin-top:2px;font:500 12px Inter,sans-serif;color:#5d6678}' +
+      S + ' .p-pr s{display:block;margin-top:2px;font:500 12px Inter,sans-serif;font-variant-numeric:tabular-nums;color:#5d6678;text-decoration:line-through}' +
+      S + ' .p-c.g .p-pr strong{font:700 14px Inter,sans-serif;color:#8a90a0}' +
+      S + ' .p-pie{display:none;background:#f7f5ef;color:' + AZ + ';padding:10px 12px 12px}' +
       S + ' .p-c.on .p-pie{display:block}' +
-      S + ' .p-pie p{margin:0;font:600 12.5px Inter,sans-serif;color:' + AZ + '}' +
+      S + ' .p-pie p{margin:0;font:600 13px Inter,sans-serif;color:' + AZ + '}' +
+      S + ' .p-pie p+.p-q{margin-top:12px}' +
+      S + ' .p-chips{display:flex;flex-wrap:wrap;gap:8px}' +
+      S + ' .p-chips button{min-width:0;height:40px;margin:0;padding:0 14px;border:1.5px solid #cfd3dc;border-radius:999px;background:#fff;color:' + AZ + ';font:600 14px Inter,sans-serif;cursor:pointer}' +
+      S + ' .p-chips button[aria-pressed=true]{border-color:' + AZ + ';background:' + AZ + ';color:#fff}' +
+      S + ' .p-chips.s{margin:10px 0 0}' +
+      S + ' .p-chips.s button{height:34px;font-size:13px}' +
+      S + ' .p-ar{display:block;margin:10px 0 0;border:1.5px solid #cfd3dc;border-radius:12px;background:#fff;overflow:hidden}' +
+      S + ' .p-ar.on{border-color:' + AZ + '}' +
+      S + ' .p-ar label{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:10px 12px;cursor:pointer}' +
+      S + ' .p-ar input{width:22px;height:22px;margin:0;accent-color:' + AZ + ';cursor:pointer}' +
+      S + ' .p-ar .p-im{width:44px;height:44px}' +
+      S + ' .p-ar b{display:block;font:700 14.5px "Plus Jakarta Sans",Inter,sans-serif}' +
+      S + ' .p-ar small{display:block;margin-top:2px;font:500 12px Inter,sans-serif;color:#5d6678}' +
+      S + ' .p-ar .p-ap{text-align:right;white-space:nowrap}' +
+      S + ' .p-ar .p-ap strong{display:block;font:800 16px "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
+      S + ' .p-vs{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px 54px}' +
+      S + ' .p-vs label{display:flex;align-items:center;gap:6px;padding:0;cursor:default;font:600 12px Inter,sans-serif;color:#5d6678;grid-template-columns:none}' +
+      S + ' .p-vs select{height:36px;max-width:100%;border:1.5px solid #cfd3dc;border-radius:8px;padding:0 8px;background:#fff;color:' + AZ + ';font:600 14px Inter,sans-serif}' +
+      S + ' .p-nota{margin:10px 0 0;font:500 13px Inter,sans-serif;color:#5d6678}' +
+      S + ' .p-nota a{color:' + AZ + ';font-weight:600}' +
       S + ' .p-x{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border:1.5px dashed #c9ccd6;border-radius:12px;background:#fff;font:600 13.5px Inter,sans-serif;cursor:pointer}' +
       S + ' .p-x input{flex:none;width:22px;height:22px;margin:0;accent-color:' + AZ + ';cursor:pointer}' +
       S + ' .p-x span{flex:1;min-width:0}' +
       S + ' .p-x b{flex:none;font-weight:800}' +
-      S + ' .p-add{display:block;width:100%;height:56px;margin:0;border:0;border-radius:14px;background:' + AZ + ';color:#fff;font:700 17px Inter,sans-serif;cursor:pointer;letter-spacing:0;box-shadow:0 6px 16px rgba(19,41,75,.22)}' +
+      S + ' .p-add{display:block;width:100%;min-height:52px;margin:0;padding:8px 12px;border:0;border-radius:14px;background:' + AZ + ';color:#fff;font:700 16px Inter,sans-serif;line-height:1.2;cursor:pointer;letter-spacing:0;box-shadow:0 6px 16px rgba(19,41,75,.22)}' +
       S + '.k .p-add{background:' + R + ';box-shadow:0 6px 16px rgba(227,38,47,.28)}' +
       S + ' .p-add:disabled{opacity:.65;cursor:default}' +
       S + ' .p-add:focus-visible{outline:3px solid #5b8def;outline-offset:2px}' +
       S + ' .p-err{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fdecee;color:#a3121c;font:700 13.5px Inter,sans-serif}' +
       '@media(max-width:374px){' +
-        S + ' .p-hd{column-gap:8px;padding:11px 9px}' + S + ' .p-im{width:42px;height:42px}' + S + ' .p-m b{font-size:13.5px}' +
-        S + ' .p-pr strong{font-size:19px}' + S + ' .p-rib{font-size:9.5px;letter-spacing:.2px;padding:6px 9px}' + S + ' .p-rib em:last-child{display:none}' +
+        S + ' .p-hd{column-gap:8px;padding:11px 9px}' + S + ' .p-m b{font-size:15px}' + S + ' .p-pr strong{font-size:18px}' +
+        S + ' .p-ar label{column-gap:8px;padding:9px}' + S + ' .p-vs{padding-left:9px}' +
       '}' +
       // barra fija (celular)
       '#msp-bar{display:none}' +
       '@media(max-width:767px){' +
         '#msp-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#faf8f3;border-top:2px solid ' + AZ + ';box-shadow:0 -6px 20px rgba(19,41,75,.08);font-family:Inter,sans-serif;box-sizing:border-box;transform:translateY(120%);visibility:hidden;transition:transform .2s}' +
         '#msp-bar.on{transform:none;visibility:visible}' +
-        '#msp-bar.k{background:#0b0b0c;border-top-color:' + R + '}' +
+        '#msp-bar.k{border-top-color:' + R + '}' +
         '#msp-bar>div{min-width:0}' +
-        '#msp-bar small{display:block;font:700 12px Inter,sans-serif;color:' + AZ + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#msp-bar.k small{color:#fff}' +
-        '#msp-bar strong{display:flex;align-items:center;gap:7px;margin-top:2px;font:800 20px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + ';white-space:nowrap}#msp-bar.k strong{color:#fff}' +
-        '#msp-bar strong em{font:800 10px Inter,sans-serif;font-style:normal;background:' + LIMA + ';color:' + AZ + ';border-radius:999px;padding:3px 7px}#msp-bar.k strong em{background:' + R + ';color:#fff}' +
+        '#msp-bar small{display:block;font:700 12px Inter,sans-serif;color:' + AZ + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '#msp-bar strong{display:block;margin-top:2px;font:800 20px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + ';white-space:nowrap}' +
         '#msp-bar button{flex:none;height:46px;margin:0;padding:0 18px;border:0;border-radius:14px;background:' + AZ + ';color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}#msp-bar.k button{background:' + R + '}' +
         '#msp-bar button:disabled{opacity:.65}' +
         'html.msp-bar-on .btn-whatsapp,html.msp-bar-on .js-btn-fixed-bottom{transform:translateY(calc(-1 * var(--msp-bh,0px)))}' +
         'html.msp-sel:not(.msp-bar-on) .btn-whatsapp,html.msp-sel:not(.msp-bar-on) .js-btn-fixed-bottom{opacity:0;pointer-events:none}' +
       '}' +
       '@media(max-width:374px){#msp-bar{gap:8px;padding-left:12px;padding-right:12px}#msp-bar strong{font-size:18px}#msp-bar button{padding:0 12px;font-size:14px}}';
-    var st = d.createElement('style'); st.id = 'msp-css'; st.textContent = css; (d.head || H).appendChild(st);
+    st = d.createElement('style'); st.id = 'msp-css'; st.textContent = css; (d.head || H).appendChild(st);
 
-    // ---------- estructura (se arma una vez) ----------
-    var root = d.createElement('section');
+    // ---------- estructura ----------
+    root = d.createElement('section');
     root.id = 'msp'; root.setAttribute('aria-label', 'Elegí tu pack');
-    var h = '<h3 class="p-h">Elegí tu pack</h3><div role="radiogroup" aria-label="Pack">';
+    var h = '<h3 class="p-h">Elegí tu pack</h3>';
+    if (esLoc) h += '<div class="p-z p-q" id="msp-q"></div>';
+    h += '<div class="p-box" role="radiogroup" aria-label="Pack">';
     PACKS.forEach(function (x) {
-      var kit = x.k === 'kit';
-      var rib = kit ? '<div class="p-rib"><b>KIT BLACK FRIDAY</b><span><em>ENVÍO GRATIS</em></span></div>'
-        : RIB[x.k] ? '<div class="p-rib"><b>' + RIB[x.k] + '</b></div>' : '';
-      h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' + rib +
+      var kit = x.k === 'kit', n = unidades(x.k);
+      h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' +
         '<div class="p-hd" role="radio" tabindex="-1" aria-checked="false" data-r="' + x.k + '">' +
+        (kit ? '<div class="p-kh"><b>Kit Black Friday · hasta el ' + KITD + '</b>' + '<span class="p-mas"></span></div>' : '') +
         '<i class="p-rd"></i>' +
-        '<span class="p-im" style="background-image:url(' + x.thumbs[0] + ')">' + (!kit && unidades(x.k) > 1 ? '<b>x' + unidades(x.k) + '</b>' : '') + '</span>' +
-        '<div class="p-m"><b>' + x.titulo + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</div>' +
-        '<div class="p-pr"><small>por transferencia</small><strong>' + plata(x.transf) + '</strong><s>' + plata(x.precio) + ' con tarjeta</s></div>' +
-        (x.ahorro > 0 ? '<span class="p-ah">Ahorrás ' + plata(x.ahorro) + ' · ' + x.pct + '%</span>' : '') +
-        (kit ? '<div class="p-th"><i style="background-image:url(' + x.thumbs[0] + ')"></i><b>+</b><i style="background-image:url(' + x.thumbs[1] + ')"></i><b>+</b><i style="background-image:url(' + x.thumbs[2] + ')"></i></div>' : '') +
+        '<span class="p-im" style="background-image:url(' + x.thumb + ')">' + (!kit && n > 1 ? '<b>x' + n + '</b>' : '') + '</span>' +
+        '<div class="p-m"><b>' + x.titulo + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + (x.etiqueta ? '<em>' + x.etiqueta + '</em>' : '') + '</div>' +
+        '<div class="p-pr"></div>' +
         '</div><div class="p-pie"></div></div>';
     });
     h += '</div>';
-    if (esTarj) h += '<label class="p-x"><input type="checkbox" id="msp-extra"><span>Sumá un cargador inalámbrico</span><b>' + plata(CFG.cargador.precio) + '</b></label>';
+    if (esTarj) h += '<label class="p-x"><input type="checkbox" id="msp-extra"><span>Sumá el cargador inalámbrico</span><b>' + plata(CFG.cargador.precio) + '</b></label>';
+    if (esLoc) h += '<div class="p-z" id="msp-u"></div>';
     h += '<button type="button" class="p-add" id="msp-add"></button><div id="msp-err" role="alert"></div>';
     root.innerHTML = h;
     form.parentNode.insertBefore(root, form);
-    H.classList.add('msp-on');
 
-    var bar = d.createElement('div');
+    bar = d.createElement('div');
     bar.id = 'msp-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Pack elegido');
     bar.innerHTML = '<div><small></small><strong></strong></div><button type="button">Agregar</button>';
     d.body.appendChild(bar);
 
     var elAdd = root.querySelector('#msp-add'), elErr = root.querySelector('#msp-err'), elExtra = root.querySelector('#msp-extra');
+    var elQ = root.querySelector('#msp-q'), elU = root.querySelector('#msp-u');
     var bSm = bar.querySelector('small'), bPr = bar.querySelector('strong'), bBtn = bar.querySelector('button');
 
-    var PIE = '<p>Sirve para iPhone y Android: lo elegís cuando lo vinculás</p>';
+    // ---------- vistas ----------
+    function ponerHtml(el, html) {
+      if (!el || el._h === html) return;
+      var act = d.activeElement, f = act && el.contains(act) ? act.getAttribute('data-f') : null;
+      el.innerHTML = html; el._h = html;
+      if (f) { var n = el.querySelector('[data-f="' + f + '"]'); if (n && !n.disabled) n.focus(); }
+    }
+    function botonesOs(act, valor, i) {
+      var n = nLoc(est.k), otros = null;
+      if (act === 'mos') { otros = est.mix.filter(function (_, j) { return j !== i; }); }
+      var c = otros ? cuenta(otros) : null;
+      return '<div class="p-seg" role="group" aria-label="' + (act === 'mos' ? 'Localizador ' + (i + 1) : 'Celular') + '">' + CFG.os.map(function (x) {
+        var o = x[0], nota = '', ok;
+        if (otros) ok = cap(o) >= c[o] + 1; else ok = cap(o) >= n;
+        if (!ok) nota = !SO[o].disp || cap(o) === 0 ? 'Sin stock' : 'Quedan ' + cap(o);
+        return '<button type="button" data-act="' + act + '" data-v="' + o + '" data-i="' + i + '" data-f="' + act + i + o + '" aria-pressed="' + (valor === o ? 'true' : 'false') + '"' + (ok ? '' : ' disabled') + '>' + x[1] + (nota ? '<small>' + nota + '</small>' : '') + '</button>';
+      }).join('') + '</div>';
+    }
+    function htmlCelular() {
+      var n = nLoc(est.k);
+      if (!n) return '';
+      if (est.mezcla && n === 3) {
+        var s = '<p class="p-ql">Elegí el celular de cada localizador</p>';
+        for (var i = 0; i < 3; i++) s += '<div class="p-mr"><span>Localizador ' + (i + 1) + '</span>' + botonesOs('mos', est.mix[i], i) + '</div>';
+        return s + '<button type="button" class="p-lk" data-act="unica" data-f="unica">Usar el mismo celular para los tres</button>';
+      }
+      return '<p class="p-ql">¿Qué celular usás?</p>' + botonesOs('os', est.os, -1) +
+        (n === 3 && hayTotal(3) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk" data-act="cada" data-f="cada">¿En casa hay iPhone y Android? Elegí cada uno</button>' : '');
+    }
+    function htmlUso() {
+      var U = [['auto', 'Auto'], ['llaves', 'Llaves/mochila'], ['mascota', 'Mascota'], ['billetera', 'Billetera']];
+      var s = '<p class="p-ql">¿Dónde lo vas a usar?</p><div class="p-chips" role="group" aria-label="Uso">' + U.map(function (u) {
+        return '<button type="button" data-act="uso" data-v="' + u[0] + '" data-f="uso' + u[0] + '" aria-pressed="' + (est.uso === u[0] ? 'true' : 'false') + '">' + u[1] + '</button>';
+      }).join('') + '</div>';
+      if (est.uso === 'mascota') {
+        s += '<div class="p-chips s" role="group" aria-label="Mascota">' + [['perro', 'Perro'], ['gato', 'Gato']].map(function (m) {
+          return '<button type="button" data-act="masc" data-v="' + m[0] + '" data-f="masc' + m[0] + '" aria-pressed="' + (est.masc === m[0] ? 'true' : 'false') + '">' + m[1] + '</button>';
+        }).join('') + '</div>';
+      }
+      if (est.uso === 'billetera') {
+        return s + '<p class="p-nota">Para la billetera hay una más finita: la <a href="/productos/tarjeta-localizadora-mysearch-1pxep/">Tarjeta Localizadora</a>.</p>';
+      }
+      var k = accClave();
+      if (!k) return s;
+      var A = ACC[k], c = CFG.acc[k];
+      if (est.k === 'kit' && k === 'llaves') return s + '<p class="p-nota">El kit ya trae 2 Key Tag.</p>';
+      if (!A || A.estado === 'cargando') return s + '<p class="p-nota">Buscando ' + esc(c.nombre.toLowerCase()) + '…</p>';
+      if (A.estado === 'error') return s;
+      var o = accOfrecido();
+      if (!o) return s + '<p class="p-nota">Por ahora no hay stock de ' + esc(c.nombre.toLowerCase()) + '.</p>';
+      var v = o.v, im = A.img ? 'background-image:url(' + esc(A.img) + ')' : '';
+      s += '<div class="p-ar' + (est.acc ? ' on' : '') + '"><label><input type="checkbox" data-act="tilde" data-f="tilde"' + (est.acc ? ' checked' : '') + '>' +
+        '<span class="p-im" style="' + im + '"></span><span><b>' + esc(c.nombre) + '</b><small>' + esc(c.razon) + '</small></span>' +
+        '<span class="p-ap"><strong>+' + plata(v.transf) + '</strong><small>' + plata(v.precio) + ' con tarjeta</small></span></label>';
+      var vs = accDisponibles(A), sel = '';
+      c.props.forEach(function (nom, i) {
+        var vals = []; vs.forEach(function (x) { if (x.o[i] && vals.indexOf(x.o[i]) < 0) vals.push(x.o[i]); });
+        if (vals.length < 2) return;
+        sel += '<label>' + esc(nom) + '<select data-act="var" data-i="' + i + '" data-f="var' + i + '">' + vals.map(function (x) {
+          return '<option value="' + esc(x) + '"' + (v.o[i] === x ? ' selected' : '') + '>' + esc(x) + '</option>';
+        }).join('') + '</select></label>';
+      });
+      return s + (sel ? '<div class="p-vs">' + sel + '</div>' : '') + '</div>';
+    }
+    function htmlPrecio(x) {
+      if (sinStock(x.k)) return '<strong>Sin stock</strong>';
+      return '<strong>' + plata(x.transf) + '</strong><small>por transferencia</small>' + (x.tachado ? '<s>' + plata(x.tachado) + '</s>' : '');
+    }
 
     // ---------- pintar ----------
-    var ultimo = '';
+    var ultimo = '', ultimoEl = '';
     function pintar() {
-      var sel = pk();
+      acomodar();
+      var libres = visibles().filter(function (x) { return !sinStock(x.k); });
+      if (sinStock(est.k) && libres.length) est.k = libres[0].k;
+      var sel = pk(), sinActual = sinStock(est.k);
+      var masK = kitVigente() ? 'kit' : '3';
       [].forEach.call(root.querySelectorAll('.p-c'), function (c) {
-        var on = c.getAttribute('data-c') === est.k;
-        c.classList.toggle('on', on);
+        var k = c.getAttribute('data-c'), x = null, on = k === est.k, g = sinStock(k);
+        PACKS.forEach(function (p) { if (p.k === k) x = p; });
+        c.classList.toggle('on', on); c.classList.toggle('g', g);
         var r = c.querySelector('.p-hd');
-        r.setAttribute('aria-checked', on ? 'true' : 'false'); r.tabIndex = on ? 0 : -1;
+        r.setAttribute('aria-checked', on ? 'true' : 'false'); r.setAttribute('aria-disabled', g ? 'true' : 'false'); r.tabIndex = on ? 0 : -1;
+        ponerHtml(c.querySelector('.p-pr'), htmlPrecio(x));
+        var mas = c.querySelector('.p-mas');
+        if (mas) mas.textContent = 'Más elegido';
         var pie = c.querySelector('.p-pie');
-        if (on && conLoc(c.getAttribute('data-c'))) { if (!pie.innerHTML) pie.innerHTML = PIE; pie.style.display = ''; }
-        else pie.style.display = 'none';
+        if (on && !g) {
+          var s = '<p>Con tarjeta o Mercado Pago: ' + plata(x.precio) + '</p>';
+          if (!esLoc && k === 'kit') s += '<div class="p-q">' + htmlCelular() + '</div>';
+          ponerHtml(pie, s);
+        } else ponerHtml(pie, '');
       });
+      var elMasPack = root.querySelector('[data-c="' + masK + '"] .p-hd');
+      if (!kitVigente() && elMasPack && !elMasPack.querySelector('.p-mas')) {
+        var m = d.createElement('div'); m.className = 'p-kh'; m.innerHTML = '<b></b><span class="p-mas">Más elegido</span>';
+        elMasPack.insertBefore(m, elMasPack.firstChild);
+      }
       root.classList.toggle('k', est.k === 'kit');
+      if (elQ) ponerHtml(elQ, htmlCelular());
+      if (elU) ponerHtml(elU, htmlUso());
       if (elExtra) elExtra.checked = est.extra;
       var tot = total();
-      elAdd.disabled = est.agregando; elAdd.setAttribute('aria-busy', est.agregando ? 'true' : 'false');
-      elAdd.textContent = est.agregando ? 'Agregando…' : etiqueta();
+      elAdd.disabled = est.agregando || sinActual; elAdd.setAttribute('aria-busy', est.agregando ? 'true' : 'false');
+      elAdd.textContent = sinActual ? 'Sin stock' : est.agregando ? 'Agregando…' : etiqueta();
       var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
-      if (elErr.getAttribute('data-h') !== msg) { elErr.innerHTML = msg; elErr.setAttribute('data-h', msg); }
-      var ex = esTarj && est.extra ? ' + cargador' : '';
-      var nom = est.k === 'kit' ? 'Kit Black Friday' : sel.titulo;
-      var envio = est.k !== '1' ? '<em>ENVÍO GRATIS</em>' : '';
-      var fb = est.k + nom + ex + tot + est.agregando;
+      ponerHtml(elErr, msg);
+      var nom = (est.k === 'kit' ? 'Kit' : sel.titulo) + (osTexto() ? ' · ' + osTexto() : '') + (accActivo() ? ' + ' + accActivo().cfg.corto : '') + (esTarj && est.extra ? ' + cargador' : '');
+      var fb = est.k + nom + tot + est.agregando + sinActual;
       if (fb !== ultimo) {
         ultimo = fb;
         bar.className = (est.k === 'kit' ? 'k ' : '') + (bar.className.indexOf('on') > -1 ? 'on' : '');
-        bSm.textContent = nom + ex;
-        bPr.innerHTML = plata(tot) + envio;
-        bBtn.disabled = est.agregando; bBtn.textContent = est.agregando ? 'Agregando…' : 'Agregar';
+        bSm.textContent = nom; bPr.textContent = plata(tot);
+        bBtn.disabled = est.agregando || sinActual; bBtn.textContent = est.agregando ? 'Agregando…' : sinActual ? 'Sin stock' : 'Agregar';
       }
+      var e = JSON.stringify(elegidoBase());
+      if (e !== ultimoEl) { var primera = !ultimoEl; ultimoEl = e; if (!primera) emitir('cambio', elegido()); }
     }
+
+    // ---------- contrato ----------
+    var oyentes = { cambio: [], agregado: [] };
+    function emitir(ev, dato) { (oyentes[ev] || []).forEach(function (f) { try { f(dato); } catch (e) {} }); }
+    function elegidoBase() {
+      var a = accActivo();
+      return { producto: esLoc ? 'localizador' : 'tarjeta', pack: est.k, unidades: unidades(est.k), os: cuenta(osLista()),
+        uso: est.uso ? (est.uso === 'mascota' ? 'mascota-' + est.masc : est.uso) : null,
+        accesorio: a ? { id: a.cfg.id, variante: a.v.id } : null, cargador: !!(esTarj && est.extra),
+        total: total(), totalTarjeta: totalTarjeta() };
+    }
+    function elegido() { var e = elegidoBase(); e.pasos = pasos(); return e; }
 
     // ---------- acciones ----------
     function elegir(k) {
-      if (est.k === k) return;
+      if (est.k === k || sinStock(k)) return;
       est.k = k; est.error = false;
       pintar();
     }
-    root.addEventListener('click', function (e) {
-      var t = e.target;
-      var r = t.closest('.p-c');
+    function guardarUso() {
+      try { if (est.uso) localStorage.setItem('msuso', est.uso === 'mascota' ? 'mascota-' + est.masc : est.uso); else localStorage.removeItem('msuso'); } catch (e) {}
+    }
+    function usoCambio() {
+      est.acc = false; est.sel = {};
+      var k = accClave(); if (k && esLoc) cargarAcc(k);
+      guardarUso();
+    }
+    root.addEventListener('click', seg(function (e) {
+      var t = e.target, b = t.closest && t.closest('[data-act]');
+      if (b && root.contains(b)) {
+        var a = b.getAttribute('data-act'), v = b.getAttribute('data-v'), i = +b.getAttribute('data-i');
+        if (b.disabled) return;
+        if (a === 'os') { est.os = v; est.mezcla = false; }
+        else if (a === 'mos') { est.mix[i] = v; }
+        else if (a === 'cada') { est.mezcla = true; est.mix = repartir(3, est.os); }
+        else if (a === 'unica') { est.mezcla = false; est.os = est.mix[0] || est.os; }
+        else if (a === 'uso') { est.uso = est.uso === v ? null : v; usoCambio(); }
+        else if (a === 'masc') { est.masc = v; usoCambio(); }
+        else return;
+        est.error = false; pintar(); return;
+      }
+      var r = t.closest && t.closest('.p-c');
       if (r && !t.closest('.p-pie')) elegir(r.getAttribute('data-c'));
-    });
-    root.addEventListener('keydown', function (e) {
+    }));
+    root.addEventListener('change', seg(function (e) {
+      var t = e.target;
+      if (t.getAttribute('data-act') === 'tilde') { est.acc = t.checked; pintar(); }
+      else if (t.getAttribute('data-act') === 'var') { est.sel[+t.getAttribute('data-i')] = t.value; pintar(); }
+    }));
+    root.addEventListener('keydown', seg(function (e) {
       var r = e.target.closest && e.target.closest('[role="radio"]');
       if (!r || e.target !== r) return;
       var k = r.getAttribute('data-r');
@@ -1582,30 +2119,41 @@ try {
       var dir = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
       if (!dir) return;
       e.preventDefault();
-      var vs = visibles(), i = -1;
+      var vs = visibles().filter(function (x) { return !sinStock(x.k); }), i = -1;
       vs.forEach(function (x, j) { if (x.k === k) i = j; });
+      if (!vs.length) return;
       var nx = vs[(i + dir + vs.length) % vs.length];
       elegir(nx.k);
       root.querySelector('[data-r="' + nx.k + '"]').focus();
-    });
-    if (elExtra) elExtra.addEventListener('change', function () { est.extra = elExtra.checked; pintar(); });
+    }));
+    if (elExtra) elExtra.addEventListener('change', seg(function () { est.extra = elExtra.checked; pintar(); }));
 
-    function locPasos() {
-      return [[['add_to_cart', CFG.loc], ['variation[0]', CFG.variante], ['quantity', String(unidades(est.k))]]];
+    function pasosLoc() {
+      var c = cuenta(osLista());
+      return OSV.filter(function (o) { return c[o] > 0; }).map(function (o) {
+        return [['add_to_cart', CFG.loc], ['variation[0]', o], ['quantity', String(c[o])]];
+      });
     }
     function pasos() {
       var p;
       if (est.k === 'kit') {
-        p = locPasos().concat([[['add_to_cart', CFG.kit.tarjeta], ['quantity', '1']],
+        p = pasosLoc().concat([[['add_to_cart', CFG.kit.tarjeta], ['quantity', '1']],
           [['add_to_cart', CFG.keytag.id], ['variation[0]', CFG.keytag.variante], ['quantity', String(CFG.keytag.cant)]]]);
       } else if (esLoc) {
-        p = locPasos();
+        p = pasosLoc();
       } else if (est.k === '1') {
         p = [[['add_to_cart', CFG.tarj], ['quantity', '1']]];
       } else {
         p = [[['add_to_cart', CFG.pack3Tarj.id],
           ['kit_selections', JSON.stringify([{ kit_component_id: CFG.pack3Tarj.componente, variant_id: CFG.pack3Tarj.variante, quantity: 3 }])],
           ['quantity', '1']]];
+      }
+      var a = accActivo();
+      if (a) {
+        var s = [['add_to_cart', a.cfg.id]];
+        a.v.o.forEach(function (x, i) { if (x) s.push(['variation[' + i + ']', x]); });
+        s.push(['quantity', '1']);
+        p.push(s);
       }
       if (esTarj && est.extra) p.push([['add_to_cart', CFG.cargador.id], ['quantity', '1']]);
       return p;
@@ -1621,19 +2169,18 @@ try {
     function carritoServidor() {
       return fetch('/comprar/', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
         var i = t.indexOf('LS.cart = '); if (i < 0) return null;
-        var x = t.slice(i + 10), prof = 0, str = false, esc = false, fin = -1;
+        var x = t.slice(i + 10), prof = 0, str = false, esc2 = false, fin = -1;
         for (var k = 0; k < x.length; k++) {
           var ch = x[k];
-          if (str) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') str = false; continue; }
+          if (str) { if (esc2) esc2 = false; else if (ch === '\\') esc2 = true; else if (ch === '"') str = false; continue; }
           if (ch === '"') str = true; else if (ch === '{') prof++; else if (ch === '}') { prof--; if (!prof) { fin = k + 1; break; } }
         }
         if (fin < 0) return null;
-        var c = JSON.parse(x.slice(0, fin)), cuenta = {};
-        (c.items || []).forEach(function (it) { cuenta[it.product_id] = (cuenta[it.product_id] || 0) + (+it.quantity || 0); });
-        return cuenta;
+        var c = JSON.parse(x.slice(0, fin)), cuentaP = {};
+        (c.items || []).forEach(function (it) { cuentaP[it.product_id] = (cuentaP[it.product_id] || 0) + (+it.quantity || 0); });
+        return cuentaP;
       }).catch(function () { return null; });
     }
-    // Lo que tiene que haber sumado el carrito por producto.
     function esperado(ps) {
       var e = {};
       ps.forEach(function (c) {
@@ -1654,20 +2201,20 @@ try {
       });
       return ok;
     }
-    function pixel(ps) {
+    function pixel(ps, valor) {
       if (typeof window.fbq !== 'function') return;
       var ids = [];
       ps.forEach(function (c) { c.forEach(function (f) { if (f[0] === 'add_to_cart' && ids.indexOf(f[1]) < 0) ids.push(f[1]); }); });
-      try { window.fbq('track', 'AddToCart', { value: totalTarjeta(), currency: 'ARS', content_ids: ids, content_type: 'product' }); } catch (e) {}
+      try { window.fbq('track', 'AddToCart', { value: valor, currency: 'ARS', content_ids: ids, content_type: 'product' }); } catch (e) {}
     }
     function agregar() {
-      if (est.agregando) return;
+      if (est.agregando || sinStock(est.k)) return;
       if (est.k === 'kit' && !kitVigente()) {
         var kc = root.querySelector('[data-c="kit"]'); if (kc) kc.remove();
         PACKS = PACKS.filter(function (x) { return x.k !== 'kit'; }); est.k = '3'; pintar(); return;
       }
+      var ps = pasos(), kit = est.k === 'kit', antes = null, nativo = typeof window.msCarrito === 'function', ev = elegido(), val = totalTarjeta();
       est.agregando = true; est.error = false; pintar();
-      var ps = pasos(), kit = est.k === 'kit', antes = null, nativo = typeof window.msCarrito === 'function';
       carritoServidor().then(function (a) {
         antes = a;
         if (nativo) return window.msCarrito(ps);
@@ -1676,13 +2223,13 @@ try {
         return pr;
       }).then(function () { return carritoServidor(); }).then(function (despues) {
         if (!completo(antes, despues, ps)) throw new Error('faltan pasos');
-        pixel(ps);
-        est.agregando = false; pintar();
+        pixel(ps, val);
+        est.agregando = false; pintar(); emitir('agregado', ev);
         if (!nativo) location.href = '/comprar/';
-      }).catch(function () { est.agregando = false; est.error = kit ? 'kit' : 'gen'; pintar(); });
+      }).catch(function () { est.agregando = false; est.error = kit ? 'kit' : 'gen'; try { pintar(); } catch (e) { caer(e); } });
     }
-    elAdd.addEventListener('click', agregar);
-    bBtn.addEventListener('click', agregar);
+    elAdd.addEventListener('click', seg(agregar));
+    bBtn.addEventListener('click', seg(agregar));
 
     // ---------- barra fija ----------
     function cookies() {
@@ -1693,6 +2240,7 @@ try {
     }
     var fuera = false;
     function barra() {
+      if (!bar.parentNode) return;
       var movil = window.matchMedia('(max-width:767px)').matches;
       var mostrar = movil && fuera;
       bar.classList.toggle('on', mostrar);
@@ -1705,20 +2253,1882 @@ try {
         fuera = !r.isIntersecting && r.boundingClientRect.bottom < 0;
         barra();
       }).observe(elAdd);
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { H.classList.toggle('msp-sel', es[es.length - 1].isIntersecting); }).observe(root);
+      new IntersectionObserver(function (es) { if (root.parentNode) H.classList.toggle('msp-sel', es[es.length - 1].isIntersecting); }).observe(root);
     }
     window.addEventListener('resize', barra);
     d.addEventListener('click', function () { setTimeout(barra, 80); }, true);
 
+    // ---------- stock del Localizador ----------
+    if (esLoc) {
+      if (!cargarStockLoc(propias)) throw new Error('el Localizador no tiene variantes ' + OSV.join('/'));
+    } else {
+      var cl = leerCache('msp-loc');
+      if (cl) cargarStockLoc(cl);
+      else fetch(CFG.locUrl, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); }).then(function (t) {
+        var vs = norm(parseVars(new DOMParser().parseFromString(t, 'text/html')));
+        if (!vs.length || !cargarStockLoc(vs)) return;
+        guardarCache('msp-loc', vs);
+        seg(pintar)();
+      }).catch(function () {});
+    }
+
     pintar();
-    window.msPacks = { montadoMs: Math.round(t0), estado: est, pasos: pasos, packs: PACKS };
-    return true;
+    window.msPacks = { el: root, elegido: elegido, on: function (ev, fn) { if (oyentes[ev] && typeof fn === 'function') oyentes[ev].push(fn); }, montadoMs: Math.round(t0) };
+    H.classList.add('msp-on');
   }
 
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { montar(); });
-  else montar();
+  // Cualquier excepción posterior (clic, fetch, repintado) devuelve el formulario nativo.
+  function seg(f) { return function () { try { return f.apply(this, arguments); } catch (e) { caer(e); } }; }
+
+  function arrancar() {
+    try { montar(); } catch (e) { caer(e); }
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arrancar);
+  else arrancar();
 }();
 
 } catch (e) { if (window.console) console.error('ms.js: ficha-packs.js', e); }
+
+/* ---- ficha-bloques.js ---- */
+try {
+/* My Search · Bloques de contenido de las fichas (reemplazan a los de Wigy).
+   Beneficios y envío gratis (Localizador y Tarjeta), preguntas frecuentes, garantía, cinta de promos, comparador,
+   pasos, estadísticas y aviso del Cargador. Los textos están en CFG, por producto (id), con "global" por defecto.
+   Corre solo con window.msNuevo. No depende de Wigy: se dibuja apenas está el DOM y, si Wigy todavía está,
+   esconde sus bloques equivalentes. Anclas del tema: precio, acordeón "Medios de pago", descripción y migas. */
+!function () {
+  if (!window.msNuevo || window.__msBl || !/^\/productos\//.test(location.pathname)) return;
+  window.__msBl = 1;
+  var d = document, H = d.documentElement;
+  var CFG = {
+ "envio": 95000,
+ "cargador": "$19.900",
+ "img": "https://media.mysearchoficial.com/pasos/",
+ "ben": {
+  "loc": [
+   [
+    "p",
+    "Encontrá tus cosas",
+    "desde tu celular, en el mapa."
+   ],
+   [
+    "k",
+    "Sin abono mensual:",
+    "lo pagás una sola vez."
+   ],
+   [
+    "c",
+    "iPhone o Android:",
+    "elegís la versión de tu celular."
+   ],
+   [
+    "b",
+    "Pila de 10 a 12 meses:",
+    "no hay que cargarlo."
+   ]
+  ],
+  "tar": [
+   [
+    "t",
+    "Encontrá tu billetera",
+    "desde el celular, en el mapa."
+   ],
+   [
+    "k",
+    "Sin abono mensual:",
+    "la pagás una sola vez."
+   ],
+   [
+    "c",
+    "Dual:",
+    "la misma tarjeta sirve para iPhone y Android."
+   ],
+   [
+    "z",
+    "Recargable:",
+    "de 3 a 6 meses por carga, sin pilas."
+   ]
+  ]
+ },
+ "faq": {
+  "loc": [
+   {
+    "q": "¿Lo veo en tiempo real y en cualquier lugar?",
+    "i": "info",
+    "a": "<p>No es un GPS con chip que lo sigue minuto a minuto. Su ubicación se actualiza cada vez que pasa cerca un celular compatible. En la ciudad eso pasa todo el tiempo; en el campo o en una ruta vacía, menos.</p><p>📍 Siempre ves el último lugar donde lo detectaron y hace cuánto.</p>"
+   },
+   {
+    "q": "¿Pago algo por mes?",
+    "i": "check",
+    "a": "<p>No. Lo pagás una sola vez. Funciona con la red de Apple (app Encontrar) o de Google (app Localizador), así que no necesita chip ni abono.</p>"
+   },
+   {
+    "q": "¿Cómo funciona? ¿Usa Bluetooth?",
+    "i": "info",
+    "a": "<p>Sí. El localizador emite una señal Bluetooth de muy bajo consumo; por eso la pila dura de 10 a 12 meses.</p><p>Cerca tuyo, tu celular lo detecta y lo hacés sonar. Lejos, cualquier celular compatible que pase cerca capta esa señal y le informa la ubicación a Apple o a Google, de forma anónima y cifrada. Vos la ves en tu mapa. Nadie más sabe que pasó por ahí.</p>"
+   },
+   {
+    "q": "¿Con cuántas personas lo puedo compartir?",
+    "i": "heart",
+    "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una lo ve desde su celular, siempre que use el mismo sistema que vos (iPhone con iPhone, Android con Android).</p><p>Ideal para las llaves del auto de la casa o la mascota de todos.</p>"
+   },
+   {
+    "q": "En casa hay iPhone y Android, ¿cuál compro?",
+    "i": "phone",
+    "a": "<p>Cada localizador se vincula con un tipo de celular: iPhone (app Encontrar) o Android (app Localizador).</p><p>Si en casa hay de los dos, al comprar elegís uno por uno: por ejemplo, 2 para iPhone y 1 para Android en el pack de 3. El descuento aplica igual.</p>"
+   },
+   {
+    "q": "¿Es difícil de configurar?",
+    "i": "check",
+    "a": "<p>Son 3 pasos: abrís la app, presionás dos veces el botón del localizador y lo acercás al celular. La caja trae el instructivo y, si te trabás, te ayudamos por WhatsApp todos los días de 8 a 20 h.</p>"
+   },
+   {
+    "q": "¿Sirve si me roban el auto, la moto o la mochila?",
+    "i": "lock",
+    "a": "<p>Te ayuda a saber dónde quedó, sobre todo si lo escondés con la funda imantada. Pero no reemplaza a un GPS con chip: la ubicación depende de que pasen celulares cerca.</p><p>Si te roban algo, no vayas a buscarlo solo: pasale la ubicación a la policía.</p>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "package",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra por Andreani, a tu casa o a sucursal. A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5).</p>"
+   }
+  ],
+  "tar": [
+   {
+    "q": "¿Con qué la cargo?",
+    "i": "info",
+    "a": "<p>Con cualquier cargador inalámbrico, como el del celular: la apoyás encima y carga sola, sin cables.</p><p>🔌 Si no tenés, el cargador MySearch lo sumás por %CARGADOR%.</p>"
+   },
+   {
+    "q": "¿Cuánto dura la batería?",
+    "i": "check",
+    "a": "<p>Entre 3 y 6 meses por carga, según cuánto la uses.</p><p>🔋 No lleva pilas: cuando se descarga, la volvés a apoyar en el cargador.</p>"
+   },
+   {
+    "q": "En casa hay iPhone y Android, ¿sirve para los dos?",
+    "i": "phone",
+    "a": "<p>Sí, es la misma tarjeta para los dos sistemas, pero funciona con uno por vez: la vinculás al celular de quien la va a usar.</p><p>🍎 Con iPhone la ves en la app Encontrar.<br>🤖 Con Android, en la app Localizador.</p>"
+   },
+   {
+    "q": "¿Con cuántas personas la comparto?",
+    "i": "heart",
+    "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una la ve desde su celular.</p><p>👨‍👩‍👧 Eso sí: todos tienen que usar el mismo sistema con el que vinculaste la tarjeta.</p>"
+   },
+   {
+    "q": "¿La veo en tiempo real y en cualquier lugar?",
+    "i": "info",
+    "a": "<p>No es un GPS con chip que la sigue minuto a minuto. Su ubicación se actualiza cada vez que pasa cerca un celular compatible.</p><p>En la ciudad eso pasa todo el tiempo; en el campo o en una ruta vacía, menos.</p><p>📍 Siempre ves el último lugar donde la detectaron, y si está cerca la hacés sonar.</p>"
+   },
+   {
+    "q": "¿Entra en mi billetera?",
+    "i": "package",
+    "a": "<p>Sí: mide 82,6 × 51 mm, como una tarjeta de crédito, y tiene 1,8 mm de espesor.</p><p>💳 También va en el porta documentos, la valija o la mochila.</p>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarla: si no te gusta, la devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ],
+  "fun": [
+   {
+    "q": "¿La funda imantada trae el localizador?",
+    "i": "package",
+    "a": "No. La funda se vende sola y el localizador se compra aparte.<div>🧲 Está hecha para el Localizador MySearch redondo: entra justo.</div>"
+   },
+   {
+    "q": "¿Dónde se pega la funda imantada?",
+    "i": "info",
+    "a": "En cualquier parte de metal del auto, la moto o la camioneta: portón del baúl, debajo del capó o el chasis.<div>📌 En plástico u otras superficies, pegás una de las 2 chapitas adhesivas que trae y el imán se agarra ahí.</div><div>🚲 En bici, solo si el cuadro es de acero. En capó o techo, apoyala sin arrastrarla para no rayar la pintura.</div>"
+   },
+   {
+    "q": "¿El metal del auto tapa la señal del localizador?",
+    "i": "check",
+    "a": "Algunos rincones muy encerrados en metal pueden taparla.<div>✅ Antes de dejarlo fijo, hacelo sonar desde la app y fijate que aparezca en el mapa. Si suena y lo ves, ese lugar sirve.</div>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ],
+  "car": [
+   {
+    "q": "¿El cargador funciona con mi celular?",
+    "i": "phone",
+    "a": "Sí, si tu celular tiene carga inalámbrica (Qi): iPhone 8 en adelante, Samsung Galaxy S, Note y Z, Google Pixel y muchos más.<div>⚠️ Ojo: muchos Moto G y Samsung Galaxy A no la traen. Si no estás seguro, escribinos y te decimos.</div>"
+   },
+   {
+    "q": "¿Puedo cargar la tarjeta y el celular a la vez?",
+    "i": "info",
+    "a": "No, el cargador carga un dispositivo por vez. Primero uno y después el otro."
+   },
+   {
+    "q": "¿El cargador carga con la funda puesta?",
+    "i": "check",
+    "a": "Sí, si la funda es fina y no tiene partes de metal.<div>Si tiene anillo, placa de metal o tarjetero, sacala para cargar.</div>"
+   },
+   {
+    "q": "¿Con qué enchufo el cargador?",
+    "i": "info",
+    "a": "Trae conector USB-C y USB-A: lo enchufás en un cabezal de pared o en la notebook.<div>⚡ Para cargar a 15 W usá un cabezal de carga rápida. Con la notebook también carga, más lento.</div>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ],
+  "gen": [
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ],
+  "kt": [
+   {
+    "q": "¿Trae el localizador?",
+    "i": "info",
+    "a": "<p>No, el localizador se compra aparte. El Key Tag es el estuche que lo protege y te deja llevarlo en tus llaves, la mochila o la valija.</p>"
+   },
+   {
+    "q": "¿Dónde lo puedo usar?",
+    "i": "info",
+    "a": "<p>En tus llaves, la mochila, la cartera o la valija.</p><p>Si la valija no aparece en la cinta del aeropuerto, ves en el mapa el último lugar donde la detectaron.</p>"
+   },
+   {
+    "q": "¿Cómo encuentro mis llaves?",
+    "i": "info",
+    "a": "<p>Si están cerca, las hacés sonar desde la app Encontrar (iPhone) o Localizador (Android).</p><p>Si quedaron lejos, ves en el mapa dónde están y hace cuánto se actualizó la ubicación.</p>"
+   },
+   {
+    "q": "¿Con cuántas personas lo comparto?",
+    "i": "info",
+    "a": "<p>Hasta 6 personas pueden ver dónde está, cada una desde su celular, si usan el mismo sistema que vos. Ideal para las llaves del auto que usa toda la familia.</p>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ],
+  "cp": [
+   {
+    "q": "¿Trae el localizador?",
+    "i": "info",
+    "a": "<p>No: el localizador no viene incluido y se compra aparte, en versión iPhone o Android. El collar trae el soporte donde va.</p>"
+   },
+   {
+    "q": "¿Qué talle elijo?",
+    "i": "info",
+    "a": "<p>Hay tres talles: S (30 a 37 cm), M (38 a 45 cm) y L (43 a 50 cm).</p><p>Medí la parte más ancha del cuello y sumale 1 a 2 cm.</p>"
+   },
+   {
+    "q": "¿Se sale el localizador si corre o se revuelca?",
+    "i": "info",
+    "a": "<p>No: va en un soporte que se cierra con tornillo. Resiste la lluvia y las salpicaduras del día a día.</p>"
+   },
+   {
+    "q": "¿Cómo lo encuentro si se escapa?",
+    "i": "info",
+    "a": "<p>Abrís la app Encontrar (iPhone) o Localizador (Android) y ves dónde está y hace cuánto se actualizó la ubicación. En el campo o en lugares con poca gente puede tardar más.</p><p>Hasta 6 personas pueden verlo, cada una desde su celular.</p>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ],
+  "cg": [
+   {
+    "q": "¿Trae el localizador?",
+    "i": "info",
+    "a": "<p>No: el localizador no viene incluido y se compra aparte, en versión iPhone o Android. El collar trae el soporte donde va.</p>"
+   },
+   {
+    "q": "¿Le va a quedar a mi gato?",
+    "i": "info",
+    "a": "<p>Es un talle único ajustable: 32,5 cm de largo y 1 cm de ancho, de nylon. Casi no lo siente.</p><p>Si dudás, escribinos por WhatsApp.</p>"
+   },
+   {
+    "q": "¿Qué trae el collar?",
+    "i": "info",
+    "a": "<p>Hebilla de seguridad, cascabel para escucharlo cuando anda cerca y franja reflectante para que lo vean de noche. Viene en negro o rosa.</p>"
+   },
+   {
+    "q": "¿Cómo lo encuentro si no vuelve?",
+    "i": "info",
+    "a": "<p>Abrís la app Encontrar (iPhone) o Localizador (Android) y ves dónde está y hace cuánto se actualizó la ubicación. Si se mete en un techo, un baldío o un lugar donde no pasa gente, puede tardar más.</p><p>Hasta 6 personas pueden verlo, cada una desde su celular.</p>"
+   },
+   {
+    "q": "¿Cuánto tarda en llegar?",
+    "i": "return",
+    "a": "<p>Despachamos dentro de las 24 h hábiles de tu compra. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
+   },
+   {
+    "q": "¿Y si no me convence?",
+    "i": "lock",
+    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+   }
+  ]
+ },
+ "corta": {
+  "tel": "543816155468",
+  "horario": "de 8 a 20 h",
+  "despacho": "Despachamos dentro de las 24 h hábiles",
+  "garantiaLinea": "si no te sirve, te devolvemos la plata",
+  "falla": "Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.",
+  "waProducto": {
+   "loc": "Hola! Necesito ayuda para vincular mi localizador MySearch",
+   "tar": "Hola! Necesito ayuda para vincular mi tarjeta localizadora MySearch"
+  },
+  "linea": {
+   "loc": "Para llaves, auto, mochila o mascota. Sin abono, pila de 10 a 12 meses.",
+   "tar": "Para la billetera o la valija. Finita como una tarjeta, sin abono, se carga sin cables."
+  },
+  "cuotas": {
+   "n": 3,
+   "desde": 145000
+  },
+  "transf": 10,
+  "medios": "Pagás con Mercado Pago, tarjetas de crédito y débito, o transferencia.",
+  "envios": [
+   "Despachamos dentro de las 24 h hábiles de tu compra por Andreani, a tu casa o a sucursal.",
+   "A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5)."
+  ],
+  "gps": {
+   "loc": [
+    "No es un GPS con chip. Tu localizador emite una señal Bluetooth de muy bajo consumo. Cuando pasa cerca de un celular compatible (iPhone o Android, según tu versión), ese celular informa la ubicación de forma anónima y cifrada, y vos la ves en tu mapa. Por eso no lleva chip ni abono y la pila dura de 10 a 12 meses."
+   ],
+   "tar": [
+    "No es un GPS con chip. La tarjeta usa la red de celulares que hay alrededor: cuando tu billetera pasa cerca de un iPhone (o de un Android, según cómo la vinculaste), ese celular informa la ubicación de forma anónima y vos la ves en tu mapa. En la ciudad se actualiza seguido; en el campo o en lugares con poca gente puede tardar más.",
+    "Modo perdido: activalo desde la app y, si alguien la encuentra, ve desde su celular los datos de contacto que vos elijas y te la puede devolver."
+   ]
+  },
+  "cmp": {
+   "loc": {
+    "marca": "MySearch",
+    "otros": "GPS con chip",
+    "items": [
+     [
+      "Sin abono mensual",
+      true,
+      false
+     ],
+     [
+      "Pila de 10 a 12 meses, sin cargarlo",
+      true,
+      false
+     ],
+     [
+      "Usás la app de tu celular (Encontrar o Localizador)",
+      true,
+      false
+     ],
+     [
+      "Del tamaño de una tapita: entra en cualquier lado",
+      true,
+      false
+     ],
+     [
+      "Ubicación en tiempo real, minuto a minuto",
+      false,
+      true
+     ]
+    ]
+   },
+   "tar": {
+    "marca": "MySearch",
+    "otros": "GPS con chip",
+    "items": [
+     [
+      "Sin abono mensual",
+      true,
+      false
+     ],
+     [
+      "Fina como una tarjeta: entra en la billetera",
+      true,
+      false
+     ],
+     [
+      "Usás la app de tu celular (Encontrar o Localizador)",
+      true,
+      false
+     ],
+     [
+      "Ubicación en tiempo real, minuto a minuto",
+      false,
+      true
+     ]
+    ]
+   }
+  },
+  "tl": [
+   [
+    "Forma",
+    "Fina como una tarjeta de crédito: 82,6 × 51 mm y 1,8 mm de espesor.",
+    "Del tamaño de una tapita: 32 mm."
+   ],
+   [
+    "Dónde va",
+    "Billetera, porta documentos, valija, mochila o la carpeta de los papeles del auto.",
+    "Llaves, auto, mochila o mascota."
+   ],
+   [
+    "Energía",
+    "Recargable sin cables: de 3 a 6 meses por carga.",
+    "Pila reemplazable: de 10 a 12 meses."
+   ],
+   [
+    "Celular",
+    "Dual: la misma tarjeta sirve para iPhone y Android.",
+    "Versión iPhone o Android: se vincula con un tipo de celular."
+   ]
+  ],
+  "tec": {
+   "loc": [
+    [
+     "Tamaño",
+     "32 mm · 7,9 mm de espesor"
+    ],
+    [
+     "Batería",
+     "10 a 12 meses · pila reemplazable"
+    ],
+    [
+     "Agua",
+     "Resistente al agua"
+    ],
+    [
+     "Sonido",
+     "90 a 105 dB para encontrarlo cerca"
+    ],
+    [
+     "Compatible con",
+     "iPhone (app Encontrar) o Android (app Localizador), según la versión"
+    ],
+    [
+     "Personas",
+     "Hasta 6: vos y 5 más"
+    ]
+   ],
+   "tar": [
+    [
+     "Tamaño",
+     "82,6 × 51 mm · 1,8 mm de espesor"
+    ],
+    [
+     "Batería",
+     "3 a 6 meses · recargable, sin pilas"
+    ],
+    [
+     "Agua",
+     "Resistente al agua"
+    ],
+    [
+     "Peso",
+     "9,5 g"
+    ],
+    [
+     "Compatible con",
+     "iPhone y Android (la misma tarjeta sirve para los dos)"
+    ],
+    [
+     "Personas",
+     "Hasta 6: vos y 5 más"
+    ]
+   ]
+  },
+  "nota": "4,8",
+  "cant": "467",
+  "res": {
+   "loc": [
+    [
+     "Lo estoy probando espectacular, anda muy bien",
+     "WhatsApp",
+     "oct 2026"
+    ],
+    [
+     "Lo tengo en mi camioneta y súper funciona",
+     "Instagram",
+     "oct 2026"
+    ],
+    [
+     "Excelente! Ya la usamos en el arnés de la gatita de mi hija!",
+     "Instagram",
+     "oct 2026"
+    ]
+   ],
+   "tar": [
+    [
+     "Lo estoy probando espectacular, anda muy bien",
+     "WhatsApp",
+     "oct 2026"
+    ],
+    [
+     "Me llegaron los dispositivos. Están muy buenos, muchas gracias!",
+     "WhatsApp",
+     "sep 2026"
+    ],
+    [
+     "Ya funciona todo perfecto",
+     "WhatsApp",
+     "sep 2026"
+    ]
+   ]
+  },
+  "pasosTitulo": {
+   "loc": "Se vincula en 3 pasos",
+   "tar": "Cómo se usa, en 3 pasos"
+  },
+  "faq": {
+   "loc": [
+    {
+     "q": "En casa hay iPhone y Android, ¿cuál compro?",
+     "i": "phone",
+     "a": "<p>Cada localizador se vincula con un tipo de celular: iPhone (app Encontrar) o Android (app Localizador).</p><p>Si en casa hay de los dos, al comprar elegís uno por uno: por ejemplo, 2 para iPhone y 1 para Android en el pack de 3. El descuento aplica igual.</p>"
+    },
+    {
+     "q": "¿Lo veo en tiempo real y en cualquier lugar?",
+     "i": "info",
+     "a": "<p>No es un GPS con chip que lo sigue minuto a minuto. Su ubicación se actualiza cada vez que pasa cerca un celular compatible. En la ciudad eso pasa todo el tiempo; en el campo o en una ruta vacía, menos.</p><p>Siempre ves el último lugar donde lo detectaron y hace cuánto.</p>"
+    },
+    {
+     "q": "¿Pago algo por mes?",
+     "i": "check",
+     "a": "<p>No. Lo pagás una sola vez. Funciona con la red de Apple (app Encontrar) o de Google (app Localizador), así que no necesita chip ni abono.</p>"
+    },
+    {
+     "q": "¿Con cuántas personas lo puedo compartir?",
+     "i": "heart",
+     "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una lo ve desde su celular, siempre que use el mismo sistema que vos (iPhone con iPhone, Android con Android).</p><p>Ideal para las llaves del auto de la casa o la mascota de todos.</p>"
+    },
+    {
+     "q": "¿Sirve si me roban el auto, la moto o la mochila?",
+     "i": "lock",
+     "a": "<p>Te ayuda a saber dónde quedó, sobre todo si lo escondés con la funda imantada. Pero no reemplaza a un GPS con chip: la ubicación depende de que pasen celulares cerca.</p><p>Si te roban algo, no vayas a buscarlo solo: pasale la ubicación a la policía.</p>"
+    }
+   ],
+   "tar": [
+    {
+     "q": "¿Con qué la cargo?",
+     "i": "info",
+     "a": "<p>Con cualquier cargador inalámbrico, como el del celular: la apoyás encima y carga sola, sin cables.</p><p>Si no tenés, el cargador MySearch lo sumás por %CARGADOR%.</p>"
+    },
+    {
+     "q": "En casa hay iPhone y Android, ¿sirve para los dos?",
+     "i": "phone",
+     "a": "<p>Sí, es la misma tarjeta para los dos sistemas, pero funciona con uno por vez: la vinculás al celular de quien la va a usar.</p><p>Con iPhone la ves en la app Encontrar.<br>Con Android, en la app Localizador.</p>"
+    },
+    {
+     "q": "¿Con cuántas personas la comparto?",
+     "i": "heart",
+     "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una la ve desde su celular.</p><p>Eso sí: todos tienen que usar el mismo sistema con el que vinculaste la tarjeta.</p>"
+    },
+    {
+     "q": "¿La veo en tiempo real y en cualquier lugar?",
+     "i": "info",
+     "a": "<p>No es un GPS con chip que la sigue minuto a minuto. Su ubicación se actualiza cada vez que pasa cerca un celular compatible.</p><p>En la ciudad eso pasa todo el tiempo; en el campo o en una ruta vacía, menos.</p><p>Siempre ves el último lugar donde la detectaron, y si está cerca la hacés sonar.</p>"
+    },
+    {
+     "q": "¿Entra en mi billetera?",
+     "i": "package",
+     "a": "<p>Sí: mide 82,6 × 51 mm, como una tarjeta de crédito, y tiene 1,8 mm de espesor.</p><p>También va en el porta documentos, la valija o la mochila.</p>"
+    }
+   ]
+  },
+  "duenos": "Armamos cada pedido en Tucumán. Si te trabás al vincularlo, lo hacemos juntos por WhatsApp.",
+  "foto": "https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-matias-franco.jpg"
+ },
+ "comp": {
+  "loc": {
+   "t": "¿Localizador o GPS?",
+   "s": "Depende de qué necesitás.",
+   "marca": "MySearch",
+   "otros": "GPS con chip",
+   "items": [
+    [
+     "Sin abono mensual",
+     true,
+     false
+    ],
+    [
+     "Pila de 10 a 12 meses, sin cargarlo",
+     true,
+     false
+    ],
+    [
+     "Usás la app de tu celular (Encontrar o Localizador)",
+     true,
+     false
+    ],
+    [
+     "Del tamaño de una tapita: entra en cualquier lado",
+     true,
+     false
+    ],
+    [
+     "Ubicación en tiempo real, minuto a minuto",
+     false,
+     true
+    ]
+   ]
+  }
+ },
+ "pasos": {
+  "loc": {
+   "t": "Se conecta en 3 pasos",
+   "s": "Sin cables ni chip. Así se ve en tu celular.",
+   "p": [
+    {
+     "e": "Paso 1",
+     "t": "Abrí la app",
+     "x": "Encontrar en iPhone o Localizador en Android.",
+     "img": "loc-1.webp"
+    },
+    {
+     "e": "Paso 2",
+     "t": "Encendelo y acercalo",
+     "x": "Presioná dos veces el botón. Aparece en la pantalla: tocá \"Agregar\".",
+     "img": "loc-2.webp"
+    },
+    {
+     "e": "Paso 3",
+     "t": "Ponele un nombre y listo",
+     "x": "Ya lo ves en el mapa. Si te trabás, te ayudamos por WhatsApp.",
+     "img": "loc-3.webp"
+    }
+   ]
+  },
+  "tar": {
+   "t": "¿Cómo se usa?",
+   "s": "Lista en 3 pasos, desde tu celular.",
+   "p": [
+    {
+     "e": "Paso 1",
+     "t": "La vinculás",
+     "x": "Abrís Encontrar (iPhone) o Localizador (Android), tocás \"Agregar\" y la acercás al celular.",
+     "img": "tar-1.webp"
+    },
+    {
+     "e": "Paso 2",
+     "t": "La guardás",
+     "x": "En la billetera, el porta documentos o la valija. Entra donde entra una tarjeta.",
+     "img": "tar-2.webp"
+    },
+    {
+     "e": "Paso 3",
+     "t": "La encontrás",
+     "x": "Si está cerca la hacés sonar; si quedó lejos, la ves en el mapa.",
+     "img": "tar-3.webp"
+    }
+   ]
+  },
+  "fun": {
+   "t": "¿Cómo se usa?",
+   "s": "Listo en 3 pasos, sin herramientas ni cables.",
+   "p": [
+    {
+     "e": "Paso 1",
+     "t": "Metés tu localizador",
+     "x": "Entra justo en la funda de silicona.",
+     "img": "fun-1.webp"
+    },
+    {
+     "e": "Paso 2",
+     "t": "Queda protegido",
+     "x": "La silicona lo cubre de golpes y rayones, y no anda rodando ni haciendo ruido.",
+     "img": "fun-2.webp"
+    },
+    {
+     "e": "Paso 3",
+     "t": "Lo apoyás y listo",
+     "x": "En metal se pega solo. En plástico, pegás primero una de las chapitas adhesivas.",
+     "img": "fun-3.webp"
+    }
+   ]
+  },
+  "car": {
+   "t": "¿Cómo se usa?",
+   "s": "Listo en 3 pasos, sin vueltas.",
+   "p": [
+    {
+     "e": "Paso 1",
+     "t": "Enchufalo",
+     "x": "Usá el conector USB-C o USB-A: va en un cabezal de pared o en la notebook.",
+     "img": "car-1.webp"
+    },
+    {
+     "e": "Paso 2",
+     "t": "Apoyá la tarjeta",
+     "x": "O tu celular, en el centro del cargador. No hay que conectarle nada.",
+     "img": "car-2.webp"
+    },
+    {
+     "e": "Paso 3",
+     "t": "Carga sola",
+     "x": "Se prende la luz de la tarjeta y queda cargando. Una carga te dura de 3 a 6 meses.",
+     "img": "car-3.webp"
+    }
+   ]
+  }
+ },
+ "stats": {
+  "loc": {
+   "t": "Números que lo demuestran",
+   "s": [
+    {
+     "i": "package",
+     "n": "+450",
+     "l": "Pedidos enviados",
+     "t": "Desde que comenzamos"
+    },
+    {
+     "i": "star",
+     "n": "4,8",
+     "l": "Puntaje promedio",
+     "t": "Establecido por nuestras reseñas"
+    },
+    {
+     "i": "truck",
+     "n": "24hs",
+     "l": "Despacho",
+     "t": "Dentro de las 24 h hábiles de tu compra"
+    }
+   ]
+  },
+  "car": {
+   "t": "Lo que tenés que saber",
+   "s": [
+    {
+     "i": "zap",
+     "n": "15 W",
+     "l": "Potencia máxima",
+     "t": "Carga rápida"
+    },
+    {
+     "i": "check",
+     "n": "2",
+     "l": "Conectores",
+     "t": "USB-C y USB-A"
+    },
+    {
+     "i": "phone",
+     "n": "Qi",
+     "l": "Carga inalámbrica",
+     "t": "Para celulares compatibles"
+    },
+    {
+     "i": "card",
+     "n": "1",
+     "l": "Dispositivo por vez",
+     "t": "Tarjeta o celular"
+    }
+   ]
+  }
+ },
+ "garantia": {
+  "t": "Garantía de 30 días",
+  "s": "Confiamos en los resultados del producto. Si no te gusta podés devolverlo y te reintegramos el total de tu compra."
+ },
+ "cinta": {
+  "loc": [
+   "LLEVÁ 3, PAGÁS 2",
+   "ENVÍO GRATIS DESDE %ENVIO%",
+   "10% OFF POR TRANSFERENCIA"
+  ],
+  "otros": [
+   "ENVÍO GRATIS DESDE %ENVIO%",
+   "10% OFF POR TRANSFERENCIA"
+  ]
+ },
+ "alerta": {
+  "car": {
+   "t": "Funciona con celulares con carga inalámbrica",
+   "s": "Muchos Moto G y Galaxy A no la traen. ¿Dudás? Escribinos."
+  }
+ },
+ "productos": {
+  "334471967": {
+   "nombre": "Localizador",
+   "fuera": true,
+   "rvAntes": true,
+   "envio": true,
+   "corta": "loc",
+   "ben": "loc",
+   "a": [
+    "faq:loc",
+    "cinta:loc",
+    "comp:loc",
+    "pasos:loc"
+   ],
+   "c": [
+    "stats:loc"
+   ]
+  },
+  "375874883": {
+   "nombre": "Tarjeta",
+   "fuera": true,
+   "envio": true,
+   "corta": "tar",
+   "ben": "tar",
+   "a": [
+    "faq:tar",
+    "garantia",
+    "cinta:otros",
+    "pasos:tar"
+   ]
+  },
+  "375889757": {
+   "nombre": "Funda",
+   "a": [
+    "faq:fun",
+    "garantia",
+    "cinta:otros"
+   ],
+   "c": [
+    "pasos:fun"
+   ]
+  },
+  "375890360": {
+   "nombre": "Cargador",
+   "alerta": "car",
+   "a": [
+    "faq:car",
+    "garantia",
+    "cinta:otros"
+   ],
+   "c": [
+    "pasos:car",
+    "stats:car"
+   ]
+  },
+  "334472124": {
+   "nombre": "Key Tag",
+   "a": [
+    "faq:kt",
+    "garantia",
+    "cinta:otros"
+   ]
+  },
+  "334472039": {
+   "nombre": "Collar Perro",
+   "a": [
+    "faq:cp",
+    "garantia",
+    "cinta:otros"
+   ]
+  },
+  "334472089": {
+   "nombre": "Collar Gato",
+   "a": [
+    "faq:cg",
+    "garantia",
+    "cinta:otros"
+   ]
+  },
+  "global": {
+   "nombre": "Otros productos",
+   "a": [
+    "faq:gen",
+    "garantia",
+    "cinta:otros"
+   ]
+  }
+ }
+};
+  H.classList.add('msnuevo');
+  var W = window.msW || function (s) { return s; };
+
+  var info = d.querySelector('[data-store^="product-info-"]');
+  var id = info ? info.getAttribute('data-store').replace('product-info-', '') : '';
+  var P = CFG.productos[id] || CFG.productos.global;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function plata(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function sub(s) { return String(s).replace(/%ENVIO%/g, plata(CFG.envio)).replace(/%CARGADOR%/g, CFG.cargador); }
+
+  var IC = {
+    pin: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+    k: '<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    c: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    b: '<rect x="3" y="8" width="15" height="8" rx="2"/><path d="M21 11v2M6.5 11v2M9.5 11v2"/>',
+    t: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18"/>',
+    z: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    p: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+    truck: '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
+    shield: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+    package: '<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    return: '<path d="M4 8v5h5"/><path d="M5 13a8 8 0 1 0 2-6"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    x: '<path d="M7 7l10 10M17 7 7 17"/>',
+    ok: '<path d="m6 12.5 4 4 8-9"/>'
+  };
+  function svg(k, s, w) {
+    return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || IC.info) + '</svg>';
+  }
+
+  var css =
+    '.msb,.msb *{box-sizing:border-box}' +
+    '.msb{font-family:Inter,sans-serif;color:#13294b;text-align:left;max-width:100%;margin:0 0 24px}' +
+    '.msb svg{flex:none}' +
+    '.msb-h{font:800 22px/1.2 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.02em;margin:0 0 12px!important;color:#13294b!important;text-transform:none!important}' +
+    '.msb-h.c{text-align:center}' +
+    '#msb-a,#msb-b{margin-top:20px}' +
+    '#msb-p{margin:0 0 4px}' +
+    /* envío gratis */
+    '.msb-env{display:inline-flex;align-items:center;gap:8px;background:#13294b;color:#fff;border-radius:999px;padding:9px 16px;font:600 14px/1.2 Inter,sans-serif;margin:0 0 16px}' +
+    '.msb-env svg{width:18px;height:18px}' +
+    /* beneficios */
+    '.msb-ben{display:grid;margin:0 0 22px}' +
+    '.msb-ben>div{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e9e6de}' +
+    '.msb-ben>div:last-child{border-bottom:0}' +
+    '.msb-ben i{flex:none;width:30px;height:30px;border-radius:50%;background:#13294b;color:#faf8f3;display:flex;align-items:center;justify-content:center}' +
+    '.msb-ben i svg{width:16px;height:16px}' +
+    '.msb-ben p{margin:0;font-size:15px;line-height:1.35}' +
+    /* preguntas frecuentes */
+    '.msb-faq details{background:#fff;border:1px solid #e6e8ee;border-radius:12px;margin:0 0 8px;overflow:hidden}' +
+    '.msb-faq summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 14px;cursor:pointer;list-style:none;font:600 15px/1.3 Inter,sans-serif;color:#13294b}' +
+    '.msb-faq summary::-webkit-details-marker{display:none}' +
+    '.msb-faq summary svg{width:16px;height:16px;color:#5d6472}' +
+    '.msb-faq summary span{flex:1;min-width:0}' +
+    '.msb-faq summary:after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #13294b;border-bottom:2px solid #13294b;transform:rotate(45deg) translateY(-2px);transition:transform .15s}' +
+    '.msb-faq details[open] summary:after{transform:rotate(-135deg) translateY(-2px)}' +
+    '.msb-faq .a{padding:0 14px 14px 40px;font-size:14px;line-height:1.5;color:#4a5160}' +
+    '.msb-faq .a p{margin:0 0 8px}.msb-faq .a p:last-child{margin:0}.msb-faq .a div{margin-top:8px}' +
+    /* garantía */
+    '.msb-gar{display:flex;gap:14px;align-items:flex-start;background:#fff9f3;border:1px solid #e7ded6;border-radius:12px;padding:18px}' +
+    '.msb-gar svg{width:28px;height:28px;color:#13294b;margin-top:1px}' +
+    '.msb-gar b{display:block;font:700 17px/1.3 Inter,sans-serif;margin:0 0 4px}' +
+    '.msb-gar p{margin:0;font-size:14.5px;line-height:1.5;color:#333}' +
+    /* cinta */
+    '.msb-cin{background:#fff;border-radius:10px;overflow:hidden;padding:12px 0;border:1px solid #eceae4}' +
+    '.msb-cin .tr{display:flex;width:max-content;animation:msb-mq 40s linear infinite}' +
+    '.msb-cin span{flex:none;margin-right:50px;font:700 13.5px/1.2 Inter,sans-serif;color:#000e55;white-space:nowrap}' +
+    '@keyframes msb-mq{to{transform:translateX(-25%)}}' +
+    '@media(prefers-reduced-motion:reduce){.msb-cin .tr{animation:none;width:auto;flex-wrap:wrap;padding:0 14px;row-gap:6px}.msb-cin span[aria-hidden]{display:none}}' +
+    /* comparador */
+    '.msb-cmp{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:18px 14px}' +
+    '.msb-cmp .hd{margin:0 0 14px}.msb-cmp .hd p{margin:0;font-size:14.5px;color:#5d6472}' +
+    '.msb-cmp .tb{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;align-items:stretch}' +
+    '.msb-cmp .tb>div{display:flex;align-items:center;padding:10px 6px;border-top:1px solid #eef0f4;font-size:14px;line-height:1.3}' +
+    '.msb-cmp .tb>.th{border-top:0;font:700 13px/1.2 Inter,sans-serif;justify-content:center;text-align:center;color:#8a90a0}' +
+    '.msb-cmp .tb>.m{justify-content:center;background:#13294b;color:#fff;border-top-color:#2a3f63}' +
+    '.msb-cmp .tb>.th.m{border-radius:12px 12px 0 0;color:#fff;font-size:14px}' +
+    '.msb-cmp .tb>.m:last-of-type{border-radius:0 0 12px 12px}' +
+    '.msb-cmp .tb>.o{justify-content:center;color:#8a90a0}' +
+    '.msb-cmp .tb svg{width:20px;height:20px}' +
+    '.msb-cmp .no{opacity:.55}' +
+    /* pasos */
+    '.msb-pas .sub{text-align:center;margin:-4px 0 18px;font-size:15px;color:#5d6472}' +
+    '.msb-pas ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}' +
+    '.msb-pas li{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:14px;margin:0}' +
+    '.msb-pas .e{display:inline-block;background:#13294b;color:#fff;border-radius:999px;padding:4px 12px;font:700 12.5px/1.3 Inter,sans-serif;margin:0 0 8px}' +
+    '.msb-pas h4{font:700 17px/1.25 Inter,sans-serif!important;margin:0 0 4px!important;color:#13294b;text-transform:none!important}' +
+    '.msb-pas li p{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:#4a5160}' +
+    '.msb-pas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#eceae4}' +
+    /* estadísticas */
+    '.msb-sta .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;background:#fff;border:1px solid #13294b;border-radius:14px;padding:20px 10px}' +
+    '.msb-sta .g.n4{grid-template-columns:repeat(2,minmax(0,1fr))}' +
+    '.msb-sta .s{text-align:center;padding:0 4px}' +
+    '.msb-sta .s svg{width:26px;height:26px}' +
+    '.msb-sta .n{display:block;font:800 24px/1.15 Inter,sans-serif;margin-top:4px}' +
+    '.msb-sta .l{display:block;font:700 13.5px/1.25 Inter,sans-serif;margin-top:2px}' +
+    '.msb-sta .t{display:block;font-size:12.5px;line-height:1.3;color:#5d6472;margin-top:2px}' +
+    /* aviso */
+    '.msb-ale{background:#fff4d6;border:1px solid #efd58a;border-radius:12px;padding:12px 14px;margin:0 0 14px}' +
+    '.msb-ale b{display:block;font:700 15px/1.3 Inter,sans-serif}.msb-ale span{display:block;font-size:13.5px;color:#5a4a1a;margin-top:2px}' +
+    '@media(min-width:768px){' +
+    '.msb-sta .g.n4{grid-template-columns:repeat(4,minmax(0,1fr))}' +
+    '.msb-pas ol{grid-template-columns:repeat(3,minmax(0,1fr))}' +
+    '.msb-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center;padding:24px}' +
+    '.msb-cmp .hd{margin:0}.msb-cmp .tb{grid-template-columns:minmax(0,1fr) 96px 96px}' +
+    '.msb-sta .n{font-size:28px}' +
+    '}' +
+    /* esconde lo de Wigy y del sello que ahora hace esto */
+    'html.msbh-env ' + W('.wigy-envio-gratis-tracker') + ',html.msbh-ben ' + W('.wigy-beneficios-click-tracker') + ',html.msbh-ben #msl-ben,.msb-x{display:none!important}';
+  var st = d.createElement('style'); st.id = 'msb-css'; st.textContent = css; d.head.appendChild(st);
+  if (P.envio) H.classList.add('msbh-env');
+  if (P.ben) H.classList.add('msbh-ben');
+
+  function envio() { return '<div class="msb msb-env">' + svg('truck', 18, 2) + 'Envío gratis a partir de ' + plata(CFG.envio) + '</div>'; }
+  function ben(k) {
+    return '<div class="msb msb-ben">' + CFG.ben[k].map(function (b) {
+      return '<div><i>' + svg(b[0], 16, 1.8) + '</i><p><b>' + esc(b[1]) + '</b> ' + esc(b[2]) + '</p></div>';
+    }).join('') + '</div>';
+  }
+  function faq(k) {
+    return '<section class="msb msb-faq"><h3 class="msb-h">Preguntas frecuentes</h3>' + CFG.faq[k].map(function (x, i) {
+      return '<details' + (i ? '' : ' open') + '><summary>' + svg(x.i, 16, 1.8) + '<span>' + esc(x.q) + '</span></summary><div class="a">' + sub(x.a) + '</div></details>';
+    }).join('') + '</section>';
+  }
+  function garantia() { return '<section class="msb msb-gar">' + svg('shield', 28, 1.7) + '<div><b>' + esc(CFG.garantia.t) + '</b><p>' + esc(CFG.garantia.s) + '</p></div></section>'; }
+  function cinta(k) {
+    var set = CFG.cinta[k].map(function (m) { return '<span>' + esc(sub(m)) + '</span>'; }).join(''), h = '';
+    for (var i = 0; i < 4; i++) h += i ? set.replace(/<span>/g, '<span aria-hidden="true">') : set;
+    return '<div class="msb msb-cin" role="marquee" aria-label="Promociones"><div class="tr">' + h + '</div></div>';
+  }
+  function comp(k) {
+    var c = CFG.comp[k];
+    return '<section class="msb msb-cmp"><div class="hd"><h3 class="msb-h" style="margin-bottom:4px!important">' + esc(c.t) + '</h3><p>' + esc(c.s) + '</p></div><div class="tb">' +
+      '<div class="th"></div><div class="th m">' + esc(c.marca) + '</div><div class="th o">' + esc(c.otros) + '</div>' +
+      c.items.map(function (r) {
+        return '<div>' + esc(r[0]) + '</div><div class="m">' + (r[1] ? svg('ok', 20, 2.4) : '<span class="no">' + svg('x', 20, 2.2) + '</span>') + '</div><div class="o">' + (r[2] ? svg('ok', 20, 2.4) : svg('x', 20, 2.2)) + '</div>';
+      }).join('') + '</div></section>';
+  }
+  function pasos(k) {
+    var p = CFG.pasos[k];
+    return '<section class="msb msb-pas"><h3 class="msb-h c">' + esc(p.t) + '</h3><p class="sub">' + esc(p.s) + '</p><ol>' + p.p.map(function (s) {
+      return '<li><span class="e">' + esc(s.e) + '</span><h4>' + esc(s.t) + '</h4><p>' + s.x + '</p><img loading="lazy" decoding="async" width="720" height="540" alt="' + esc(s.t) + '" src="' + CFG.img + s.img + '"></li>';
+    }).join('') + '</ol></section>';
+  }
+  function stats(k) {
+    var s = CFG.stats[k];
+    return '<section class="msb msb-sta"><h3 class="msb-h c">' + esc(s.t) + '</h3><div class="g' + (s.s.length > 3 ? ' n4' : '') + '">' + s.s.map(function (x) {
+      return '<div class="s">' + svg(x.i, 26, 1.7) + '<span class="n">' + esc(x.n) + '</span><span class="l">' + esc(x.l) + '</span><span class="t">' + esc(x.t) + '</span></div>';
+    }).join('') + '</div></section>';
+  }
+  var R = { faq: faq, garantia: garantia, cinta: cinta, comp: comp, pasos: pasos, stats: stats };
+  function lista(l) { return (l || []).map(function (e) { var p = e.split(':'); return R[p[0]](p[1]); }).join(''); }
+
+  // Ficha corta (Localizador y Tarjeta): una línea bajo el título, tres líneas de confianza bajo la caja de compra y, abajo,
+  // acordeones, videos, reseñas, pasos, preguntas y dueños. Todo se esconde/dibuja solo si termina bien (html.msb-corta);
+  // si algo tira excepción se limpia y queda lo de siempre (formulario nativo + bloques de la versión anterior).
+  var K = CFG.corta, kFallo = false;
+  function kWa(t) { return 'https://wa.me/' + K.tel + '?text=' + encodeURIComponent(t); }
+  function kLinea() { return '<p class="msb-lin">' + esc(K.linea[P.corta]) + '</p>'; }
+  function kConfianza() {
+    function li(ic, h) { return '<li>' + svg(ic, 20, 1.7) + '<span>' + h + '</span></li>'; }
+    return '<ul class="msb-tr">' +
+      li('truck', '<b>' + esc(K.despacho) + '</b> · Envío gratis desde ' + plata(CFG.envio)) +
+      li('shield', '<b>30 días de garantía:</b> ' + esc(K.garantiaLinea)) +
+      li('chat', '<a href="' + kWa(K.waProducto[P.corta]) + '" target="_blank" rel="noopener"><b>Te ayudamos a vincularlo por WhatsApp</b></a>, ' + esc(K.horario)) + '</ul>';
+  }
+  function kAcc(t, body) { return '<details><summary><span>' + esc(t) + '</span></summary><div class="b">' + body + '</div></details>'; }
+  function kP(l) { return l.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
+  function kTabla(c) {
+    return '<div class="msb-cmp"><div class="tb"><div class="th"></div><div class="th m">' + esc(c.marca) + '</div><div class="th o">' + esc(c.otros) + '</div>' +
+      c.items.map(function (r) {
+        return '<div>' + esc(r[0]) + '</div><div class="m">' + (r[1] ? svg('ok', 20, 2.4) : '<span class="no">' + svg('x', 20, 2.2) + '</span>') + '</div><div class="o">' + (r[2] ? svg('ok', 20, 2.4) : svg('x', 20, 2.2)) + '</div>';
+      }).join('') + '</div></div>';
+  }
+  function kTL() {
+    return '<dl class="msb-tl">' + K.tl.map(function (r) {
+      return '<div><dt>' + esc(r[0]) + '</dt><dd><span>Tarjeta</span>' + esc(r[1]) + '</dd><dd><span>Localizador</span>' + esc(r[2]) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function kTec() {
+    return '<dl class="msb-tec">' + K.tec[P.corta].map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
+  }
+  function kAcordeones() {
+    var k = P.corta, h = '';
+    h += kAcc('¿Localizador o GPS?', kP(K.gps[k]) + kTabla(K.cmp[k]));
+    if (k == 'tar') h += kAcc('¿Tarjeta o localizador?', kTL());
+    h += kAcc('Cuotas y formas de pago', kP([K.cuotas.n + ' cuotas sin interés en compras desde ' + plata(K.cuotas.desde) + '.', K.transf + '% de descuento pagando por transferencia.', K.medios]));
+    h += kAcc('Envíos y despacho', kP(K.envios.concat(['Envío gratis desde ' + plata(CFG.envio) + '.'])));
+    h += kAcc('Garantía de 30 días', kP([CFG.garantia.s.replace('devolverlo', k == 'tar' ? 'devolverla' : 'devolverlo'), K.falla]));
+    h += kAcc('Ficha técnica', kTec());
+    return '<section class="msb msb-acc">' + h + '</section>';
+  }
+  function kResenas() {
+    return '<section class="msb msb-rvc" data-msb-rv="c"><h3 class="msb-h">Lo que dicen</h3><p class="top"><span class="st" aria-hidden="true">★★★★★</span> <b>' + esc(K.nota) + '</b> · ' + esc(K.cant) + ' reseñas</p><div class="rv">' +
+      K.res[P.corta].map(function (r) { return '<figure><blockquote>“' + esc(r[0]) + '”</blockquote><figcaption>Cliente · ' + esc(r[1]) + ' · ' + esc(r[2]) + '</figcaption></figure>'; }).join('') +
+      '</div><button class="msb-bt" type="button" data-msb-all>Ver las ' + esc(K.cant) + '</button></section>';
+  }
+  function kPasos() {
+    var p = CFG.pasos[P.corta];
+    return '<section class="msb msb-st"><h3 class="msb-h">' + esc(K.pasosTitulo[P.corta]) + '</h3><ol>' + p.p.map(function (s, i) {
+      return '<li><i>' + (i + 1) + '</i><div><b>' + esc(s.t) + '</b><span>' + s.x + '</span></div></li>';
+    }).join('') + '</ol></section>';
+  }
+  function kFaq() {
+    return '<section class="msb msb-faq msb-faqk"><h3 class="msb-h">Preguntas frecuentes</h3><div class="g">' + K.faq[P.corta].map(function (x) {
+      return '<details><summary><span>' + esc(x.q) + '</span></summary><div class="a">' + sub(x.a) + '</div></details>';
+    }).join('') + '</div></section>';
+  }
+  function kDuenos() {
+    return '<section class="msb msb-due"><img src="' + K.foto + '" alt="Matías y Franco, de MySearch" width="64" height="64" loading="lazy" decoding="async"><div><h3>Somos Matías y Franco</h3><p>' + esc(K.duenos) + '</p>' +
+      '<a class="msb-wa" href="' + kWa('Hola Matías y Franco! Tengo una consulta sobre ' + CFG.productos[id].nombre + ' MySearch') + '" target="_blank" rel="noopener">' + svg('chat', 18, 1.9) + 'WhatsApp</a></div></section>';
+  }
+  function kLimpiar() {
+    H.classList.remove('msb-corta');
+    [].forEach.call(d.querySelectorAll('.msb-xk'), function (e) { e.classList.remove('msb-x', 'msb-xk'); });
+    ['msb-l', 'msb-t', 'msb-a', 'msb-r'].forEach(function (i) { var e = d.getElementById(i); if (e && e.parentNode) e.parentNode.removeChild(e); });
+  }
+  var kCss = d.createElement('style'); kCss.id = 'msb-kcss'; kCss.textContent = "#msb-l,#msb-t{margin:0}.msb-lin{margin:0 0 8px;font:500 15px/1.4 Inter,sans-serif;color:#4a5160}.msb-tr{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.msb-tr li{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.4;color:#4a5160}.msb-tr svg{color:#13294b;margin-top:1px}.msb-tr b{color:#13294b;font-weight:600}.msb-tr a{color:#13294b;text-decoration:underline;text-underline-offset:2px}.msb-acc{border:1px solid #e6e8ee;border-radius:12px;background:#fff;overflow:hidden;margin:0 0 20px}.msb-acc details+details{border-top:1px solid #eef0f4}.msb-acc summary,.msb-faqk summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 16px;cursor:pointer;list-style:none;font:600 15px/1.3 Inter,sans-serif;color:#13294b}.msb-acc summary::-webkit-details-marker,.msb-faqk summary::-webkit-details-marker{display:none}.msb-acc summary span,.msb-faqk summary span{flex:1;min-width:0}.msb-acc summary:after,.msb-faqk summary:after{content:\"\";flex:none;width:8px;height:8px;border-right:2px solid #13294b;border-bottom:2px solid #13294b;transform:rotate(45deg) translateY(-2px);transition:transform .15s}.msb-acc details[open] summary:after,.msb-faqk details[open] summary:after{transform:rotate(-135deg) translateY(-2px)}.msb-acc .b{padding:0 16px 16px;font-size:14.5px;line-height:1.5;color:#4a5160}.msb-acc .b p{margin:0 0 8px}.msb-acc .b p:last-child{margin:0}.msb-acc .msb-cmp{display:block;border:0;border-radius:0;background:none;padding:0;margin:12px 0 0}.msb-tec div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #eef0f4;font-size:14.5px}.msb-tec div:first-child{border-top:0}.msb-tec,.msb-tl{margin:0}.msb-tec dt{font-weight:600;color:#13294b;flex:none}.msb-tec dd{margin:0;text-align:right}.msb-tl>div{padding:10px 0;border-top:1px solid #eef0f4}.msb-tl>div:first-child{border-top:0;padding-top:0}.msb-tl dt{font:700 12.5px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a90a0}.msb-tl dd{margin:5px 0 0;font-size:14.5px;line-height:1.4}.msb-tl dd span{display:block;font:700 12.5px/1.2 Inter,sans-serif;color:#13294b;margin-bottom:1px}.msb-rvc .top{margin:-4px 0 12px;font-size:14.5px;color:#4a5160}.msb-rvc .st{color:#e3a008;letter-spacing:1px}.msb-rvc .top b{color:#13294b}.msb-rvc figure{margin:0 0 8px;background:#fff;border:1px solid #e6e8ee;border-radius:12px;padding:10px 14px}.msb-rvc blockquote{margin:0 0 6px;padding:0;border:0;quotes:none;font:500 15.5px/1.4 Inter,sans-serif;color:#13294b}.msb-rvc figcaption{font-size:12.5px;color:#8a90a0}.msb-bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:0 16px;border:1.5px solid #13294b;background:#fff;color:#13294b;border-radius:12px;font:700 15px/1 Inter,sans-serif;cursor:pointer}.msb-st ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}.msb-st li{display:flex;gap:14px;align-items:flex-start;margin:0;padding:0}.msb-st i{flex:none;width:30px;font:800 32px/1 \"Plus Jakarta Sans\",Inter,sans-serif;font-style:normal;color:#13294b}.msb-st b{display:block;font:700 16px/1.3 Inter,sans-serif;color:#13294b}.msb-st span{display:block;margin-top:2px;font-size:14.5px;line-height:1.45;color:#4a5160}.msb-faqk .g{display:grid;gap:8px}.msb-faqk details{margin:0}.msb-faqk .a{padding:0 16px 14px}.msb-due{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:14px}.msb-due img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}.msb-due h3{margin:0 0 4px!important;font:800 18px/1.2 \"Plus Jakarta Sans\",Inter,sans-serif!important;color:#13294b!important;text-transform:none!important}.msb-due p{margin:0 0 10px;font-size:14px;line-height:1.45;color:#4a5160}.msb-wa{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid #13294b;border-radius:999px;font:700 14px/1 Inter,sans-serif;color:#13294b!important;text-decoration:none!important}#msb-vid:empty{display:none}#msb-vid .msv{margin:0 0 20px;min-height:0}@media(max-width:767px){#msb-vid .msv-c{flex-basis:140px}#msb-vid .msv{min-height:330px}}@media(min-width:768px){#msb-a{max-width:1080px;margin-left:auto;margin-right:auto}.msb-st ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.msb-faqk .g{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.msb-rvc .rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}html.msp-on.msb-corta [data-store^=\"product-price-\"],html.msp-on.msb-corta [data-store^=\"product-info-\"]>.labels,html.msp-on.msb-corta #mspx .b,html.msp-on.msb-corta #nube-sdk-slot-after_product_detail_add_to_cart,html.msb-corta #product-description,html.msb-corta #msl-after,html.msb-corta #msfx-trust,html.msb-corta .msfi,html.msb-corta .msft,html.msb-corta #msl-pasos,html.msb-corta .mspk-nt{display:none!important}@media(max-width:767px){html.msb-corta .page-header .breadcrumbs{display:none!important}}#msb-a .msb{margin-bottom:20px}#msb-a .msb-h{margin-bottom:10px!important}@media(max-width:767px){html.msp-on.msb-corta #mspx{padding:6px 12px!important;margin-bottom:8px!important}html.msp-on.msb-corta #mspx .t>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}html.msp-on.msb-corta #mspx .t small{font-size:12.5px}html.msp-on.msb-corta #mspx .go{font-size:13px}}"; d.head.appendChild(kCss);
+  function ponerCorta() {
+    var fm = d.getElementById('product_form'), pr = d.querySelector('[data-store^="product-price-"]') || d.querySelector('h1.js-product-name');
+    var ref = d.getElementById('msp') || fm;
+    if (!fm && !ref) return;
+    if (pr) caja('msb-l', 'msb', pr, kLinea());
+    if (fm && !d.getElementById('msb-a')) {
+      caja('msb-a', '', fm, kAcordeones() + '<div id="msb-vid"></div><div id="msb-r">' + kResenas() + '</div>' + kPasos() + kFaq() + kDuenos() + (P.corta == 'loc' ? cinta('loc') : ''));
+    }
+    if (ref) {
+      caja('msb-t', 'msb', ref, kConfianza());
+      var t = d.getElementById('msb-t');
+      if (t && t.previousElementSibling !== ref) ref.parentNode.insertBefore(t, ref.nextSibling);
+    }
+    // huecos que el tema reserva para los slots de apps (min-height ~291 px debajo del precio, 80 px antes de los relacionados):
+    // se esconden los slots altos y vacíos, o el que Wigy usó para su cápsula; con o sin Wigy
+    var inf = d.querySelector('[data-store^="product-info-"]');
+    if (inf && d.getElementById('msp')) [].forEach.call(inf.querySelectorAll('.js-nubesdk-slot'), function (e) {
+      if (e.closest('form') || e.classList.contains('msb-xk')) return;
+      if (e.offsetHeight > 60 && (!(e.textContent || '').trim() || e.querySelector('#nube-sdk-slot-after_product_detail_price'))) e.classList.add('msb-x', 'msb-xk');
+    });
+    var cp = d.getElementById('complementary-products'), pv = cp && cp.previousElementSibling;
+    if (pv && pv.classList.contains('js-nubesdk-slot') && !(pv.textContent || '').trim()) pv.classList.add('msb-x', 'msb-xk');
+    if (d.getElementById('msb-a')) H.classList.add('msb-corta');
+  }
+
+  function caja(id, cls, antes, html, despues) {
+    if (d.getElementById(id)) return;
+    var e = d.createElement('div'); e.id = id; e.className = cls; e.innerHTML = html;
+    if (antes) antes.parentNode.insertBefore(e, antes.nextSibling);
+    else if (despues) despues.parentNode.insertBefore(e, despues);
+  }
+  function poner() {
+    if (P.corta && !kFallo) {
+      try { ponerCorta(); return; } catch (e) { kFallo = true; kLimpiar(); }
+    }
+    var pr = d.querySelector('[data-store^="product-price-"]');
+    var fm = d.getElementById('product_form');
+    var ac = d.querySelector('#product_form .js-accordion-container');
+    var ds = d.getElementById('product-description');
+    var mg = d.querySelector('.breadcrumbs');
+    if ((P.envio || P.ben) && pr) caja('msb-p', '', pr, (P.envio ? envio() : '') + (P.ben ? ben(P.ben) : ''));
+    if (P.alerta && mg) {
+      var al = CFG.alerta[P.alerta];
+      caja('msb-al', 'msb msb-ale', mg, '<b>' + esc(al.t) + '</b><span>' + esc(al.s) + '</span>');
+    }
+    if (P.a) {
+      // Localizador y Tarjeta: el selector de packs oculta el formulario entero (el acordeón va adentro), así que se ancla afuera.
+      if (P.fuera && fm) caja('msb-a', '', fm, lista(P.a));
+      else if (ac || ds) caja('msb-a', 'w-100 px-3', ac, lista(P.a), ac ? null : ds);
+    }
+    if (P.c && ds) caja('msb-b', 'w-100 px-3', ds, lista(P.c));
+  }
+
+  // Esconde los bloques de Wigy que ya dibujamos nosotros (se reconocen por el título; Wigy no les pone clase propia).
+  var OCULTAR = [/^(🛡️\s*)?Garantía de 30 días/, /^Preguntas frecuentes/, /^(LLEVÁ 3, PAGÁS 2|ENVIOS GRATIS)/, /^¿Localizador o GPS\?/,
+    /^(Se conecta en 3 pasos|¿Cómo se usa\?)/, /^Números que lo demuestran/, /^Lo que tenés que saber/, /^Funciona con celulares con carga inalámbrica/];
+  var OCULTAR_C = [/^Completá tu/, /^¡Aprovechá las promociones/, /^Lo que más nos preguntan/];
+  function ocultar() {
+    var slots = d.querySelectorAll('.js-nubesdk-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var top = slots[i].querySelector('.nube-column');
+      if (!top) continue;
+      for (var k = 0; k < top.children.length; k++) {
+        var c = top.children[k];
+        if (c.classList.contains('msb-x')) continue;
+        var t = (c.textContent || '').trim();
+        if (P.corta && !kFallo) for (var q = 0; q < OCULTAR_C.length; q++) if (OCULTAR_C[q].test(t)) c.classList.add('msb-x');
+        for (var j = 0; j < OCULTAR.length; j++) if (OCULTAR[j].test(t)) {
+          c.classList.add('msb-x');
+          if (j === 5 && c.nextElementSibling) c.nextElementSibling.classList.add('msb-x');
+          break;
+        }
+      }
+    }
+  }
+  // Reseñas "Lo que nos escriben" (port del script del sello "MS Reseñas v2", solo la ficha). Usa las clases .msrv* para
+  // el estilo (el CSS va en RVCSS) y atributos data-msb-* propios para el comportamiento, así no choca con el del sello.
+  var RV = (function () {
+    var e=[[["s-015","ig","nov 2026",377,186]],[["s-016","ig","oct 2026",351,58]],[["s-022","ig","oct 2026",406,196]],[["s-017","ig","oct 2026",345,58],["s-021","ig","oct 2026",351,58]],[["s-002","wa","oct 2026",399,48],["s-004","wa","sep 2026",399,32],["s-005","wa","oct 2026",399,32]],[["s-020","ig","oct 2026",426,56],["s-018","ig","oct 2026",489,54]],[["s-019","ig","oct 2026",396,54],["s-003","wa","sep 2026",528,50]]],t=[{t:"img",k:"s-015",s:"ig",d:"nov 2026"},{t:"pair",it:[["s-016","ig","oct 2026",100],["c-004","wa","sep 2026",85]]},{t:"img",k:"s-019",s:"ig",d:"oct 2026"},{t:"pair",it:[["s-021","ig","oct 2026",100],["c-002","wa","oct 2026",90.2]]},{t:"img",k:"s-020",s:"ig",d:"oct 2026"},{t:"pair",it:[["s-017","ig","oct 2026",98.3],["c-005","wa","oct 2026",100]]},{t:"img",k:"s-018",s:"ig",d:"oct 2026"},{t:"img",k:"s-022",s:"ig",d:"oct 2026"},{t:"img",k:"s-003",s:"wa",d:"sep 2026"}],s=[["s-015","ig","nov 2026"],["s-003","wa","sep 2026"],["s-016","ig","oct 2026"],["s-017","ig","oct 2026"],["s-018","ig","oct 2026"],["s-019","ig","oct 2026"],["s-020","ig","oct 2026"],["s-021","ig","oct 2026"],["s-022","ig","oct 2026"],["s-002","wa","oct 2026"],["s-004","wa","sep 2026"],["s-005","wa","oct 2026"]];
+    var ic={ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="msrvg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#msrvg)"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>',wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 4.6a7.4 7.4 0 0 0-6.3 11.2L4.6 19.6l3.9-1a7.4 7.4 0 1 0 3.5-14z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.3 8.6c.3-.4.7-.3.9 0l.7 1.1c.2.3.1.6-.1.8l-.4.5c.5 1 1.3 1.8 2.4 2.4l.5-.4c.2-.2.6-.3.8-.1l1.1.7c.3.2.4.6.1.9-.7.9-1.7 1.1-2.7.7-2.2-.8-3.6-2.3-4.3-4.3-.2-.8.2-1.5 1-2.3z" fill="#fff"/></svg>'};
+    // se saca la conversación de WhatsApp con nombre y apellido del cliente (s-000 y s-001)
+    var X = { 's-000': 1, 's-001': 1 };
+    e = e.map(function (col) { return col.filter(function (x) { return !X[x[0]]; }); }).filter(function (col) { return col.length; });
+    t = t.filter(function (x) { return !X[x.k]; });
+    s = s.filter(function (x) { return !X[x[0]]; });
+    return { e: e, t: t, s: s, i: ic };
+  })();
+  var RVCSS = ".msrv{padding:36px 0 30px;clear:both;width:100%;max-width:100vw;contain:inline-size}.msrv-in{max-width:min(1166px,100vw);margin:0 auto;padding:0 15px}.msrv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}.msrv-cta{display:flex;gap:10px;flex-wrap:wrap}.msrv-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}.msrv-col{flex:0 0 auto;max-width:100%;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;scroll-snap-align:start;background:#fff;border-radius:12px;padding:14px}.msrv-src{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#444;padding-top:5px;line-height:1.2}.msrv.n .msrv-strip{gap:10px;scroll-snap-type:x mandatory}.msrv.n .msrv-card{flex:0 0 100%;scroll-snap-align:start;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:10px}.msrv-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 2px}.msrv-wb{background:#1f2c34;color:#e9edef;border-radius:8px;padding:7px 9px 15px;font-size:var(--msrv-fs,11px);line-height:1.38;position:relative;font-family:\"Segoe UI\",Helvetica,Arial,sans-serif;word-wrap:break-word}.msrv-ig{display:flex;gap:7px;padding:4px 2px;font-size:var(--msrv-fs,11px);line-height:1.38;color:#262626;font-family:-apple-system,\"Segoe UI\",Helvetica,Arial,sans-serif}.msrv-m{position:fixed;inset:0;background:rgba(20,23,31,.6);z-index:100000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}html.msl .msrv h2{text-align:left!important;font-size:24px!important;color:#13294b!important}html.msl .msrv h2+p{text-align:left!important}.msrv *{box-sizing:border-box}.msrv-head h2{margin:0 0 4px}.msrv-head p{margin:0;color:#444;font-size:15px}.msrv-b{font:inherit;font-weight:600;font-size:14px;border-radius:99px;padding:11px 22px;cursor:pointer;border:2px solid #13294a;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}.msrv-b.f{background:#13294a;color:#fff!important}.msrv-b.o{background:transparent;color:#13294a!important}.msrv-hs{position:relative;padding:0 50px}.msrv-arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#13294a;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;display:flex;align-items:center;justify-content:center}.msrv-arr.l{left:0}.msrv-arr.r{right:0}.msrv-c{max-width:100%}.msrv-c img{display:block;width:100%;height:auto;border-radius:6px}.msrv-src svg{width:14px;height:14px;flex:0 0 auto}.msrv-src b{font-weight:600;color:#14171f}.msrv-dt{color:#777}.msrv-dt:before{content:\"·\";margin-right:5px}.msrv.c .msrv-head{flex-direction:column;align-items:center;text-align:center}.msrv.c .msrv-head p{margin-bottom:4px}.msrv-note{text-align:center;font-size:13px;color:#444;margin:12px 0 0}.msrv.n{padding:20px 0 18px}.msrv.n .msrv-head{display:block;text-align:center;margin-bottom:12px}.msrv.n .msrv-head p{font-size:13.5px;color:#555}.msrv.n .msrv-hs{padding:0}.msrv.n .msrv-src{font-size:10.5px}.msrv.n .msrv-src svg{width:13px;height:13px}.msrv-nav .msrv-arr{position:static;transform:none;width:32px;height:32px;font-size:17px}.msrv-nav span{font-size:12px;color:#666}.msrv.n .msrv-cta{justify-content:center;margin-top:12px}.msrv.n .msrv-b{padding:9px 16px;font-size:13px}.msrv-wb .tm{position:absolute;right:7px;bottom:3px;font-size:.78em;color:#8696a0}.msrv-ig+.msrv-ig{margin-top:6px}.msrv-ig .av{flex:0 0 2em;height:2em;border-radius:50%;background:#c7c7c7}.msrv-ig b{font-weight:600}.msrv-ig .mt{color:#8e8e8e;font-size:.85em}.msrv-tr{font-size:10.5px;color:#777;margin-top:2px}.msrv-lk{font:inherit;font-size:inherit;color:#13294a;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.msrv-shot{display:none;width:100%;border-radius:6px;margin-top:4px}.msrv-card.open .msrv-shot{display:block}.msrv-m.on{display:flex}.msrv-mb{background:#ebebe9;border-radius:16px;max-width:600px;width:100%;padding:20px;position:relative}.msrv-mb h3{margin:0 0 12px;color:#13294a}.msrv-mb .it{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px}.msrv-mb .it img{display:block;width:100%;border-radius:6px}.msrv-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;line-height:1}";
+  var RVWA = 'https://wa.me/543816155468?text=' + encodeURIComponent('Hola! Quiero contarles cómo me fue con mi localizador MySearch 🙂');
+  function rvU(k) { return 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-resena-' + k + '.webp'; }
+  function rvB(s) { return esc(s).replace(/\n/g, '<br>'); }
+  function rvS(a, t) { return '<span class="msrv-src">' + RV.i[a] + '<b>' + (a == 'ig' ? 'Instagram' : 'WhatsApp') + '</b><span class="msrv-dt">' + t + '</span></span>'; }
+  function rvHtml(m) {
+    var h = '<h2 style="font-family:\'Plus Jakarta Sans\',Inter,sans-serif;font-size:24px;color:#13294b;font-weight:800;text-transform:none;letter-spacing:-.02em">Lo que nos escriben</h2><p>' +
+      (m == 'n' ? 'Mensajes y comentarios reales.' : 'Mensajes de WhatsApp y comentarios de Instagram, tal cual llegaron. Deslizá para ver más →') + '</p>';
+    var cta = '<div class="msrv-cta"><button class="msrv-b o" type="button" data-msb-all>Ver todas</button><a class="msrv-b f" href="' + RVWA + '" target="_blank" rel="noopener">Escribí tu reseña</a></div>';
+    if (m == 'w') {
+      return '<div class="msrv-in"><div class="msrv-head"><div>' + h + '</div>' + cta + '</div><div class="msrv-hs"><button class="msrv-arr l" type="button" data-msb-sc="-1" aria-label="Anterior">‹</button><div class="msrv-strip">' +
+        RV.e.map(function (col) {
+          return '<div class="msrv-col">' + col.map(function (x) {
+            return '<div class="msrv-c" style="width:' + x[3] + 'px"><img src="' + rvU(x[0]) + '" alt="Mensaje de un cliente por ' + (x[1] == 'ig' ? 'Instagram' : 'WhatsApp') + '" width="' + x[3] + '" height="' + x[4] + '" loading="lazy">' + rvS(x[1], x[2]) + '</div>';
+          }).join('') + '</div>';
+        }).join('') + '</div><button class="msrv-arr r" type="button" data-msb-sc="1" aria-label="Siguiente">›</button></div><p class="msrv-note">Los publicamos todos, también los críticos.</p></div>';
+    }
+    return '<div class="msrv-in"><div class="msrv-head">' + h + '</div><div class="msrv-hs"><div class="msrv-strip">' + RV.t.map(function (x) {
+      if (x.t == 'img') return '<div class="msrv-card"><div><img src="' + rvU(x.k) + '" alt="Mensaje de un cliente" style="width:100%;display:block;border-radius:6px" loading="lazy"><div>' + rvS(x.s, x.d) + '</div></div></div>';
+      if (x.t == 'pair') return '<div class="msrv-card">' + x.it.map(function (y) { return '<div><img src="' + rvU(y[0]) + '" alt="" style="width:' + y[3] + '%;display:block;border-radius:6px" loading="lazy"><div>' + rvS(y[1], y[2]) + '</div></div>'; }).join('') + '</div>';
+      return '<div class="msrv-card"><div>' + (x.t == 'wa' ? '<div class="msrv-wb">' + rvB(x.tx) + '<span class="tm">' + x.time + '</span></div>' :
+        x.cs.map(function (c) { return '<div class="msrv-ig"><span class="av"></span><div><b>' + rvB(c[0]) + '</b> <span class="mt">' + c[1] + '</span><div>' + rvB(c[2]) + '</div><div class="mt">Responder</div></div></div>'; }).join('')) +
+        '<div>' + rvS(x.t == 'wa' ? 'wa' : 'ig', x.d) + '</div><div class="msrv-tr">Texto copiado tal cual del mensaje original · <button class="msrv-lk" type="button" data-msb-shot>ver captura</button></div><img class="msrv-shot" src="' + rvU(x.k) + '" alt="Captura original" loading="lazy"></div></div>';
+    }).join('') + '</div><div class="msrv-nav"><button class="msrv-arr" type="button" data-msb-sc="-1" aria-label="Anterior">‹</button><span>Deslizá</span><button class="msrv-arr" type="button" data-msb-sc="1" aria-label="Siguiente">›</button></div></div>' + cta + '</div>';
+  }
+  function rvModal() {
+    var e = d.getElementById('msb-rm');
+    if (!e) {
+      e = d.createElement('div'); e.id = 'msb-rm'; e.className = 'msrv-m';
+      e.innerHTML = '<div class="msrv-mb"><button class="msrv-x" type="button" aria-label="Cerrar" data-msb-close>×</button><h3>Lo que nos escriben</h3>' + RV.s.map(function (x) {
+        return '<div class="it"><img src="' + rvU(x[0]) + '" alt="" loading="lazy">' + rvS(x[1], x[2]) + '</div>';
+      }).join('') + '<p class="msrv-note">Los publicamos todos, también los críticos.</p></div>';
+      d.body.appendChild(e);
+    }
+    return e;
+  }
+  function rvFs(s) {
+    if (!s.classList.contains('n')) return;
+    var st = s.querySelector('.msrv-strip'), w = st ? st.clientWidth - 24 : 0;
+    if (w > 0) s.style.setProperty('--msrv-fs', Math.max(10, Math.min(15, w / 458 * 15)).toFixed(2) + 'px');
+  }
+  var rvSt = d.createElement('style'); rvSt.id = 'msb-rcss'; rvSt.textContent = RVCSS + 'html.msnuevo section.msrv[data-msrv-at="ficha"]{display:none!important}'; d.head.appendChild(rvSt);
+  d.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var sc = t.closest('[data-msb-sc]');
+    if (sc) { var st = sc.closest('.msrv-hs').querySelector('.msrv-strip'); st.scrollBy({ left: +sc.getAttribute('data-msb-sc') * st.clientWidth * .85, behavior: 'smooth' }); return; }
+    var sh = t.closest('[data-msb-shot]');
+    if (sh) { var c = sh.closest('.msrv-card'); c.classList.toggle('open'); sh.textContent = c.classList.contains('open') ? 'ocultar captura' : 'ver captura'; return; }
+    if (t.closest('[data-msb-all]')) { rvModal().classList.add('on'); return; }
+    if (t.closest('[data-msb-close]') || t.id === 'msb-rm') { var m = d.getElementById('msb-rm'); if (m) m.classList.remove('on'); return; }
+    // "Ver qué dicen" de "MS prueba social": lleva a esta sección
+    if (t.closest('#mspx .go')) {
+      var s = d.querySelector('[data-msb-rv]');
+      if (s) { ev.preventDefault(); ev.stopImmediatePropagation(); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  }, true);
+  function resenas() {
+    if (P.corta && !kFallo) { var g = d.querySelector('#mspx .go[data-msrv-all]'); if (g) g.removeAttribute('data-msrv-all'); return; }
+    var A = d.getElementById('msb-a'), ds = d.getElementById('product-description');
+    var w = d.getElementById('msb-r');
+    if (!w && !A && !ds) return;
+    if (!w) {
+      w = d.createElement('div'); w.id = 'msb-r'; w.className = P.fuera ? '' : 'w-100 px-3';
+      // Localizador: antes de las preguntas (los videos van antes que esto); resto: después de ellas, antes de la descripción.
+      if (A && P.rvAntes) A.parentNode.insertBefore(w, A);
+      else if (A) A.parentNode.insertBefore(w, A.nextSibling);
+      else ds.parentNode.insertBefore(w, ds);
+    }
+    var m = w.clientWidth >= 700 ? 'w' : 'n';
+    if (w.clientWidth && w.getAttribute('data-m') !== m) {
+      w.setAttribute('data-m', m);
+      w.innerHTML = '<section class="msrv' + (m == 'n' ? ' n' : '') + ' c" data-msrv="' + m + '" data-msb-rv="' + m + '" style="background:transparent">' + rvHtml(m) + '</section>';
+    }
+    var s = w.firstChild; if (s && s.nodeType === 1) rvFs(s);
+    var go = d.querySelector('#mspx .go[data-msrv-all]'); if (go) go.removeAttribute('data-msrv-all');
+  }
+  addEventListener('resize', function () { try { resenas(); } catch (e) {} });
+
+  function todo() { try { poner(); resenas(); ocultar(); } catch (e) {} }
+  todo();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', todo);
+  var t;
+  new MutationObserver(function (m) {
+    var fuera = false;
+    for (var i = 0; i < m.length; i++) if (!(m[i].target.closest && m[i].target.closest('#msb-a,#msb-b,#msb-p,#msb-al,#msb-r,#msb-rm,#msb-l,#msb-t'))) { fuera = true; break; }
+    if (!fuera) return;
+    clearTimeout(t); t = setTimeout(todo, 120);
+  }).observe(d.body || H, { childList: true, subtree: true });
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: ficha-bloques.js', e); }
+
+/* ---- ficha-videos.js ---- */
+try {
+/* My Search · Videos de la ficha: «Así lo usan» (Localizador, 9 videos) y «Mirala en acción» (Tarjeta, 5).
+   Reemplaza el slider_video de Wigy. Tira con scroll-snap, miniatura webp y el mp4 recién al tocar
+   (nada de autoplay: ni un byte de video hasta que la persona elige uno). Sin iframes.
+   Corre solo con window.msNuevo. Los mp4 y las miniaturas webp salen de Cloudflare R2 (BASE, termina en /; IMG puede apuntar a otro lado). Si existe #msb-vid (ficha corta, ficha-bloques.js) va ahí. */
+!function () {
+  if (!window.msNuevo) return;
+  var d = document, H = d.documentElement;
+  var BASE = 'https://media.mysearchoficial.com/videos/';
+  var IMG = BASE;
+
+  var PROD = {
+    funda: { n: 'Funda imantada', u: '/productos/funda-imantada-para-localizador-mysearch-1rekf/' },
+    collar: { n: 'Collar Perro', u: '/productos/collar-perro/' },
+    keytag: { n: 'Key Tag', u: '/productos/key-tag/' }
+  };
+  var FICHAS = {
+    '334471967': {
+      titulo: 'Así lo usan',
+      antes: ['.msfi'], despues: ['.msl-rv'],
+      videos: [
+        ['video-emi-web'], ['video-aeropuerto'], ['video-interactivo'],
+        ['1-funda-en-la-carroceria', 'funda'], ['2-funda-en-el-porton-del-baul', 'funda'],
+        ['3-collar-en-el-perro', 'collar'], ['4-key-tag-en-las-llaves', 'keytag'],
+        ['5-key-tag-en-la-mochila', 'keytag'], ['6-key-tag-llaves-de-casa', 'keytag']
+      ]
+    },
+    '375874883': {
+      titulo: 'Mirala en acción',
+      antes: [], despues: ['.msft', '.msl-rv'],
+      videos: [
+        ['tarjeta-1-en-tu-billetera'], ['tarjeta-5-la-haces-sonar'], ['tarjeta-2-papeles-del-auto'],
+        ['tarjeta-3-en-la-valija'], ['tarjeta-4-se-carga-apoyandola']
+      ]
+    }
+  };
+
+  var F, id;
+  for (id in FICHAS) if (d.querySelector('[data-store^="product-image-' + id + '"]')) { F = FICHAS[id]; break; }
+  if (!F) return;
+  H.classList.add('msv-on');
+
+  var css = d.createElement('style');
+  css.id = 'msv-css';
+  css.textContent =
+    'html.msnuevo .msv-wigy,html.msnuevo #msvid{display:none!important}' +
+    '.msv{font-family:Inter,sans-serif;color:#13294b;background:#f7f5ef;border-radius:14px;padding:16px 0 14px;margin:0 0 16px;overflow:hidden;box-sizing:border-box;max-width:100%;min-height:340px}' +
+    '.msv *{box-sizing:border-box}' +
+    '.msv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;margin:0 0 12px}' +
+    '.msv-t{font:800 20px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.01em;word-spacing:.06em;margin:0!important;color:#13294b!important;text-transform:none!important;line-height:1.15}' +
+    '.msv-ar{display:none;gap:8px}' +
+    '.msv-a{width:36px;height:36px;border-radius:50%;border:1px solid #d9d5c8;background:#fff;color:#13294b;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 6px rgba(19,41,75,.08)}' +
+    '.msv-ns .msv-ar{display:none!important}' +
+    '.msv-a:disabled{opacity:.35;cursor:default}' +
+    '.msv-a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
+    '.msv-tr{list-style:none;margin:0;padding:0 16px 4px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}' +
+    '.msv-tr::-webkit-scrollbar{display:none}' +
+    '.msv-c{flex:0 0 158px;scroll-snap-align:start;margin:0;padding:0;list-style:none}' +
+    '.msv-m{position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#13294b;box-shadow:0 6px 16px rgba(19,41,75,.14)}' +
+    '.msv-p{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;display:block}' +
+    '.msv-p img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.msv-pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}' +
+    '.msv-pl:after{content:"";margin-left:3px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #13294b}' +
+    '.msv-p:focus-visible,.msv-ch:focus-visible,.msv-a:focus-visible{outline:3px solid #d6f367;outline-offset:2px}' +
+    '.msv-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}' +
+    '.msv-ch{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding:8px 11px;border-radius:999px;background:#13294b;color:#fff!important;font:700 12.5px Inter,sans-serif;text-decoration:none!important;white-space:nowrap}' +
+    '.msv-ch span{overflow:hidden;text-overflow:ellipsis}' +
+    '.msv-ch i{font-style:normal;color:#d6f367;flex:none}' +
+    '@media (min-width:768px){.msv{padding:20px 0 16px;min-height:420px}.msv-h{padding:0 20px}.msv-t{font-size:24px}.msv-tr{padding:0 20px 4px;scroll-padding:0 20px;gap:14px;scrollbar-width:thin}.msv-c{flex-basis:190px}}' +
+    '@media (min-width:768px) and (hover:hover){.msv-ar{display:flex}}';
+  d.head.appendChild(css);
+
+  var box = d.createElement('section');
+  box.id = 'msv';
+  box.className = 'msv';
+  box.setAttribute('aria-label', F.titulo);
+  var h = d.createElement('div');
+  h.className = 'msv-h';
+  h.innerHTML = '<h2 class="msv-t"></h2><div class="msv-ar"><button type="button" class="msv-a" data-d="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="msv-a" data-d="1" aria-label="Siguientes"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>';
+  h.firstChild.textContent = F.titulo;
+  box.appendChild(h);
+  var tr = d.createElement('ul');
+  tr.className = 'msv-tr';
+  box.appendChild(tr);
+
+  var imgs = [];
+  F.videos.forEach(function (v, i) {
+    var li = d.createElement('li'), m = d.createElement('div'), b = d.createElement('button'), im = d.createElement('img');
+    li.className = 'msv-c';
+    m.className = 'msv-m';
+    b.type = 'button';
+    b.className = 'msv-p';
+    b.setAttribute('aria-label', 'Ver video ' + (i + 1) + ' de ' + F.videos.length);
+    im.alt = '';
+    im.width = 360; im.height = 640;
+    im.decoding = 'async';
+    im.setAttribute('loading', 'lazy');
+    im.setAttribute('data-s', IMG + v[0] + '.webp');
+    imgs.push(im);
+    b.appendChild(im);
+    b.insertAdjacentHTML('beforeend', '<span class="msv-pl"></span>');
+    m.appendChild(b);
+    li.appendChild(m);
+    var p = v[1] && PROD[v[1]];
+    if (p) {
+      var a = d.createElement('a');
+      a.className = 'msv-ch';
+      a.href = p.u;
+      a.innerHTML = '<span></span><i>›</i>';
+      a.firstChild.textContent = p.n;
+      li.appendChild(a);
+    }
+    li._f = v[0];
+    tr.appendChild(li);
+  });
+
+  var actual;
+  function cerrar() {
+    if (!actual) return;
+    var m = actual.querySelector('.msv-m'), v = m.querySelector('video');
+    if (v) { v.pause(); v.removeAttribute('src'); v.load(); m.removeChild(v); }
+    m.querySelector('.msv-p').style.display = '';
+    actual = null;
+  }
+  function reproducir(li) {
+    if (actual === li) return;
+    cerrar();
+    var m = li.querySelector('.msv-m'), b = m.querySelector('.msv-p'), v = d.createElement('video');
+    v.setAttribute('playsinline', '');
+    v.playsInline = true;
+    v.controls = true;
+    v.loop = true;
+    v.preload = 'auto';
+    v.poster = IMG + li._f + '.webp';
+    v.src = BASE + li._f + '.mp4';
+    m.appendChild(v);
+    b.style.display = 'none';
+    actual = li;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+    if (window.IntersectionObserver) {
+      var o = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) { o.disconnect(); if (actual === li) cerrar(); }
+      }, { threshold: 0.25 });
+      o.observe(m);
+    }
+  }
+  tr.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.msv-p') : null;
+    if (b) reproducir(b.parentNode.parentNode);
+  });
+
+  var ar = h.querySelectorAll('.msv-a');
+  function flechas() {
+    box.classList.toggle('msv-ns', tr.scrollWidth <= tr.clientWidth + 4);
+    ar[0].disabled = tr.scrollLeft < 4;
+    ar[1].disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4;
+  }
+  var raf;
+  tr.addEventListener('scroll', function () {
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; flechas(); });
+  }, { passive: true });
+  [].forEach.call(ar, function (a) {
+    a.addEventListener('click', function () {
+      tr.scrollBy({ left: a.getAttribute('data-d') * tr.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  });
+  addEventListener('resize', flechas);
+  if (window.ResizeObserver) new ResizeObserver(flechas).observe(tr);
+
+  function cargarImgs() {
+    imgs.forEach(function (im) { if (!im.src) im.src = im.getAttribute('data-s'); });
+  }
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { io.disconnect(); cargarImgs(); }
+    }, { rootMargin: '700px 0px' });
+    io.observe(box);
+  } else cargarImgs();
+
+  // Ficha corta: dentro de #msb-vid. Si no existe, el mismo lugar que hoy: Localizador, entre la reseña y la firma; Tarjeta, después de la ficha técnica.
+  function ubicar() {
+    var a = null, i, sl = d.getElementById('msb-vid');
+    if (sl) {
+      if (box.parentNode !== sl) sl.appendChild(box);
+      return true;
+    }
+    for (i = 0; i < F.antes.length && !a; i++) a = d.querySelector(F.antes[i]);
+    if (a) {
+      if (a.previousSibling !== box) a.parentNode.insertBefore(box, a);
+      return true;
+    }
+    for (i = 0; i < F.despues.length && !a; i++) a = d.querySelector(F.despues[i]);
+    if (!a) return false;
+    if (a.nextSibling !== box) a.parentNode.insertBefore(box, a.nextSibling);
+    return true;
+  }
+
+  // El sello arma la reseña y la ficha técnica un rato después de cargar: se reubica hasta que se asienta.
+  var t, fin = Date.now() + 8000;
+  function ocultarWigy() {
+    var ifs = d.querySelectorAll('iframe[src*="video-player"],iframe[data-ms*="video-player"]');
+    [].forEach.call(ifs, function (f) {
+      var e = f, s;
+      while (e && e.parentElement) {
+        var pp = e.parentElement, gp = pp.parentElement;
+        if (pp.id === 'msvid' || (gp && /^nube-sdk-slot-/.test(gp.id || ''))) { s = e; break; }
+        e = pp;
+      }
+      if (s) s.classList.add('msv-wigy');
+      if (f.getAttribute('src') !== 'about:blank') { f.setAttribute('data-ms', f.getAttribute('src') || f.getAttribute('data-ms')); f.src = 'about:blank'; }
+    });
+  }
+  function tick() {
+    t = 0;
+    if (!box.isConnected || !ubicar()) {
+      if (!box.isConnected && Date.now() > fin - 4600) {
+        var fm = d.querySelector('.js-product-form');
+        if (fm) fm.parentNode.insertBefore(box, fm.nextSibling);
+      }
+    }
+    ocultarWigy();
+    flechas();
+  }
+  var mo = new MutationObserver(function () {
+    if (!t) t = setTimeout(tick, 120);
+    if (Date.now() > fin) { mo.disconnect(); }
+  });
+  mo.observe(d.documentElement, { childList: true, subtree: true });
+  tick();
+  setTimeout(tick, 3600);
+  setTimeout(tick, 7500);
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: ficha-videos.js', e); }
+
+/* ---- carrito-nuevo.js ---- */
+try {
+/* My Search · Carrito nuevo (carrito lateral y /comprar/), sin Wigy. Corre solo con window.msNuevo.
+   Meta en texto, transferencia con "lo elegís al pagar", renglones legibles, rótulo del kit, UNA sugerencia con razón,
+   carrito vacío con salida y botón "Ir a pagar". Lee el DOM del carrito del tema y los precios/stock de la ficha de cada
+   producto (data-variants). Agrega con window.msCarrito. No toca el checkout.
+   Falla abierta: todo lo que se oculta depende de html.msn-on, que se pone al terminar de dibujar; si algo tira excepción
+   se borra lo dibujado, se saca la clase y el carrito queda como hoy. */
+!function () {
+  if (!window.msNuevo) return;
+  var d = document, de = d.documentElement;
+
+  var CFG = {
+    envio: 95000, cuotas: 145000, transf: 0.10,
+    ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089 },
+    slugs: { L: 'localizador-mysearch', T: 'tarjeta-localizadora-mysearch-1pxep', K: 'key-tag', F: 'funda-imantada-para-localizador-mysearch-1rekf',
+      C: 'cargador-inalambrico-mysearch-83pei', P: 'collar-perro', G: 'collar-gato' },
+    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato' },
+    razones: {
+      F: 'Para el auto: la funda imantada se pega al metal y el localizador no se mueve.',
+      K: 'Para tus llaves: un Key Tag para colgarlo.',
+      P: 'Para tu perro: collar con lugar para el localizador.',
+      G: 'Para tu gato: collar con lugar para el localizador.',
+      C: 'Para cargar la tarjeta sin cables.',
+      T: 'Para tu billetera: la tarjeta entra en cualquier billetera.',
+      L: 'Los accesorios se usan con un localizador.'
+    },
+    porUso: { auto: 'F', llaves: 'K', 'mascota-perro': 'P', 'mascota-gato': 'G', billetera: 'T' },
+    preferida: { K: 'Negro' },
+    vaciosVer: [['Ver el localizador', '/productos/localizador-mysearch/'], ['Ver la tarjeta', '/productos/tarjeta-localizadora-mysearch-1pxep/']]
+  };
+  var AZ = '#13294b', LIMA = '#d6f367';
+
+  var css = 'html.msn-on .ms-meta,html.msn-on .ms-transf,html.msn-on .js-payment-discount-price-cart-container,html.msn-on .js-ship-free-rest,html.msn-on .mscx,html.msn-on .js-empty-ajax-cart .alert,.msn-h{display:none!important}' +
+    '.msn-meta,.msn-transf,.msn-sug,.msn-kit,.msn-vacio{box-sizing:border-box;max-width:100%;font-family:Inter,sans-serif;color:#181818;overflow-wrap:anywhere}' +
+    '.msn-meta{background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:13px;line-height:1.4}' +
+    '.msn-meta p{margin:0}.msn-meta .m2{margin-top:2px;font-size:12px;color:#5b6270}.msn-meta b{color:' + AZ + '}' +
+    '.msn-meta.ok p:first-child{display:flex;align-items:center;gap:8px}.msn-meta.ok p:first-child:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:' + LIMA + ';box-shadow:0 0 0 2px ' + AZ + '}' +
+    '.msn-transf{margin:2px 0 8px;font-size:13px;text-align:right;line-height:1.35}.msn-transf b{color:' + AZ + '}' +
+    '.msn-kit{display:inline-block;margin:6px 0;padding:4px 10px;border-radius:99px;background:#E3262F;color:#fff;font-size:12px;font-weight:700}' +
+    '.msn-nom{display:block;font-weight:600;color:inherit;text-decoration:none}' +
+    '.msn-sug{background:#f7f5ef;border-radius:14px;padding:12px;margin:12px 0}' +
+    '.msn-sug .s-r{margin:0 0 10px;font-size:13px;line-height:1.4;font-weight:600;color:' + AZ + '}' +
+    '.msn-sug .s-f{display:flex;align-items:center;gap:10px;min-width:0}' +
+    '.msn-sug img{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover;background:#fff}' +
+    '.msn-sug .s-t{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.3}.msn-sug .s-t b{display:block}.msn-sug .s-t span{color:#5b6270;font-size:12px}' +
+    '.msn-sug select{max-width:100%;margin-top:4px;font:12px Inter,sans-serif;padding:3px 4px;border:1px solid #d9d6cc;border-radius:8px;background:#fff}' +
+    '.msn-sug button{flex:none;border:0;border-radius:99px;background:' + AZ + ';color:#fff;font:600 13px Inter,sans-serif;padding:9px 14px;cursor:pointer;white-space:nowrap}' +
+    '.msn-sug button[disabled]{opacity:.55;cursor:default}' +
+    '.msn-vacio{text-align:center;padding:24px 8px}.msn-vacio p{margin:0 0 14px;font-size:16px;font-weight:700;color:' + AZ + '}' +
+    '.msn-vacio a{display:block;margin:8px auto 0;max-width:260px;padding:11px 14px;border-radius:99px;background:' + AZ + ';color:#fff;font:600 14px Inter,sans-serif;text-decoration:none}' +
+    '.msn-vacio a+a{background:#fff;color:' + AZ + ';border:1.5px solid ' + AZ + '}' +
+    '@media(max-width:380px){.msn-sug .s-f{flex-wrap:wrap}.msn-sug button{width:100%}}';
+  var st = d.createElement('style'); st.textContent = css; (d.head || de).appendChild(st);
+
+  function num(t) {
+    var m = (t || '').replace(/\s/g, '').match(/\$([\d.]+)(,(\d{1,2}))?/);
+    return m ? +m[1].replace(/\./g, '') + (m[3] ? +('0.' + m[3]) : 0) : 0;
+  }
+  function plata(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+  function visible(el) { return !!(el && el.getClientRects().length); }
+  function uso() { try { return localStorage.getItem('msuso') || ''; } catch (e) { return ''; } }
+  function cel(v) { return v === 'iOS' ? 'iPhone' : v; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* Lectura del carrito (DOM del tema) */
+  function claveDe(pid) {
+    for (var k in CFG.ids) if (CFG.ids[k] === pid) return k;
+    return null;
+  }
+  function lineas(ctx) {
+    return [].map.call(ctx.querySelectorAll('.js-cart-item'), function (el) {
+      var h = el.getAttribute('data-store') ? el : (el.querySelector('[data-store^="cart-item-"]') || el.closest('[data-store^="cart-item-"]'));
+      var m = h && (h.getAttribute('data-store') || '').match(/cart-item-(\d+)/);
+      var qi = el.querySelector('.js-cart-quantity-input');
+      var txt = el.textContent || '';
+      var v = /\b(ios|iphone)\b/i.test(txt) ? 'iOS' : /\bandroid\b/i.test(txt) ? 'Android' : '';
+      return { el: el, pid: m ? +m[1] : 0, k: m ? claveDe(+m[1]) : null, q: Math.max(1, parseInt(qi && qi.value, 10) || 1), v: v };
+    });
+  }
+  function estado(ls) {
+    var S = { L: 0, T: 0, P3: 0, KT: 0, K: 0, F: 0, C: 0, P: 0, G: 0, v: { iOS: 0, Android: 0, '': 0 }, ult: '' };
+    ls.forEach(function (l) {
+      if (!l.k) return;
+      S[l.k] += l.q;
+      if (l.k === 'L') { S.v[l.v] += l.q; S.ult = l.v; }
+    });
+    S.kit = S.L >= 3 && S.KT >= 1 && S.K >= 2;
+    S.tarjeta = S.T + S.P3 + S.KT > 0;
+    return S;
+  }
+
+  /* Datos de la ficha (precio y stock), una sola vez por producto */
+  var fichas = {};
+  function ficha(k) {
+    if (fichas[k]) return fichas[k];
+    fichas[k] = fetch('/productos/' + CFG.slugs[k] + '/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var a = new DOMParser().parseFromString(h, 'text/html').querySelector('[data-variants]');
+      return JSON.parse(a.getAttribute('data-variants'));
+    }).catch(function () { delete fichas[k]; return []; });
+    return fichas[k];
+  }
+  function disponibles(vs) { return vs.filter(function (v) { return v.available; }); }
+  function precio(v) { return (v.price_number_raw || 0) / 100; }
+
+  /* Qué sugerir: lista ordenada de candidatos; se ofrece el primero con stock */
+  function candidatos(S, u) {
+    var c = [], acc = CFG.porUso[u];
+    function acce(k) { if (k && !S[k] && !(S.kit && k === 'K') && !(k === 'T' && S.tarjeta)) c.push({ t: 'acc', k: k }); }
+    if (S.L > 0 && S.L < 3 && !S.kit) {
+      var v = S.v.iOS > S.v.Android ? 'iOS' : S.v.Android > S.v.iOS ? 'Android' : (S.ult || 'Android');
+      c.push({ t: 'x2', v: v, falta: 3 - S.L });
+      c.push({ t: 'x2', v: v === 'iOS' ? 'Android' : 'iOS', falta: 3 - S.L });
+      return c;
+    }
+    if (S.L >= 3) {
+      if (u === 'billetera' && S.tarjeta) { if (!S.C) c.push({ t: 'acc', k: 'C' }); } else acce(acc);
+      if (S.kit) { acce('F'); acce('C'); } else if (!acc) acce('K');
+      return c;
+    }
+    if (S.tarjeta) { acce('C'); return c; }
+    if (S.K + S.F + S.C + S.P + S.G > 0) c.push({ t: 'acc', k: 'L' });
+    return c;
+  }
+  function resolver(c, S) {
+    var i = 0;
+    function sig() {
+      var x = c[i++];
+      if (!x) return Promise.resolve(null);
+      var k = x.t === 'x2' ? 'L' : x.k;
+      return ficha(k).then(function (vs) {
+        var ok = disponibles(vs);
+        if (x.t === 'x2') {
+          var v = ok.filter(function (z) { return z.option0 === x.v; })[0];
+          if (!v || (v.stock != null && v.stock < x.falta)) return sig();
+          return { t: 'x2', v: v, falta: x.falta, total: precio(v) * 2 };
+        }
+        if (!ok.length) return sig();
+        return { t: 'acc', k: k, vs: ok };
+      });
+    }
+    return sig();
+  }
+
+  /* Dibujo */
+  function sacar(ctx, sel) { [].forEach.call(ctx.querySelectorAll(sel), function (e) { e.remove(); }); }
+  function boton(ctx) {
+    return [].slice.call(ctx.querySelectorAll('input[type=submit],button')).filter(function (b) {
+      return /iniciar compra|finalizar compra|ir a pagar/i.test(b.value || b.textContent);
+    })[0];
+  }
+  function texto(b, t) { if (b.tagName === 'INPUT') { if (b.value !== t) b.value = t; } else if (b.textContent.trim() !== t) b.textContent = t; }
+
+  function pintarLlena(ctx, ls, S) {
+    var tot = ctx.querySelector('.js-cart-total');
+    var fila = tot.closest('.cart-total') || tot.parentNode;
+    var caja = fila.parentNode;
+    var total = num(tot.textContent);
+    var envio = typeof window.msEnvioCarrito === 'function' ? window.msEnvioCarrito(tot) : 0;
+    var prod = total - envio;
+
+    var meta = caja.querySelector('.msn-meta');
+    if (!meta) { meta = d.createElement('div'); meta.className = 'msn-meta'; caja.insertBefore(meta, fila); }
+    var l1, l2 = '';
+    if (prod < CFG.envio) l1 = 'Te faltan <b>' + plata(CFG.envio - prod) + '</b> para el envío gratis';
+    else {
+      l1 = 'Tenés <b>envío gratis</b>';
+      l2 = prod < CFG.cuotas ? '3 cuotas sin interés desde ' + plata(CFG.cuotas) : 'Podés pagar en 3 cuotas sin interés';
+    }
+    var h = '<p>' + l1 + '</p>' + (l2 ? '<p class="m2">' + l2 + '</p>' : '');
+    if (meta.innerHTML !== h) meta.innerHTML = h;
+    meta.classList.toggle('ok', prod >= CFG.envio);
+
+    var tr = caja.querySelector('.msn-transf');
+    if (!tr) { tr = d.createElement('div'); tr.className = 'msn-transf'; fila.parentNode.insertBefore(tr, fila.nextSibling); }
+    var ht = 'Con transferencia: <b>' + plata(prod * (1 - CFG.transf) + envio) + '</b> (lo elegís al pagar)';
+    if (tr.innerHTML !== ht) tr.innerHTML = ht;
+
+    ls.forEach(function (l) {
+      if (l.k !== 'L') return;
+      var a = [].filter.call(l.el.querySelectorAll('a'), function (x) { return x.textContent.trim() && !x.querySelector('img') && !x.classList.contains('msn-nom'); })[0];
+      var lab = CFG.nombres.L + (l.v ? ' · ' + cel(l.v) : '');
+      var n = l.el.querySelector('.msn-nom');
+      if (!n && a) { n = a.cloneNode(false); n.className = 'msn-nom'; a.parentNode.insertBefore(n, a); }
+      if (n) { n.textContent = lab; a.classList.add('msn-h'); }
+      [].forEach.call(l.el.querySelectorAll('*'), function (x) {
+        if (!x.children.length && /^\(?\s*(android|ios|iphone)\s*\)?$/i.test(x.textContent.trim()) && !x.classList.contains('msn-nom')) x.classList.add('msn-h');
+      });
+    });
+
+    sacar(ctx, '.msn-kit');
+    if (S.kit) {
+      var p = ls.filter(function (l) { return l.k === 'L'; })[0].el;
+      var chip = d.createElement('div'); chip.className = 'msn-kit'; chip.textContent = 'Kit Black Friday';
+      p.parentNode.insertBefore(chip, p);
+    }
+
+    var b = boton(ctx);
+    if (b) { if (!b.hasAttribute('data-msn-orig')) b.setAttribute('data-msn-orig', b.value || b.textContent); texto(b, 'Ir a pagar'); }
+    return b;
+  }
+
+  var ultimaSug = '';
+  function pintarSug(ctx, S, b) {
+    var u = uso(), c = candidatos(S, u), key = JSON.stringify(c) + '|' + S.L;
+    var hay = ctx.querySelector('.msn-sug');
+    if (hay && hay.getAttribute('data-key') === key) return;
+    if (!c.length || typeof window.msCarrito !== 'function') { if (hay) hay.remove(); return; }
+    ultimaSug = key;
+    resolver(c, S).then(function (r) {
+      if (ultimaSug !== key) return;
+      sacar(ctx, '.msn-sug');
+      if (!r) return;
+      var el = d.createElement('div'), razon, nom, sub, img = '', sel = '';
+      el.className = 'msn-sug'; el.setAttribute('data-key', key);
+      if (r.t === 'x2') {
+        var envioOk = r.total >= CFG.envio;
+        razon = 'Llevá 3 y pagás 2: ' + plata(r.total) + (envioOk ? ', envío gratis' : '');
+        nom = 'Sumá ' + r.falta + (r.falta > 1 ? ' localizadores ' : ' localizador ') + cel(r.v.option0);
+        sub = 'Los 3 por ' + plata(r.total);
+        img = r.v.image_url;
+        el.setAttribute('data-post', JSON.stringify([['add_to_cart', CFG.ids.L], ['variation[0]', r.v.option0], ['quantity', r.falta]]));
+      } else {
+        var vs = r.vs, pref = CFG.preferida[r.k], v0 = vs.filter(function (z) { return z.option0 === pref; })[0] || vs[0];
+        razon = CFG.razones[r.k]; nom = CFG.nombres[r.k]; sub = plata(precio(v0)); img = v0.image_url;
+        if (vs.length > 1) sel = '<select aria-label="Opción">' + vs.map(function (z, i) {
+          var t = (z.option0 ? cel(z.option0) : '') + (z.option1 ? ' / ' + z.option1 : '');
+          return '<option value="' + i + '"' + (z === v0 ? ' selected' : '') + '>' + esc(t) + '</option>';
+        }).join('') + '</select>';
+        el._vs = vs;
+      }
+      if (img) img = '<img alt="" src="' + esc(String(img).replace(/^\/\//, 'https://')) + '">';
+      el.innerHTML = '<p class="s-r">' + esc(razon) + '</p><div class="s-f">' + img + '<div class="s-t"><b>' + esc(nom) + '</b><span>' + esc(sub) + '</span>' + sel +
+        '</div><button type="button">' + (r.t === 'x2' ? 'Sumar' : 'Agregar') + '</button></div>';
+      if (r.t === 'acc') el.setAttribute('data-k', r.k);
+      var ancla = (b && b.parentNode) || null;
+      if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(el, ancla); else ctx.appendChild(el);
+    });
+  }
+
+  d.addEventListener('click', function (e) {
+    var bt = e.target.closest && e.target.closest('.msn-sug button');
+    if (!bt || bt.disabled) return;
+    var el = bt.closest('.msn-sug'), pasos;
+    if (el.getAttribute('data-post')) pasos = JSON.parse(el.getAttribute('data-post'));
+    else {
+      var s = el.querySelector('select'), vs = el._vs, v = vs[s ? +s.value : Math.max(0, vs.indexOf(vs.filter(function (z) { return z.option0 === CFG.preferida[el.getAttribute('data-k')]; })[0]))];
+      pasos = [['add_to_cart', CFG.ids[el.getAttribute('data-k')]]];
+      [0, 1, 2].forEach(function (i) { if (v['option' + i]) pasos.push(['variation[' + i + ']', v['option' + i]]); });
+      pasos.push(['quantity', 1]);
+    }
+    bt.disabled = true; bt.textContent = 'Agregando…';
+    window.msCarrito([pasos.map(function (p) { return [p[0], String(p[1])]; })]);
+  });
+
+  function pintarVacio(ctx) {
+    var v = ctx.querySelector('.js-empty-ajax-cart');
+    if (!v || !visible(v)) return;
+    if (v.querySelector('.msn-vacio')) return;
+    var el = d.createElement('div'); el.className = 'msn-vacio';
+    el.innerHTML = '<p>Tu carrito está vacío</p>' + CFG.vaciosVer.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('');
+    v.appendChild(el);
+  }
+
+  // /comprar/ vacío: el tema pone solo un aviso, sin contenedor propio.
+  function pintarVaciaPagina() {
+    var a = [].filter.call(d.querySelectorAll('.alert'), function (x) {
+      return !x.closest('#modal-cart') && visible(x) && /carrito.*vac[ií]o/i.test(x.textContent);
+    })[0];
+    if (!a) return false;
+    if (!a.parentNode.querySelector('.msn-vacio')) {
+      var el = d.createElement('div'); el.className = 'msn-vacio';
+      el.innerHTML = '<p>Tu carrito está vacío</p>' + CFG.vaciosVer.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('');
+      a.parentNode.insertBefore(el, a.nextSibling);
+    }
+    a.classList.add('msn-h');
+    return true;
+  }
+
+  function limpiar() {
+    [].forEach.call(d.querySelectorAll('.msn-meta,.msn-transf,.msn-sug,.msn-kit,.msn-vacio,.msn-nom'), function (e) { e.remove(); });
+    [].forEach.call(d.querySelectorAll('.msn-h'), function (e) { e.classList.remove('msn-h'); });
+    [].forEach.call(d.querySelectorAll('[data-msn-orig]'), function (b) { texto(b, b.getAttribute('data-msn-orig')); b.removeAttribute('data-msn-orig'); });
+    de.classList.remove('msn-on');
+  }
+
+  var fallas = 0;
+  function tick() {
+    try {
+      var ctxs = [].slice.call(d.querySelectorAll('form[data-store="cart-form"]'));
+      var m = d.getElementById('modal-cart');
+      if (m && !ctxs.some(function (c) { return m.contains(c); })) ctxs.push(m);
+      var algo = false;
+      ctxs.forEach(function (ctx) {
+        if (!visible(ctx)) return;
+        var ls = lineas(ctx), tot = ctx.querySelector('.js-cart-total');
+        if (ls.length && tot && visible(tot) && num(tot.textContent)) {
+          var S = estado(ls);
+          var b = pintarLlena(ctx, ls, S);
+          pintarSug(ctx, S, b);
+          algo = true;
+        } else {
+          ['.msn-meta', '.msn-transf', '.msn-sug', '.msn-kit'].forEach(function (s) { sacar(ctx, s); });
+          pintarVacio(ctx);
+          if (ctx.querySelector('.msn-vacio')) algo = true;
+        }
+      });
+      if (pintarVaciaPagina()) algo = true;
+      if (algo) de.classList.add('msn-on'); else de.classList.remove('msn-on');
+      fallas = 0;
+    } catch (e) {
+      limpiar();
+      if (++fallas >= 3) { clearInterval(iv); if (window.console) console.error('carrito-nuevo', e); }
+    }
+  }
+  var iv = setInterval(tick, 700);
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', tick); else tick();
+}();
+
+} catch (e) { if (window.console) console.error('ms.js: carrito-nuevo.js', e); }

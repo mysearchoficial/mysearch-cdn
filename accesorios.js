@@ -32,8 +32,8 @@
     '334472124': {
       nombre: 'Key Tag', nota: 'Localizador no incluido', titulo: 'Elegí tu color', props: ['Color'],
       th: { Negro: 'ms-th-keytag-negro.jpg', Azul: 'ms-th-keytag-azul.jpg', _: 'ms-th-keytag-negro.jpg' },
-      checks: ['Para llevar tu localizador MySearch con la argolla', 'Va en las llaves, la mochila, la cartera o la valija', 'Localizador no incluido: lo comprás aparte', '30 días de garantía'],
-      faq: [TRAE, ['¿Dónde lo puedo usar?', 'En las llaves, la mochila, la cartera o la valija: donde entre la argolla.'], LLEGA],
+      checks: ['Estuche que protege tu localizador MySearch', 'Va en las llaves, la mochila, la cartera o la valija', 'Localizador no incluido: lo comprás aparte', '30 días de garantía'],
+      faq: [TRAE, ['¿Dónde lo puedo usar?', 'En tus llaves, la mochila, la cartera o la valija.'], LLEGA],
       comp: 'Completá tu Key Tag', con: LOC
     },
     '375889757': {
