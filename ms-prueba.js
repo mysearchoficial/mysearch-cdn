@@ -60,6 +60,8 @@ try {
   ];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plata(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  var TRANSF = 0.10;
+  function transf(n) { return Math.round(n * (1 - TRANSF)); }
   var CSS =
     '.mstr{position:relative;font-family:Inter,sans-serif;color:#13294b}' +
     '.mstr-g{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 12px;margin:0 -2px;scroll-padding-left:2px}' +
@@ -69,12 +71,15 @@ try {
     '.mstr-c .im img{display:block;width:100%;height:100%;object-fit:contain}' +
     '.mstr-c .bd{display:flex;flex-direction:column;gap:8px;flex:1;padding:10px 12px 12px}' +
     '.mstr-c .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;font:700 13.5px/1.25 "Plus Jakarta Sans",Inter,sans-serif}' +
-    '.mstr-c .p{display:block;margin-top:auto;font:800 15px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
+    '.mstr-c .pz{display:flex;flex-direction:column;gap:1px;margin-top:auto}' +
+    '.mstr-c .p{display:block;font:800 17px/1.15 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
+    '.mstr-c .pe{font:500 11.5px/1.3 Inter,sans-serif;color:rgba(19,41,75,.7)}' +
+    '.mstr-c .pt{margin-top:3px;font:500 12px/1.3 Inter,sans-serif;color:rgba(19,41,75,.7);font-variant-numeric:tabular-nums}' +
     '.mstr-c:focus-visible,.mstr-b:focus-visible{outline:2px solid #13294b;outline-offset:2px}' +
     '.mstr-b{display:none}' +
     '@media(min-width:768px){' +
       '.mstr-g{gap:24px}.mstr-c{flex:1 0 180px;max-width:260px}' +
-      '.mstr-c .bd{padding:12px 14px 14px}.mstr-c .n{font-size:14.5px}.mstr-c .p{font-size:16px}' +
+      '.mstr-c .bd{padding:12px 14px 14px}.mstr-c .n{font-size:14.5px}.mstr-c .p{font-size:19px}' +
       '.mstr-b{display:flex;align-items:center;justify-content:center;position:absolute;top:68px;width:44px;height:44px;padding:0;border:1px solid rgba(19,41,75,.16);border-radius:50%;background:#fff;color:#13294b;box-shadow:0 2px 4px rgba(19,41,75,.06),0 10px 24px -8px rgba(19,41,75,.25);cursor:pointer;z-index:2}' +
       '.mstr-b[hidden]{display:none}.mstr-b.ant{left:-18px}.mstr-b.sig{right:-18px}' +
     '}';
@@ -86,7 +91,7 @@ try {
   function html(items) {
     var flecha = function (c, t, g) { return '<button type="button" class="mstr-b ' + c + '" aria-label="' + t + '" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + g + '"/></svg></button>'; };
     return '<div class="mstr"><div class="mstr-g">' + items.map(function (o) {
-      return '<a class="mstr-c" href="' + esc(o.u) + '"><span class="im"><img src="' + esc(o.i) + '" alt="" width="240" height="240" loading="lazy" decoding="async"></span><span class="bd"><span class="n">' + esc(o.n) + '</span><span class="p">' + plata(o.p) + '</span></span></a>';
+      return '<a class="mstr-c" href="' + esc(o.u) + '"><span class="im"><img src="' + esc(o.i) + '" alt="" width="240" height="240" loading="lazy" decoding="async"></span><span class="bd"><span class="n">' + esc(o.n) + '</span><span class="pz"><span class="p">' + plata(transf(o.p)) + '</span><span class="pe">por transferencia</span><span class="pt">' + plata(o.p) + ' con tarjeta</span></span></span></a>';
     }).join('') + '</div>' + flecha('ant', 'Anteriores', 'm15 5-7 7 7 7') + flecha('sig', 'Siguientes', 'm9 5 7 7-7 7') + '</div>';
   }
   function atar(root) {
@@ -2521,8 +2526,8 @@ try {
 try {
 /* My Search · home más corta para celular (versión nueva, sin Wigy).
    Corre solo con window.msNuevo y solo en la home. Orden final (con CSS `order`, sin mover nodos del tema):
-   carrusel · franja de confianza · Elegí el tuyo (Localizador y Tarjeta) · franja del Kit · ¿Qué querés cuidar? ·
-   accesorios · Así lo usan · reseñas · Matías y Franco · preguntas frecuentes · (Instagram, fuera del contenedor).
+   carrusel · franja de confianza · Elegí el tuyo (Localizador y Tarjeta) · franja del Kit · accesorios · Así lo usan ·
+   ¿Qué querés cuidar? · reseñas · Matías y Franco · preguntas frecuentes · (Instagram, fuera del contenedor).
    Precios, fotos y enlaces se leen de las tarjetas nativas de "productos destacados"; lo que no está en la página va en CFG.
    Falla abierta: la clase html.mshn-on (que oculta lo repetido y reordena) se pone recién cuando todo se dibujó bien.
    Para probar fechas: window.msAhora = <ms> antes del script. */
@@ -2609,10 +2614,11 @@ try {
     C + '.section-slider-home{order:1}' +
     C + '.mshn-conf{order:2}' +
     C + '#mshn-elegi{order:3}' +
-    C + '#mshn-acc{order:4}' +
-    C + '#mshn-vid{order:5}' +
-    C + '#mshn-kit{order:6}' +
+    C + '#mshn-kit{order:4}' +
+    C + '#mshn-acc{order:5}' +
+    C + '#mshn-vid{order:6}' +
     C + '[data-store="home-banner-categories"]{order:7}' +
+    C + 'body.template-home .js-home-sections-container>[data-store="home-banner-categories"]{order:7}' +
     C + '#mshn-rv{order:8}' +
     C + '[data-store="home-image-text-module"]{order:9}' +
     C + '#msfaq{order:10}' +
@@ -2639,6 +2645,8 @@ try {
     '.mshn-c .tg.nu{background:var(--ms-azul);color:#fff}' +
     '.mshn-c .nm{font:700 16px/1.25 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 4px;min-height:40px}' +
     '.mshn-c .pr{font:800 24px/1 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}' +
+    '.mshn-c .pr small{display:block;margin-top:4px;font:500 12.5px/1.2 Inter,sans-serif;letter-spacing:0;color:var(--ms-azul-70)}' +
+    '.mshn-c .pt{margin-top:4px;font:500 13px/1.3 Inter,sans-serif;color:var(--ms-azul-70);font-variant-numeric:tabular-nums}' +
     '.mshn-c .of3{margin-top:4px;font:600 12.5px/1.3 Inter,sans-serif;color:var(--ms-azul-70);min-height:16px}' +
     '.mshn-c dl{margin:12px 0 16px;padding:0}' +
     '.mshn-c dl>div{padding:8px 0;border-top:1px solid var(--ms-linea)}.mshn-c dl>div:first-child{border-top:0;padding-top:0}' +
@@ -2773,7 +2781,7 @@ try {
     s.id = 'mshn-elegi'; s.className = 'mshn';
     function card(p, tag, of3, rows, btn, cls) {
       return '<div class="mshn-c"><a class="im" href="' + esc(p.u) + '" aria-label="' + esc(p.n) + '"' + (p.i ? ' style="background-image:url(' + esc(p.i) + ')"' : '') + '></a>' +
-        '<div class="bd">' + tag + '<div class="nm">' + esc(p.n.replace(/ MySearch$/i, '')) + '</div><div class="pr">' + money(p.p) + '</div>' +
+        '<div class="bd">' + tag + '<div class="nm">' + esc(p.n.replace(/ MySearch$/i, '')) + '</div><div class="pr">' + money(Math.round(p.p * (1 - CFG.transf))) + '<small>por transferencia</small></div><div class="pt">' + money(p.p) + ' con tarjeta</div>' +
         '<div class="of3">' + of3 + '</div><dl>' + rows + '</dl><a class="mshn-btn ' + cls + '" href="' + esc(p.u) + '">' + btn + '</a></div></div>';
     }
     function fila(t, v) { return '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>'; }
@@ -2829,7 +2837,7 @@ try {
     s.id = 'mshn-vid'; s.className = 'mshn';
     s.innerHTML = '<div class="w"><h2>Así lo usan</h2><p class="sb">Va donde lo necesites.</p><div class="mshn-v">' +
       us.map(function (u) {
-        return '<figure><video muted playsinline loop preload="none" poster="' + CFG.usos + u[0] + '.webp" data-src="' + CFG.usos + u[0] + '.mp4" aria-label="' + u[1] + '"></video><figcaption>' + u[1] + '</figcaption></figure>';
+        return '<figure><video muted playsinline loop preload="metadata" poster="' + CFG.usos + u[0] + '.webp" data-src="' + CFG.usos + u[0] + '.mp4" aria-label="' + u[1] + '"></video><figcaption>' + u[1] + '</figcaption></figure>';
       }).join('') + '</div></div>';
     var vs = [].slice.call(s.querySelectorAll('video'));
     var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2842,7 +2850,7 @@ try {
             var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
           } else if (v.src) v.pause();
         });
-      }, { threshold: 0.25 });
+      }, { rootMargin: '600px 0px' });
       vs.forEach(function (v) { io.observe(v); });
     }
     return s;
@@ -5673,96 +5681,125 @@ try {
 /* ---- carrito-nuevo.js ---- */
 try {
 /* My Search · Carrito nuevo (carrito lateral y /comprar/), sin Wigy. Corre solo con window.msNuevo.
-   Meta en texto, transferencia con "lo elegís al pagar", renglones legibles, rótulo del kit, UNA sugerencia con razón,
-   carrito vacío con salida y botón "Ir a pagar". Lee el DOM del carrito del tema y los precios/stock de la ficha de cada
-   producto (data-variants). Agrega con window.msCarrito. No toca el checkout.
+   Renglones compactos, el kit agrupado en un bloque con su precio, barra con dos metas (envío gratis y 3 cuotas),
+   descuentos con nombre claro, total por transferencia y hasta dos sugerencias que no repiten lo que ya está.
+   Lee el DOM del carrito del tema y los precios/stock de la ficha de cada producto (data-variants). Agrega con
+   window.msCarrito. No toca el checkout.
    Falla abierta: todo lo que se oculta depende de html.msn-on, que se pone al terminar de dibujar; si algo tira excepción
-   se borra lo dibujado, se saca la clase y el carrito queda como hoy. */
+   se borra lo dibujado, se saca la clase y el carrito queda como el del tema. */
 !function () {
   if (!window.msNuevo) return;
   var d = document, de = d.documentElement;
 
   var CFG = {
-    envio: 95000, cuotas: 145000, transf: 0.10,
+    envio: 95000, cuotas: 145000, transf: 0.10, kitNombre: 'Kit Navidad',
     ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089 },
     slugs: { L: 'localizador-mysearch', T: 'tarjeta-localizadora-mysearch-1pxep', K: 'key-tag', F: 'funda-imantada-para-localizador-mysearch-1rekf',
       C: 'cargador-inalambrico-mysearch-83pei', P: 'collar-perro', G: 'collar-gato' },
-    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato' },
+    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', KT: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato' },
     razones: {
-      F: ['Para el auto', 'Se pega al metal y el localizador no se mueve.'],
-      K: ['Para tus llaves', 'Un Key Tag para colgarlo.'],
-      P: ['Para tu perro', 'Collar con lugar para el localizador.'],
-      G: ['Para tu gato', 'Collar con lugar para el localizador.'],
-      C: ['Para tu tarjeta', 'Para cargarla sin cables.'],
-      T: ['Para tu billetera', 'La tarjeta entra en cualquier billetera.'],
-      L: ['Para usar tus accesorios', 'Los accesorios se usan con un localizador.']
+      F: 'Para el auto: se pega al metal.',
+      K: 'Para colgarlo en tus llaves.',
+      P: 'Collar con lugar para el localizador.',
+      G: 'Collar con lugar para el localizador.',
+      C: 'Para cargar la tarjeta sin cables.',
+      T: 'Entra en cualquier billetera.',
+      L: 'Los accesorios se usan con un localizador.'
     },
     colores: { negro: '#111114', azul: '#1d4a9c', rosa: '#f2a7c3', rojo: '#d62d36', blanco: '#ffffff', gris: '#9aa0a8', verde: '#2e8b57', celeste: '#8ec9ee', amarillo: '#f2c94c', violeta: '#7a4fb5', marron: '#7a5230', naranja: '#ef8a2a' },
     porUso: { auto: 'F', llaves: 'K', 'mascota-perro': 'P', 'mascota-gato': 'G', billetera: 'T' },
     preferida: { K: 'Negro' },
     vaciosVer: [['Ver el localizador', '/productos/localizador-mysearch/'], ['Ver la tarjeta', '/productos/tarjeta-localizadora-mysearch-1pxep/']]
   };
-  var AZ = '#13294b';
+  var PORTA = ['K', 'F', 'P', 'G'];
 
+  var P = 'html.msn-on .msn-c ';
   var css = ':root{--ms-azul:#13294b;--ms-azul-hondo:#0c1c36;--ms-azul-70:#5a6880;--ms-azul-45:#8d97a8;--ms-linea:rgba(19,41,75,.09);--ms-linea-2:rgba(19,41,75,.16);--ms-fondo:#f7f5ef;--ms-hueso:#efece3;--ms-lima:#d6f367;--ms-rojo:#E3262F;--ms-ok:#1f8a4c;--ms-s1:0 1px 2px rgba(19,41,75,.05),0 6px 16px -6px rgba(19,41,75,.10);--ms-s-btn:inset 0 1px 0 rgba(255,255,255,.10),0 8px 20px -8px rgba(19,41,75,.55);--ms-ease:cubic-bezier(.2,.7,.2,1)}' +
     'html.msn-on .ms-meta,html.msn-on .ms-transf,html.msn-on .js-payment-discount-price-cart-container,html.msn-on .js-ship-free-rest,html.msn-on .mscx,html.msn-on .js-empty-ajax-cart .alert,.msn-h{display:none!important}' +
-    '.msn-meta,.msn-transf,.msn-sug,.msn-kit,.msn-vacio{box-sizing:border-box;max-width:100%;font-family:Inter,sans-serif;color:var(--ms-azul);overflow-wrap:anywhere}' +
-    /* meta de envío */
-    '.msn-meta{background:#fff;border:1px solid var(--ms-linea);border-radius:14px;padding:12px 14px;margin:12px 16px;box-shadow:var(--ms-s1)}' +
-    '.msn-meta .m1{display:flex;align-items:center;gap:6px;margin:0 0 8px;font:500 13.5px/1.35 Inter,sans-serif}.msn-meta b{font-weight:700}' +
-    '.msn-meta .m1 svg{flex:none;width:16px;height:16px;color:var(--ms-ok)}' +
-    '.msn-meta .bar{height:6px;border-radius:3px;background:var(--ms-hueso);overflow:hidden}' +
-    '.msn-meta .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ms-azul);transition:width .4s var(--ms-ease),background-color .2s}' +
-    '.msn-meta.ok .bar i{background:var(--ms-ok)}' +
-    /* encabezado */
+    '.msn-meta,.msn-transf,.msn-tnota,.msn-sugs,.msn-kitbox,.msn-vacio,.msn-desc{box-sizing:border-box;max-width:100%;font-family:Inter,sans-serif;color:var(--ms-azul);overflow-wrap:anywhere}' +
+    /* metas */
+    '.msn-meta{background:#fff;border:1px solid var(--ms-linea);border-radius:14px;padding:12px 14px 10px;margin:12px 0;box-shadow:var(--ms-s1)}' +
+    '#modal-cart .msn-meta{margin:12px 16px}' +
+    '.msn-meta .m1{display:flex;align-items:flex-start;gap:6px;margin:0 0 10px;font:500 13.5px/1.35 Inter,sans-serif}.msn-meta b{font-weight:700}' +
+    '.msn-meta .m1 svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--ms-ok)}' +
+    '.msn-meta .bar{display:flex;gap:3px}.msn-meta .bar i{display:block;height:6px;border-radius:3px;background:var(--ms-hueso);overflow:hidden}' +
+    '.msn-meta .bar u{display:block;height:100%;width:0;border-radius:3px;background:var(--ms-azul);transition:width .4s var(--ms-ease),background-color .2s}' +
+    '.msn-meta .bar i.ok u{background:var(--ms-ok)}' +
+    '.msn-meta .hitos{display:flex;gap:3px;margin-top:5px;font:500 11.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45)}.msn-meta .hitos span{text-align:right;white-space:nowrap}.msn-meta .hitos span.ok{color:var(--ms-ok);font-weight:600}' +
+    /* encabezado del lateral */
     'html.msn-on #modal-cart .modal-header{display:flex;align-items:center;min-height:56px;padding:0 8px 0 16px;background:var(--ms-fondo);border-bottom:1px solid var(--ms-linea)}' +
     'html.msn-on #modal-cart .modal-header>.row{flex:1;flex-wrap:nowrap;align-items:center;margin:0}' +
     'html.msn-on #modal-cart .modal-header .col-2{flex:none;max-width:none;width:auto;padding:0}' +
     'html.msn-on #modal-cart .modal-header a.js-modal-close{display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--ms-azul)}' +
     'html.msn-on #modal-cart .modal-header a.js-modal-close svg{width:20px;height:20px}' +
     '.msn-hd{font:700 18px/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.01em;color:var(--ms-azul)}.msn-hd span{font:500 16px/1 Inter,sans-serif;color:var(--ms-azul-70);margin-left:4px}' +
-    '@media(min-width:768px){html.msn-on #modal-cart.modal-right{width:400px;max-width:100vw;box-shadow:-16px 0 48px -12px rgba(19,41,75,.25)}}' +
-    /* productos */
-    'html.msn-on #modal-cart .js-cart-item{padding:12px 0;border-bottom:1px solid var(--ms-linea)}' +
-    'html.msn-on #modal-cart .cart-item-image{width:64px;height:64px;box-sizing:border-box;padding:4px;border-radius:10px;background:#faf8f4;object-fit:contain}' +
-    'html.msn-on #modal-cart .cart-item-name,html.msn-on #modal-cart .cart-item-name a{font:700 14.5px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul);text-decoration:none}' +
-    '.msn-nom{display:block;font:700 14.5px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul);text-decoration:none}' +
-    'html.msn-on #modal-cart .js-cart-item .font-small{font:400 13px/1.3 Inter,sans-serif;color:var(--ms-azul-70)}' +
-    'html.msn-on #modal-cart .js-cart-item-subtotal{font:700 15px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ms-azul)}' +
-    'html.msn-on #modal-cart .js-cart-quantity-input{box-sizing:border-box;width:44px;height:32px;padding:0;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff;text-align:center;font:600 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ms-azul)}' +
-    'html.msn-on #modal-cart button.item-plus,html.msn-on #modal-cart button.item-minus,html.msn-on #modal-cart .js-cart-quantity-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff;color:var(--ms-azul)}' +
-    'html.msn-on #modal-cart .js-cart-quantity-btn svg{width:14px;height:14px}' +
-    'html.msn-on #modal-cart .cart-item-delete{font:500 12.5px/1 Inter,sans-serif;color:var(--ms-azul-45)}' +
+    '@media(min-width:768px){html.msn-on #modal-cart.modal-right{width:420px;max-width:100vw;box-shadow:-16px 0 48px -12px rgba(19,41,75,.25)}}' +
+    /* renglones */
+    P + '.js-ajax-cart-list{display:flex!important;flex-direction:column}' +
+    P + '.js-cart-item{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start;gap:12px;margin:0!important;padding:14px 0!important;border:0!important;border-bottom:1px solid var(--ms-linea)!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}' +
+    P + '.js-cart-item>.cart-item-image-col{flex:none!important;width:64px!important;max-width:64px!important;height:auto!important;min-height:0!important;align-self:flex-start;padding:0!important;margin:0!important}' +
+    P + '.cart-item-image{display:block;width:64px!important;height:64px!important;max-width:none;box-sizing:border-box;padding:4px;border-radius:10px;background:#fff;border:1px solid var(--ms-linea);object-fit:contain}' +
+    P + '.js-cart-item>.col{flex:1 1 auto!important;min-width:0;max-width:none!important;padding:0!important}' +
+    P + '.js-cart-item>.col>.row{display:flex;flex-wrap:nowrap!important;align-items:flex-start;gap:10px;margin:0!important}' +
+    P + '.js-cart-item>.col>.row>.col{padding:0!important;min-width:0}' +
+    P + '.js-cart-item>.col>.row>.col-auto{flex:none;padding:0!important;display:flex;flex-direction:column;align-items:flex-end;gap:4px}' +
+    P + '[data-store=cart-item-labels]{padding:0 0 4px!important;margin:0!important}' +
+    P + '.js-cart-item-promotion-label{display:inline-flex!important;height:20px;margin:0!important;padding:0 7px!important;border:0!important;border-radius:4px!important;background:var(--ms-lima)!important;color:var(--ms-azul)!important;font:700 10.5px/20px Inter,sans-serif!important;letter-spacing:.04em;text-transform:uppercase}' +
+    P + '[data-component="line-item.name"]{margin:0!important;font-size:inherit!important}' +
+    '.msn-nom{display:block;font:700 14.5px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul)!important;text-decoration:none!important}' +
+    '.msn-var{display:block;margin-top:2px;font:400 12.5px/1.3 Inter,sans-serif;color:var(--ms-azul-70)}' +
+    '.msn-pz{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:6px;font-family:Inter,sans-serif}.msn-pz b{font:700 15px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ms-azul)}' +
+    '.msn-pz s{font:400 12.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45)}' +
+    P + '.cart-item-quantity{margin:0!important}' +
+    P + '.form-quantity{display:inline-flex!important;align-items:center;width:auto!important;height:34px;margin:0!important;padding:0!important;border:1.5px solid var(--ms-linea-2)!important;border-radius:10px!important;background:#fff!important;overflow:hidden}' +
+    P + '.form-quantity>.row{display:flex!important;flex-wrap:nowrap!important;align-items:center;width:auto!important;height:100%;margin:0!important}' +
+    P + '.js-cart-quantity-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:32px!important;height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ms-azul)}' +
+    P + '.js-cart-quantity-btn svg{width:13px;height:13px}' +
+    P + '.js-cart-quantity-container{flex:none!important;width:28px!important;max-width:28px!important;padding:0!important}' +
+    P + '.js-cart-quantity-input{box-sizing:border-box;width:28px!important;height:32px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center;font:600 14px/1 Inter,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--ms-azul)!important;-moz-appearance:textfield}' +
+    P + '.js-cart-quantity-input::-webkit-inner-spin-button,' + P + '.js-cart-quantity-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}' +
+    P + '[data-component="line-item.remove"]{align-self:flex-end;margin:0!important;padding:4px 2px!important;border:0;background:none;font:500 12.5px/1.2 Inter,sans-serif!important;color:var(--ms-azul-45)!important;text-decoration:underline;text-underline-offset:3px}' +
     '@keyframes msn-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}' +
     '.msn-new{animation:msn-in .2s var(--ms-ease)}' +
     '@keyframes msn-lima{from{background-color:var(--ms-lima)}to{background-color:transparent}}' +
     '.msn-blink{animation:msn-lima .3s ease-out;border-radius:4px}' +
-    '@media(prefers-reduced-motion:reduce){.msn-new,.msn-blink,.msn-meta .bar i{animation:none;transition:none}}' +
-    '.msn-kit{display:inline-block;margin:6px 0;padding:0 7px;height:20px;line-height:20px;border-radius:4px;background:var(--ms-rojo);color:#fff;font:700 10.5px/20px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}' +
-    /* sugerencia */
-    '.msn-sug{margin:16px 0 12px}' +
-    '.msn-sug .s-l{margin:0 0 8px;font:600 13px/1.3 Inter,sans-serif;color:var(--ms-azul-70)}' +
-    '.msn-sug .s-f{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:10px 14px 10px 10px;background:#fff;border:1px solid var(--ms-linea);border-radius:14px;box-shadow:var(--ms-s1)}' +
-    '.msn-sug img{flex:none;width:48px;height:48px;padding:4px;box-sizing:border-box;border-radius:10px;object-fit:contain;background:#faf8f4}' +
-    '.msn-sug .s-t{flex:1 1 auto;min-width:0}.msn-sug .s-t b{display:block;font:700 15px/1.25 "Plus Jakarta Sans",Inter,sans-serif}' +
+    '@media(prefers-reduced-motion:reduce){.msn-new,.msn-blink,.msn-meta .bar u{animation:none;transition:none}}' +
+    /* bloque del kit */
+    '.msn-kitbox{order:-40;display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--ms-linea-2);border-bottom:0;border-radius:14px 14px 0 0}' +
+    '.msn-kitbox .kc{flex:none;height:22px;padding:0 8px;border-radius:4px;background:var(--ms-rojo);color:#fff;font:700 11px/22px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}' +
+    '.msn-kitbox .kt{flex:1 1 auto;min-width:0;font:500 12.5px/1.35 Inter,sans-serif;color:var(--ms-azul-70)}' +
+    '.msn-kitbox .kp{flex:none;text-align:right}.msn-kitbox .kp b{display:block;font:800 16px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}.msn-kitbox .kp s{font:400 12px/1.2 Inter,sans-serif;color:var(--ms-azul-45)}' +
+    P + '.js-cart-item.msn-enkit{order:-30;padding:10px 14px!important;background:#fff!important;border:1px solid var(--ms-linea-2)!important;border-top-color:var(--ms-linea)!important;border-bottom:0!important}' +
+    P + '.js-cart-item.msn-enkit-fin{border-bottom:1px solid var(--ms-linea-2)!important;border-radius:0 0 14px 14px!important;margin-bottom:8px!important}' +
+    P + '.msn-enkit>.cart-item-image-col{width:48px!important;max-width:48px!important}' + P + '.msn-enkit .cart-item-image{width:48px!important;height:48px!important}' +
+    P + '.msn-enkit [data-store=cart-item-labels]{display:none!important}' + P + '.msn-kitprecio .msn-pz{display:none}' +
+    /* sugerencias */
+    '.msn-sugs{margin:16px 0 8px}#modal-cart .msn-sugs{margin:16px 15px 8px}' +
+    '.msn-sugs .s-l{margin:0 0 8px;font:700 14px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul)}' +
+    '.msn-sug{display:flex;align-items:center;gap:10px;min-width:0;margin:0 0 8px;padding:10px 12px 10px 10px;background:#fff;border:1px solid var(--ms-linea);border-radius:14px;box-shadow:var(--ms-s1)}' +
+    '.msn-sug img{flex:none;width:52px;height:52px;padding:4px;box-sizing:border-box;border-radius:10px;object-fit:contain;background:#faf8f4}' +
+    '.msn-sug .s-t{flex:1 1 auto;min-width:0}.msn-sug .s-t b{display:block;font:700 14.5px/1.25 "Plus Jakarta Sans",Inter,sans-serif}' +
     '.msn-sug .s-t span.h{display:block;margin-top:2px;font:400 12.5px/1.35 Inter,sans-serif;color:var(--ms-azul-70)}' +
-    '.msn-sug .s-p{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.msn-sug .s-p em{font:700 15px/1 "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}' +
-    '.msn-sug .sw{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px}.msn-sug .sw small{font:500 13px/1 Inter,sans-serif;color:var(--ms-azul)}' +
-    '.msn-sug .sw button{flex:none;width:28px;height:28px;padding:0;border:1px solid var(--ms-linea-2);border-radius:50%;cursor:pointer;transition:box-shadow .16s var(--ms-ease)}' +
-    '.msn-sug .sw button[aria-checked=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ms-azul)}' +
-    '.msn-sug select{appearance:none;-webkit-appearance:none;max-width:100%;height:40px;margin-top:8px;padding:0 36px 0 12px;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2313294b%27 stroke-width=%271.75%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:var(--ms-azul);font:500 14px/1 Inter,sans-serif}' +
-    '.msn-sug button.sum{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff;color:var(--ms-azul);font:700 14.5px/1 "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .16s var(--ms-ease),background-color .16s var(--ms-ease)}' +
-    '@media(hover:hover){.msn-sug button.sum:hover{border-color:var(--ms-azul)}}.msn-sug button.sum:active{background:#f1f4f9;transform:scale(.98)}' +
-    '.msn-sug button.sum[disabled]{background:var(--ms-azul);border-color:var(--ms-azul);color:#fff;cursor:progress}' +
+    '.msn-sug .s-p{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.msn-sug .s-p em{font:700 14.5px/1 "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}.msn-sug .s-p em.gr{color:var(--ms-ok)}' +
+    '.msn-sug .sw{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.msn-sug .sw small{font:500 12.5px/1 Inter,sans-serif;color:var(--ms-azul)}' +
+    '.msn-sug .sw button{flex:none;width:24px;height:24px;padding:0;border:1px solid var(--ms-linea-2);border-radius:50%;cursor:pointer;transition:box-shadow .16s var(--ms-ease)}' +
+    '.msn-sug .sw button[aria-checked=true]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ms-azul)}' +
+    '.msn-sug select{appearance:none;-webkit-appearance:none;max-width:100%;height:36px;margin-top:6px;padding:0 32px 0 10px;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2313294b%27 stroke-width=%271.75%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:var(--ms-azul);font:500 13.5px/1 Inter,sans-serif}' +
+    '.msn-sug button.sum{flex:none;min-height:40px;padding:0 14px;border:1.5px solid var(--ms-azul);border-radius:10px;background:#fff;color:var(--ms-azul);font:700 14px/1 "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .16s var(--ms-ease),color .16s var(--ms-ease)}' +
+    '@media(hover:hover){.msn-sug button.sum:hover{background:var(--ms-azul);color:#fff}}.msn-sug button.sum:active{transform:scale(.98)}' +
+    '.msn-sug button.sum[disabled]{background:var(--ms-azul);color:#fff;cursor:progress}' +
     '.msn-sug button:focus-visible{outline:2px solid var(--ms-azul);outline-offset:2px}' +
-    /* totales y botones del lateral */
+    /* totales */
     'html.msn-on #modal-cart .cart-totals-container{padding:0 15px}html.msn-on #modal-cart .cart-totals-container .cart-totals-container{padding:0}' +
-    'html.msn-on #modal-cart .cart-subtotal,html.msn-on #modal-cart .cart-shipping-costs-container{font:400 14px/1.4 Inter,sans-serif!important;color:var(--ms-azul-70)}' +
-    'html.msn-on #modal-cart .cart-subtotal-price,html.msn-on #modal-cart .cart-shipping-costs-price{font-variant-numeric:tabular-nums;color:var(--ms-azul);opacity:1}' +
-    'html.msn-on #modal-cart .cart-total{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 4px!important}' +
-    'html.msn-on #modal-cart .cart-total-label{font:700 17px/1.2 "Plus Jakarta Sans",Inter,sans-serif!important;color:var(--ms-azul)}' +
-    'html.msn-on #modal-cart .cart-total-price{font:800 22px/1.1 "Plus Jakarta Sans",Inter,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ms-azul);width:auto;flex:none;padding:0 2px}' +
-    '.msn-transf{margin:0 0 4px;font:500 13px/1.35 Inter,sans-serif;text-align:right;color:var(--ms-azul-70)}.msn-transf b{font-weight:700;color:var(--ms-azul)}' +
+    P + '.cart-subtotal,' + P + '.cart-shipping-costs-container{font:400 14px/1.4 Inter,sans-serif!important;color:var(--ms-azul-70)}' +
+    P + '.cart-subtotal-price,' + P + '.cart-shipping-costs-price{font:500 14px/1.4 Inter,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--ms-azul);opacity:1!important}' +
+    '.msn-desc div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font:500 14px/1.4 Inter,sans-serif;color:var(--ms-ok)}.msn-desc div span:last-child{flex:none;font-variant-numeric:tabular-nums}' +
+    P + '.cart-total{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 8px!important;padding-top:12px;border-top:1px solid var(--ms-linea)}' +
+    P + '.cart-total-label{font:700 17px/1.2 "Plus Jakarta Sans",Inter,sans-serif!important;color:var(--ms-azul)}' +
+    P + '.cart-total-price{font:800 22px/1.1 "Plus Jakarta Sans",Inter,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ms-azul);width:auto;flex:none;padding:0 2px}' +
+    '.msn-transf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px;padding:10px 12px;border-radius:10px;background:rgba(31,138,76,.08);font:600 14px/1.3 Inter,sans-serif;color:var(--ms-azul)}' +
+    '.msn-transf b{flex:none;font:800 19px/1.1 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ms-ok)}' +
+    '.msn-tnota{margin:0 0 12px;font:400 12.5px/1.35 Inter,sans-serif;color:var(--ms-azul-70)}' +
     'html.msn-on #modal-cart .js-ajax-cart-submit{margin-left:0;margin-right:0}' +
     'html.msn-on #modal-cart .js-ajax-cart-submit .btn-primary{box-sizing:border-box;height:56px;border:0;border-radius:10px;background:var(--ms-azul);color:#fff;font:700 17px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.01em;box-shadow:var(--ms-s-btn);transition:background-color .16s var(--ms-ease),transform .16s var(--ms-ease)}' +
     '@media(hover:hover){html.msn-on #modal-cart .js-ajax-cart-submit .btn-primary:hover{background:var(--ms-azul-hondo)}}html.msn-on #modal-cart .js-ajax-cart-submit .btn-primary:active{transform:scale(.98)}' +
@@ -5773,7 +5810,7 @@ try {
     '.msn-vacio p{margin:0 0 8px;font:700 17px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul)}' +
     '.msn-vacio a{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1 Inter,sans-serif;color:var(--ms-azul);text-decoration:none}' +
     '@media(hover:hover){.msn-vacio a:hover{text-decoration:underline;text-underline-offset:4px}}' +
-    '@media(max-width:340px){.msn-sug .s-f{flex-wrap:wrap}.msn-sug .s-p{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}';
+    '@media(max-width:340px){.msn-sug{flex-wrap:wrap}.msn-sug .s-p{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}';
   var st = d.createElement('style'); st.textContent = css; (d.head || de).appendChild(st);
 
   function num(t) {
@@ -5781,9 +5818,11 @@ try {
     return m ? +m[1].replace(/\./g, '') + (m[3] ? +('0.' + m[3]) : 0) : 0;
   }
   function plata(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+  function sinCeros(t) { return String(t || '').trim().replace(/,00$/, ''); }
   function visible(el) { return !!(el && el.getClientRects().length); }
   function uso() { try { return localStorage.getItem('msuso') || ''; } catch (e) { return ''; } }
   function cel(v) { return v === 'iOS' ? 'iPhone' : v; }
+  function poner(el, h) { if (el.innerHTML !== h) el.innerHTML = h; }
   var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var BOLSA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -5804,14 +5843,16 @@ try {
     });
   }
   function estado(ls) {
-    var S = { L: 0, T: 0, P3: 0, KT: 0, K: 0, F: 0, C: 0, P: 0, G: 0, v: { iOS: 0, Android: 0, '': 0 }, ult: '' };
+    var S = { L: 0, T: 0, P3: 0, KT: 0, K: 0, F: 0, C: 0, P: 0, G: 0, otros: 0, v: { iOS: 0, Android: 0, '': 0 }, ult: '' };
     ls.forEach(function (l) {
-      if (!l.k) return;
+      if (!l.k) { S.otros += l.q; return; }
       S[l.k] += l.q;
       if (l.k === 'L') { S.v[l.v] += l.q; S.ult = l.v; }
     });
     S.kit = S.L >= 3 && S.KT >= 1 && S.K >= 2;
+    S.kitJusto = S.kit && S.L === 3 && S.KT === 1 && S.K === 2 && !S.otros && !(S.T + S.P3 + S.F + S.C + S.P + S.G);
     S.tarjeta = S.T + S.P3 + S.KT > 0;
+    S.porta = S.K + S.F + S.P + S.G;
     return S;
   }
 
@@ -5828,41 +5869,48 @@ try {
   function disponibles(vs) { return vs.filter(function (v) { return v.available; }); }
   function precio(v) { return (v.price_number_raw || 0) / 100; }
 
-  /* Qué sugerir: lista ordenada de candidatos; se ofrece el primero con stock */
+  /* Qué sugerir: candidatos en orden; se muestran los dos primeros con stock. Nunca algo que ya está, salvo un
+     accesorio más cuando hay localizadores sin accesorio. */
   function candidatos(S, u) {
-    var c = [], acc = CFG.porUso[u];
-    // El Key Tag se ofrece siempre (con el kit o si ya tiene uno): el cliente decide si quiere más.
-    function acce(k) { if (k && (k === 'K' || !S[k]) && !(k === 'T' && S.tarjeta)) c.push({ t: 'acc', k: k }); }
+    var c = [];
+    function acce(k) {
+      if (!k || !CFG.slugs[k] || c.some(function (x) { return x.k === k; })) return;
+      if (k === 'T' && S.tarjeta) return;
+      if (k === 'L' && S.L) return;
+      var otro = false;
+      if (PORTA.indexOf(k) >= 0) {
+        if (S[k]) { if (S.porta >= S.L) return; otro = true; }
+      } else if (S[k]) return;
+      c.push({ t: 'acc', k: k, otro: otro });
+    }
     if (S.L > 0 && S.L < 3 && !S.kit) {
       var v = S.v.iOS > S.v.Android ? 'iOS' : S.v.Android > S.v.iOS ? 'Android' : (S.ult || 'Android');
-      c.push({ t: 'x2', v: v, falta: 3 - S.L });
-      c.push({ t: 'x2', v: v === 'iOS' ? 'Android' : 'iOS', falta: 3 - S.L });
-      return c;
+      c.push({ t: 'x2', v: v, falta: 3 - S.L, k: 'L' });
+      c.push({ t: 'x2', v: v === 'iOS' ? 'Android' : 'iOS', falta: 3 - S.L, k: 'L' });
     }
-    if (S.L >= 3) {
-      if (u === 'billetera' && S.tarjeta) { if (!S.C) c.push({ t: 'acc', k: 'C' }); } else acce(acc);
-      acce('K'); acce('F'); if (S.tarjeta) acce('C'); acce('T');
-      return c;
-    }
-    if (S.tarjeta) { acce('C'); return c; }
-    if (S.K + S.F + S.C + S.P + S.G > 0) c.push({ t: 'acc', k: 'L' });
+    if (S.L > 0) {
+      acce(CFG.porUso[u]);
+      acce('K'); acce('F');
+      if (S.tarjeta) acce('C');
+      acce('T');
+    } else if (S.tarjeta) {
+      acce('C'); acce('L');
+    } else acce('L');
     return c;
   }
-  function resolver(c, S) {
-    var i = 0;
+  function resolver(c, n) {
+    var i = 0, out = [], x2 = false;
     function sig() {
       var x = c[i++];
-      if (!x) return Promise.resolve(null);
-      var k = x.t === 'x2' ? 'L' : x.k;
-      return ficha(k).then(function (vs) {
+      if (!x || out.length >= n) return Promise.resolve(out);
+      if (x.t === 'x2' && x2) return sig();
+      return ficha(x.k).then(function (vs) {
         var ok = disponibles(vs);
         if (x.t === 'x2') {
           var v = ok.filter(function (z) { return z.option0 === x.v; })[0];
-          if (!v || (v.stock != null && v.stock < x.falta)) return sig();
-          return { t: 'x2', v: v, falta: x.falta, total: precio(v) * 2 };
-        }
-        if (!ok.length) return sig();
-        return { t: 'acc', k: k, vs: ok };
+          if (v && (v.stock == null || v.stock >= x.falta)) { out.push({ t: 'x2', v: v, falta: x.falta, total: precio(v) * 2, unit: precio(v) }); x2 = true; }
+        } else if (ok.length) out.push({ t: 'acc', k: x.k, vs: ok, otro: x.otro });
+        return sig();
       });
     }
     return sig();
@@ -5876,61 +5924,116 @@ try {
     })[0];
   }
   function texto(b, t) { if (b.tagName === 'INPUT') { if (b.value !== t) b.value = t; } else if (b.textContent.trim() !== t) b.textContent = t; }
+  function cambiar(el, t) { if (!el) return; if (!el.hasAttribute('data-msn-orig')) el.setAttribute('data-msn-orig', el.value || el.textContent); texto(el, t); }
+  function despues(ref, cls, tag) {
+    var n = [].filter.call(ref.parentNode.children, function (x) { return x.classList.contains(cls); })[0];
+    if (n) return n;
+    n = d.createElement(tag || 'div'); n.className = cls; ref.parentNode.insertBefore(n, ref.nextSibling);
+    return n;
+  }
+
+  function renglon(l, S, enKit) {
+    var el = l.el;
+    var a = [].filter.call(el.querySelectorAll('[data-component="line-item.name"] a'), function (x) { return !x.classList.contains('msn-nom'); })[0];
+    var sv = el.querySelector('[data-component="name.short-variant-name"]');
+    var nom = l.k && CFG.nombres[l.k];
+    if (a && nom) {
+      var n = el.querySelector('.msn-nom');
+      if (!n) { n = a.cloneNode(false); n.className = 'msn-nom'; a.parentNode.insertBefore(n, a); }
+      if (n.textContent !== nom) n.textContent = nom;
+      a.classList.add('msn-h');
+      var vt = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : sv ? sv.textContent.trim().replace(/^\(|\)$/g, '') : '';
+      if (l.k === 'KT') vt = '';
+      if (sv) sv.classList.add('msn-h');
+      var vv = el.querySelector('.msn-var');
+      if (vt) { if (!vv) { vv = d.createElement('small'); vv.className = 'msn-var'; n.parentNode.insertBefore(vv, n.nextSibling); } if (vv.textContent !== vt) vv.textContent = vt; } else if (vv) vv.remove();
+    }
+    var sub = el.querySelector('.js-cart-item-subtotal');
+    if (sub) {
+      var caja = sub.parentNode, cmp = el.querySelector('.js-cart-item-subtotal-compare-price'), cc = cmp && cmp.parentNode;
+      caja.classList.add('msn-h');
+      var hayCmp = cmp && cmp.textContent.trim() && !(cc && cc.style.display === 'none') && num(cmp.textContent) > num(sub.textContent);
+      poner(despues(caja, 'msn-pz'), '<b>' + esc(sinCeros(sub.textContent)) + '</b>' + (hayCmp ? '<s>' + esc(sinCeros(cmp.textContent)) + '</s>' : ''));
+    }
+    cambiar(el.querySelector('[data-component="line-item.remove"]'), 'Quitar');
+    el.classList.toggle('msn-enkit', !!enKit);
+    el.classList.toggle('msn-kitprecio', !!(enKit && S.kitJusto));
+    el.classList.remove('msn-enkit-fin');
+    if (!enKit) el.style.order = '';
+  }
+
+  function kit(ctx, ls, S, prod) {
+    var lista = ctx.querySelector('.js-ajax-cart-list');
+    var box = ctx.querySelector('.msn-kitbox');
+    var del = ls.filter(function (l) { return S.kit && (l.k === 'L' || l.k === 'KT' || l.k === 'K'); });
+    ls.forEach(function (l) { renglon(l, S, del.indexOf(l) >= 0); });
+    if (!del.length || !lista) { if (box) box.remove(); return; }
+    var orden = { L: 0, KT: 1, K: 2 };
+    del.sort(function (x, y) { return orden[x.k] - orden[y.k]; });
+    del.forEach(function (l, i) { l.el.style.order = String(-30 + i); });
+    del[del.length - 1].el.classList.add('msn-enkit-fin');
+    if (!box || box.parentNode !== lista) { if (box) box.remove(); box = d.createElement('div'); box.className = 'msn-kitbox'; lista.insertBefore(box, lista.firstChild); }
+    var sub = num((ctx.querySelector('.js-cart-subtotal') || {}).textContent);
+    var pr = S.kitJusto ? '<div class="kp"><b>' + plata(prod) + '</b>' + (sub > prod ? '<s>' + plata(sub) + '</s>' : '') + '</div>' : '';
+    poner(box, '<span class="kc">' + esc(CFG.kitNombre) + '</span><span class="kt">3 localizadores, 1 tarjeta y 2 Key Tag</span>' + pr);
+  }
+
+  function metas(ctx, prod) {
+    var lista = ctx.querySelector('.js-ajax-cart-list');
+    var meta = ctx.querySelector('.msn-meta');
+    var E = CFG.envio, Q = CFG.cuotas;
+    if (!meta) {
+      meta = d.createElement('div'); meta.className = 'msn-meta';
+      meta.innerHTML = '<p class="m1"></p><div class="bar"><i style="flex:' + E + '"><u></u></i><i style="flex:' + (Q - E) + '"><u></u></i></div>' +
+        '<div class="hitos"><span style="flex:' + E + '">Envío gratis</span><span style="flex:' + (Q - E) + '">3 cuotas sin interés</span></div>';
+      if (lista && lista.parentNode) lista.parentNode.insertBefore(meta, lista); else ctx.insertBefore(meta, ctx.firstChild);
+    }
+    var l1 = prod < E ? 'Te faltan <b>' + plata(E - prod) + '</b> para el <b>envío gratis</b>'
+      : prod < Q ? TICK + '<span>Envío gratis. Con <b>' + plata(Q - prod) + '</b> más, <b>3 cuotas sin interés</b></span>'
+        : TICK + '<span>Tenés <b>envío gratis</b> y <b>3 cuotas sin interés</b></span>';
+    poner(meta.querySelector('.m1'), l1);
+    var seg = meta.querySelectorAll('.bar i'), hit = meta.querySelectorAll('.hitos span');
+    var f1 = Math.max(0, Math.min(1, prod / E)), f2 = Math.max(0, Math.min(1, (prod - E) / (Q - E)));
+    seg[0].firstChild.style.width = (f1 * 100).toFixed(1) + '%'; seg[1].firstChild.style.width = (f2 * 100).toFixed(1) + '%';
+    seg[0].classList.toggle('ok', f1 >= 1); seg[1].classList.toggle('ok', f2 >= 1);
+    hit[0].classList.toggle('ok', f1 >= 1); hit[1].classList.toggle('ok', f2 >= 1);
+  }
+
+  function totales(ctx, S, tot, prod, envio) {
+    [ctx.querySelector('.js-cart-subtotal'), tot].forEach(function (x) { if (x && /,00\s*$/.test(x.textContent)) x.textContent = sinCeros(x.textContent); });
+    var w = ctx.querySelector('.promotions-wrapper');
+    if (w) {
+      var filas = [].map.call(w.querySelectorAll('.js-total-promotions-detail-row'), function (r) {
+        var t = ((r.querySelector('.cart-promotion-detail') || {}).textContent || '').trim().replace(/\s*:\s*$/, '');
+        var m = ((r.querySelector('.cart-promotion-number') || {}).textContent || '').trim();
+        if (/3\s*[x×]\s*2/i.test(t)) t = '3x2 en localizadores';
+        else if (/^descuento\s*\$/i.test(t)) t = S.kit ? 'Descuento del kit' : 'Descuento';
+        return '<div><span>' + esc(t) + '</span><span>' + esc(sinCeros(m).replace(/^-/, '−')) + '</span></div>';
+      }).join('');
+      w.classList.add('msn-h');
+      poner(despues(w, 'msn-desc'), filas);
+    }
+    var fila = tot.closest('.cart-total') || tot.parentNode;
+    cambiar(ctx.querySelector('.cart-total-label'), 'Total');
+    var tr = despues(fila, 'msn-transf');
+    poner(tr, '<span>Con transferencia</span><b>' + plata(prod * (1 - CFG.transf) + envio) + '</b>');
+    poner(despues(tr, 'msn-tnota', 'p'), 'Pagás 10% menos. Lo elegís en el próximo paso.');
+  }
 
   function pintarLlena(ctx, ls, S) {
     var tot = ctx.querySelector('.js-cart-total');
-    var fila = tot.closest('.cart-total') || tot.parentNode;
-    var caja = fila.parentNode;
     var total = num(tot.textContent);
     var envio = typeof window.msEnvioCarrito === 'function' ? window.msEnvioCarrito(tot) : 0;
     var prod = total - envio;
-
-    var lista = ctx.querySelector('.js-ajax-cart-list');
-    var meta = ctx.querySelector('.msn-meta');
-    if (!meta) {
-      meta = d.createElement('div'); meta.className = 'msn-meta'; meta.innerHTML = '<p class="m1"></p><div class="bar"><i></i></div>';
-      if (lista && lista.parentNode) lista.parentNode.insertBefore(meta, lista); else caja.insertBefore(meta, fila);
-    }
-    var ok = prod >= CFG.envio;
-    var l1 = ok ? TICK + '<span>Tenés <b>envío gratis</b></span>' : 'Te faltan <b>' + plata(CFG.envio - prod) + '</b> para el envío gratis';
-    var m1 = meta.firstChild;
-    if (m1.innerHTML !== l1) m1.innerHTML = l1;
-    meta.firstChild.nextSibling.firstChild.style.width = Math.max(0, Math.min(100, prod / CFG.envio * 100)).toFixed(1) + '%';
-    meta.classList.toggle('ok', ok);
-
-    var tr = caja.querySelector('.msn-transf');
-    if (!tr) { tr = d.createElement('div'); tr.className = 'msn-transf'; fila.parentNode.insertBefore(tr, fila.nextSibling); }
-    var ht = 'Con transferencia: <b>' + plata(prod * (1 - CFG.transf) + envio) + '</b> (lo elegís al pagar)';
-    if (tr.innerHTML !== ht) tr.innerHTML = ht;
-
-    ls.forEach(function (l) {
-      if (l.k !== 'L') return;
-      var a = [].filter.call(l.el.querySelectorAll('a'), function (x) { return x.textContent.trim() && !x.querySelector('img') && !x.classList.contains('msn-nom'); })[0];
-      var lab = CFG.nombres.L + (l.v ? ' · ' + cel(l.v) : '');
-      var n = l.el.querySelector('.msn-nom');
-      if (!n && a) { n = a.cloneNode(false); n.className = 'msn-nom'; a.parentNode.insertBefore(n, a); }
-      if (n) { n.textContent = lab; a.classList.add('msn-h'); }
-      [].forEach.call(l.el.querySelectorAll('*'), function (x) {
-        if (!x.children.length && /^\(?\s*(android|ios|iphone)\s*\)?$/i.test(x.textContent.trim()) && !x.classList.contains('msn-nom')) x.classList.add('msn-h');
-      });
-    });
-
-    sacar(ctx, '.msn-kit');
-    if (S.kit) {
-      var p = ls.filter(function (l) { return l.k === 'L'; })[0].el;
-      var chip = d.createElement('div'); chip.className = 'msn-kit'; chip.textContent = 'Kit Navidad';
-      p.parentNode.insertBefore(chip, p);
-    }
-
-    var lt = ctx.querySelector('.cart-total-label');
-    if (lt) { if (!lt.hasAttribute('data-msn-orig')) lt.setAttribute('data-msn-orig', lt.textContent); if (lt.textContent !== 'Total') lt.textContent = 'Total'; }
+    metas(ctx, prod);
+    kit(ctx, ls, S, prod);
+    totales(ctx, S, tot, prod, envio);
     var seg = [].filter.call(ctx.querySelectorAll('a.js-modal-close.btn-link'), function (x) { return !x.classList.contains('msn-h'); })[0];
-    if (seg) { if (!seg.hasAttribute('data-msn-orig')) seg.setAttribute('data-msn-orig', seg.textContent); if (seg.textContent.trim() !== 'Seguir comprando') seg.textContent = 'Seguir comprando'; }
+    cambiar(seg, 'Seguir comprando');
     encabezado(ctx, ls.reduce(function (n, l) { return n + l.q; }, 0));
     animar(ctx, ls, total);
-
     var b = boton(ctx);
-    if (b) { if (!b.hasAttribute('data-msn-orig')) b.setAttribute('data-msn-orig', b.value || b.textContent); texto(b, 'Ir a pagar'); }
+    cambiar(b, 'Ir a pagar');
     return b;
   }
 
@@ -5939,8 +6042,7 @@ try {
     if (!h) return;
     var t = ctx.querySelector('.msn-hd');
     if (!t) { t = d.createElement('div'); t.className = 'col msn-hd'; h.parentNode.insertBefore(t, h); h.classList.add('msn-h'); }
-    var x = 'Tu carrito' + (n ? '<span>(' + n + ')</span>' : '');
-    if (t.innerHTML !== x) t.innerHTML = x;
+    poner(t, 'Tu carrito' + (n ? '<span>(' + n + ')</span>' : ''));
   }
   var vistos = null, ultimoTotal = null;
   function animar(ctx, ls, total) {
@@ -5952,47 +6054,61 @@ try {
     ultimoTotal = total;
   }
 
-  var ultimaSug = '';
+  function tarjeta(r) {
+    var el = d.createElement('div'), nom, ayuda, precioTxt = '', img = '', sel = '', gr = false;
+    el.className = 'msn-sug';
+    if (r.t === 'x2') {
+      nom = 'Sumá ' + r.falta + (r.falta > 1 ? ' localizadores ' : ' localizador ') + cel(r.v.option0);
+      ayuda = 'Llevá 3 y pagás 2: los 3 por ' + plata(r.total) + (r.total >= CFG.envio ? ' y envío gratis.' : '.');
+      if (r.falta === 1) { precioTxt = 'Gratis'; gr = true; } else precioTxt = '+' + plata(r.unit);
+      img = r.v.image_url;
+      el.setAttribute('data-post', JSON.stringify([['add_to_cart', CFG.ids.L], ['variation[0]', r.v.option0], ['quantity', r.falta]]));
+    } else {
+      var vs = r.vs, pref = CFG.preferida[r.k], v0 = vs.filter(function (z) { return z.option0 === pref; })[0] || vs[0];
+      nom = CFG.nombres[r.k];
+      ayuda = r.otro ? 'Para el localizador que te queda sin accesorio.' : CFG.razones[r.k];
+      precioTxt = plata(precio(v0)); img = v0.image_url;
+      var col = vs.every(function (z) { return z.option0 && !z.option1 && CFG.colores[String(z.option0).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')]; });
+      if (vs.length > 1 && col) {
+        sel = '<div class="sw" role="radiogroup" aria-label="Color">' + vs.map(function (z, i) {
+          return '<button type="button" role="radio" aria-checked="' + (z === v0) + '" aria-label="' + esc(z.option0) + '" data-i="' + i + '" style="background:' + CFG.colores[String(z.option0).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')] + '"></button>';
+        }).join('') + '<small>' + esc(v0.option0) + '</small></div>';
+        el.setAttribute('data-sel', String(vs.indexOf(v0)));
+      } else if (vs.length > 1) sel = '<select aria-label="Opción">' + vs.map(function (z, i) {
+        var t = (z.option0 ? cel(z.option0) : '') + (z.option1 ? ' / ' + z.option1 : '');
+        return '<option value="' + i + '"' + (z === v0 ? ' selected' : '') + '>' + esc(t) + '</option>';
+      }).join('') + '</select>';
+      el._vs = vs;
+      el.setAttribute('data-k', r.k);
+    }
+    if (img) img = '<img alt="" src="' + esc(String(img).replace(/^\/\//, 'https://')) + '">';
+    el.innerHTML = img + '<div class="s-t"><b>' + esc(nom) + '</b><span class="h">' + esc(ayuda) + '</span>' + sel +
+      '</div><div class="s-p"><em' + (gr ? ' class="gr"' : '') + '>' + precioTxt + '</em><button type="button" class="sum">Agregar</button></div>';
+    return el;
+  }
+
+  var pidiendo = {};
   function pintarSug(ctx, S, b) {
-    var u = uso(), c = candidatos(S, u), key = JSON.stringify(c) + '|' + S.L;
-    var hay = ctx.querySelector('.msn-sug');
+    var c = candidatos(S, uso()), key = JSON.stringify(c) + '|' + S.L;
+    var hay = ctx.querySelector('.msn-sugs');
+    var id = ctx.id || 'form';
     if (hay && hay.getAttribute('data-key') === key) return;
     if (!c.length || typeof window.msCarrito !== 'function') { if (hay) hay.remove(); return; }
-    ultimaSug = key;
-    resolver(c, S).then(function (r) {
-      if (ultimaSug !== key) return;
-      sacar(ctx, '.msn-sug');
-      if (!r) return;
-      var el = d.createElement('div'), rotulo, nom, ayuda, precioTxt = '', img = '', sel = '';
-      el.className = 'msn-sug'; el.setAttribute('data-key', key);
-      if (r.t === 'x2') {
-        var envioOk = r.total >= CFG.envio;
-        rotulo = 'Llevá 3 y pagás 2';
-        nom = 'Sumá ' + r.falta + (r.falta > 1 ? ' localizadores ' : ' localizador ') + cel(r.v.option0);
-        ayuda = 'Los 3 por ' + plata(r.total) + (envioOk ? ' · envío gratis' : '');
-        img = r.v.image_url;
-        el.setAttribute('data-post', JSON.stringify([['add_to_cart', CFG.ids.L], ['variation[0]', r.v.option0], ['quantity', r.falta]]));
-      } else {
-        var vs = r.vs, pref = CFG.preferida[r.k], v0 = vs.filter(function (z) { return z.option0 === pref; })[0] || vs[0];
-        rotulo = CFG.razones[r.k][0]; ayuda = CFG.razones[r.k][1]; nom = CFG.nombres[r.k]; precioTxt = plata(precio(v0)); img = v0.image_url;
-        var col = vs.every(function (z) { return z.option0 && !z.option1 && CFG.colores[String(z.option0).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')]; });
-        if (vs.length > 1 && col) {
-          sel = '<div class="sw" role="radiogroup" aria-label="Color">' + vs.map(function (z, i) {
-            return '<button type="button" role="radio" aria-checked="' + (z === v0) + '" aria-label="' + esc(z.option0) + '" data-i="' + i + '" style="background:' + CFG.colores[String(z.option0).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')] + '"></button>';
-          }).join('') + '<small>' + esc(v0.option0) + '</small></div>';
-          el.setAttribute('data-sel', String(vs.indexOf(v0)));
-        } else if (vs.length > 1) sel = '<select aria-label="Opción">' + vs.map(function (z, i) {
-          var t = (z.option0 ? cel(z.option0) : '') + (z.option1 ? ' / ' + z.option1 : '');
-          return '<option value="' + i + '"' + (z === v0 ? ' selected' : '') + '>' + esc(t) + '</option>';
-        }).join('') + '</select>';
-        el._vs = vs;
-      }
-      if (img) img = '<img alt="" src="' + esc(String(img).replace(/^\/\//, 'https://')) + '">';
-      el.innerHTML = '<p class="s-l">' + esc(rotulo) + '</p><div class="s-f">' + img + '<div class="s-t"><b>' + esc(nom) + '</b><span class="h">' + esc(ayuda) + '</span>' + sel +
-        '</div><div class="s-p">' + (precioTxt ? '<em>' + precioTxt + '</em>' : '') + '<button type="button" class="sum">' + (r.t === 'x2' ? 'Sumar' : 'Agregar') + '</button></div></div>';
-      if (r.t === 'acc') el.setAttribute('data-k', r.k);
-      var ancla = (b && b.parentNode) || null;
-      if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(el, ancla); else ctx.appendChild(el);
+    if (pidiendo[id] === key) return;
+    pidiendo[id] = key;
+    resolver(c, 2).then(function (rs) {
+      if (pidiendo[id] !== key) return;
+      pidiendo[id] = '';
+      sacar(ctx, '.msn-sugs');
+      if (!rs.length) return;
+      var w = d.createElement('div');
+      w.className = 'msn-sugs'; w.setAttribute('data-key', key);
+      w.innerHTML = '<p class="s-l">Sumale a tu pedido</p>';
+      rs.forEach(function (r) { w.appendChild(tarjeta(r)); });
+      var lista = ctx.querySelector('.js-ajax-cart-list');
+      if (lista && lista.parentNode) lista.parentNode.insertBefore(w, lista.nextSibling);
+      else if (b && b.parentNode && b.parentNode.parentNode) b.parentNode.parentNode.insertBefore(w, b.parentNode);
+      else ctx.appendChild(w);
     });
   }
 
@@ -6044,11 +6160,15 @@ try {
     return true;
   }
 
+  var PROPIOS = '.msn-meta,.msn-transf,.msn-tnota,.msn-sugs,.msn-kitbox,.msn-desc';
   function limpiar() {
-    [].forEach.call(d.querySelectorAll('.msn-meta,.msn-transf,.msn-sug,.msn-kit,.msn-vacio,.msn-nom,.msn-hd'), function (e) { e.remove(); });
+    [].forEach.call(d.querySelectorAll(PROPIOS + ',.msn-vacio,.msn-nom,.msn-var,.msn-pz,.msn-hd'), function (e) { e.remove(); });
     [].forEach.call(d.querySelectorAll('.msn-h'), function (e) { e.classList.remove('msn-h'); });
     [].forEach.call(d.querySelectorAll('[data-msn-orig]'), function (b) { texto(b, b.getAttribute('data-msn-orig')); b.removeAttribute('data-msn-orig'); });
-    [].forEach.call(d.querySelectorAll('.msn-new,.msn-blink'), function (e) { e.classList.remove('msn-new', 'msn-blink'); });
+    [].forEach.call(d.querySelectorAll('.msn-new,.msn-blink,.msn-enkit,.msn-enkit-fin,.msn-kitprecio,.msn-c'), function (e) {
+      e.classList.remove('msn-new', 'msn-blink', 'msn-enkit', 'msn-enkit-fin', 'msn-kitprecio', 'msn-c'); e.style.order = '';
+    });
+    pidiendo = {};
     de.classList.remove('msn-on');
   }
 
@@ -6061,6 +6181,7 @@ try {
       var algo = false;
       ctxs.forEach(function (ctx) {
         if (!visible(ctx)) return;
+        ctx.classList.add('msn-c');
         var ls = lineas(ctx), tot = ctx.querySelector('.js-cart-total');
         if (ls.length && tot && visible(tot) && num(tot.textContent)) {
           var S = estado(ls);
@@ -6068,7 +6189,7 @@ try {
           pintarSug(ctx, S, b);
           algo = true;
         } else {
-          ['.msn-meta', '.msn-transf', '.msn-sug', '.msn-kit'].forEach(function (s) { sacar(ctx, s); });
+          sacar(ctx, PROPIOS);
           encabezado(ctx, 0);
           pintarVacio(ctx);
           if (ctx.querySelector('.msn-vacio')) algo = true;
