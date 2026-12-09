@@ -5947,7 +5947,9 @@ try {
     if (!cont) return;
     var r = cont.querySelector('.msn-res');
     if (!r) { r = d.createElement('div'); r.className = 'msn-res'; cont.insertBefore(r, cont.firstChild); }
-    var h = '<div><span>Productos</span><span>' + plata(A.filas) + '</span></div>';
+    var dkit = A.n ? A.lista - A.precio : 0;
+    var h = '<div><span>Subtotal</span><span>' + plata(A.filas + dkit) + '</span></div>';
+    if (dkit > 0) h += '<div class="dto"><span>Descuento ' + esc(CFG.kitNombre) + '</span><span>−' + plata(dkit) + '</span></div>';
     if (A.d3 > 0) h += '<div class="dto"><span>3x2 en localizadores</span><span>−' + plata(A.d3) + '</span></div>';
     A.otros.forEach(function (o) { h += '<div class="dto"><span>' + esc(o[0]) + '</span><span>−' + plata(o[1]) + '</span></div>'; });
     poner(r, h);
