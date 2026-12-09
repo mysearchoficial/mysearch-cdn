@@ -5690,7 +5690,7 @@ try {
    Dibuja su propia lista a partir de los renglones del tema (que quedan ocultos): el kit es UN renglón con su precio
    real (lista − 3x2 de sus localizadores − descuento del kit) y lo que se suma aparte va en renglones propios con su
    precio, así los números suman a la vista hasta el total. Las cantidades se cambian con las funciones del tema
-   (LS.changeQuantity / LS.removeItem). Barra con una meta a la vez (envío gratis, después 3 cuotas), total por
+   (LS.changeQuantity) y lo que se borra va en un solo pedido. Barra con los dos hitos (envío gratis y 3 cuotas), total por
    transferencia, "Agregando…" mientras carrito-lateral.js agrega, y hasta dos sugerencias que no repiten lo que ya está.
    Falla abierta: si algo tira excepción o los números no cuadran con el subtotal del tema, se saca lo propio y se ve el
    carrito del tema. */
@@ -5725,13 +5725,18 @@ try {
     'html.msn-on .ms-meta,html.msn-on .ms-transf,html.msn-on .js-payment-discount-price-cart-container,html.msn-on .js-ship-free-rest,html.msn-on .mscx,html.msn-on .js-empty-ajax-cart .alert,.msn-h{display:none!important}' +
     Q + '.js-ajax-cart-list>.js-cart-item,' + Q + '.js-ajax-cart-list>.js-nubesdk-slot,' + Q + '.cart-subtotal,' + Q + '.cart-discounts-container{display:none!important}' +
     '.msn-meta,.msn-lista,.msn-cargando,.msn-res,.msn-transf,.msn-tnota,.msn-sugs,.msn-vacio{box-sizing:border-box;max-width:100%;font-family:Inter,sans-serif;color:var(--ms-azul);overflow-wrap:anywhere}' +
-    /* meta: una a la vez */
-    '.msn-meta{margin:12px 0 4px;padding:12px 14px;background:#fff;border:1px solid var(--ms-linea);border-radius:12px}#modal-cart .msn-meta{margin:12px 16px 4px}' +
-    '.msn-meta .m1{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 13.5px/1.35 Inter,sans-serif}.msn-meta b{font-weight:700}' +
-    '.msn-meta .ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ms-hueso);color:var(--ms-azul)}.msn-meta .ic svg{width:17px;height:17px}' +
-    '.msn-meta.ok .ic{background:rgba(31,138,76,.12);color:var(--ms-ok)}' +
-    '.msn-meta .bar{height:5px;border-radius:3px;background:var(--ms-hueso);overflow:hidden}.msn-meta .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ms-azul);transition:width .45s var(--ms-ease)}' +
-    '.msn-meta.ok .bar i{background:var(--ms-ok)}' +
+    /* meta: pista con los dos hitos (envío gratis y 3 cuotas) y un punto donde está el carrito */
+    '.msn-meta{margin:12px 0 4px;padding:13px 14px 12px;background:#fff;border:1px solid var(--ms-linea);border-radius:12px}#modal-cart .msn-meta{margin:12px 16px 4px}' +
+    '.msn-meta .m1{margin:0 0 16px;font:500 13.5px/1.35 Inter,sans-serif}.msn-meta b{font-weight:700}' +
+    '.msn-meta .pista{position:relative;height:6px;margin:0 15px 30px 4px;border-radius:3px;background:var(--ms-hueso)}' +
+    '.msn-meta .pista>i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--ms-azul);transition:width .6s var(--ms-ease)}' +
+    '.msn-meta .pista>i:after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;box-sizing:border-box;border:3px solid var(--ms-azul);border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(19,41,75,.25)}' +
+    '.msn-meta.ok .pista>i{background:var(--ms-ok)}.msn-meta.ok .pista>i:after{display:none}' +
+    '.msn-meta .hito{position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:32px;height:32px;margin:-16px 0 0 -16px;box-sizing:border-box;border:1.5px solid var(--ms-linea-2);border-radius:50%;background:#fff;color:var(--ms-azul-45);transition:background-color .3s,border-color .3s,color .3s}' +
+    '.msn-meta .hito svg{width:17px;height:17px}' +
+    '.msn-meta .hito small{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px/1.2 Inter,sans-serif;color:var(--ms-azul-70)}.msn-meta .hito.h2 small{left:auto;right:-4px;transform:none}' +
+    '.msn-meta .hito.ok{border-color:var(--ms-ok);background:var(--ms-ok);color:#fff;animation:msn-pop .45s var(--ms-ease)}.msn-meta .hito.ok small{color:var(--ms-ok)}' +
+    '@keyframes msn-pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}' +
     /* encabezado del lateral */
     'html.msn-on #modal-cart .modal-header{display:flex;align-items:center;min-height:56px;padding:0 8px 0 16px;background:var(--ms-fondo);border-bottom:1px solid var(--ms-linea)}' +
     'html.msn-on #modal-cart .modal-header>.row{flex:1;flex-wrap:nowrap;align-items:center;margin:0}' +
@@ -5746,6 +5751,8 @@ try {
     '.msn-cargando i{flex:none;width:18px;height:18px;box-sizing:border-box;border:2px solid var(--ms-linea-2);border-top-color:var(--ms-azul);border-radius:50%;animation:msn-gira .8s linear infinite}' +
     /* lista propia */
     '.msn-lista{display:flex;flex-direction:column;transition:opacity .15s}#modal-cart .msn-lista{padding:0 16px}.msn-lista.ocupado{opacity:.5;pointer-events:none}' +
+    '.msn-r.sale{opacity:0;transform:translateX(24px);transition:opacity .2s,transform .2s}.msn-r.sale.fuera{display:none}' +
+    '.msn-res,.cart-total,.msn-transf{transition:opacity .15s}.msn-act .msn-res,.msn-act .cart-total,.msn-act .msn-transf,.msn-act .msn-meta{opacity:.45}' +
     '.msn-r{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--ms-linea)}' +
     '.msn-r .im{flex:none;display:block;width:60px;height:60px;box-sizing:border-box;border:1px solid var(--ms-linea);border-radius:10px;background:#fff;overflow:hidden}' +
     '.msn-r .im img{display:block;width:100%;height:100%;box-sizing:border-box;padding:4px;object-fit:contain}' +
@@ -5802,7 +5809,7 @@ try {
     'html.msn-on #modal-cart a.btn-link.js-modal-close{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1 Inter,sans-serif;color:var(--ms-azul);text-decoration:none}' +
     '@media(hover:hover){html.msn-on #modal-cart a.btn-link.js-modal-close:hover{text-decoration:underline;text-underline-offset:4px}}' +
     '@keyframes msn-lima{from{background-color:var(--ms-lima)}to{background-color:transparent}}.msn-blink{animation:msn-lima .3s ease-out;border-radius:4px}' +
-    '@media(prefers-reduced-motion:reduce){.msn-blink,.msn-meta .bar i,.msn-cargando i{animation:none;transition:none}}' +
+    '@media(prefers-reduced-motion:reduce){.msn-blink,.msn-meta .pista>i,.msn-meta .hito,.msn-cargando i,.msn-r.sale{animation:none;transition:none}}' +
     /* vacío */
     '.msn-vacio{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 16px}.msn-vacio svg{width:32px;height:32px;color:var(--ms-azul-45);margin-bottom:12px}' +
     '.msn-vacio p{margin:0 0 8px;font:700 17px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul)}' +
@@ -5823,7 +5830,6 @@ try {
   function poner(el, h) { if (el._h !== h) { el.innerHTML = h; el._h = h; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function svg(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.75) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
-  var TICK = svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2);
   var CAMION = svg('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/>');
   var TARJ = svg('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>');
   var MAS = svg('<path d="M12 5v14M5 12h14"/>', 2), MENOS = svg('<path d="M5 12h14"/>', 2);
@@ -5958,49 +5964,87 @@ try {
   /* Cambiar cantidades con el tema, de a una y esperando a que el tema la tome */
   var cola = Promise.resolve(), ocupado = 0;
   function ocupar(x) { ocupado = Math.max(0, ocupado + x); [].forEach.call(d.querySelectorAll('.msn-lista'), function (m) { m.classList.toggle('ocupado', ocupado > 0); }); }
-  // El tema ignora un cambio mientras procesa el anterior: se espera a que tome cada uno, un respiro más, y si en
-  // 6 s no lo tomó se le pide de nuevo una vez.
+  // El tema ignora un cambio mientras procesa el anterior: se espera a que tome cada uno y, si en 6 s no lo tomó, se le
+  // pide de nuevo una vez. Mientras tanto la lista no se redibuja (queda el número nuevo) y el que sigue en la cola
+  // espera medio segundo más, que es lo que tarda el tema en soltarse.
+  var congelado = 0, congeladoT = 0;
   function esperarQ(id, nq, max) {
     return new Promise(function (ok) {
       var t0 = Date.now();
       (function mirar() {
         var i = d.querySelector('input[name="quantity[' + id + ']"]');
-        if ((!i && nq === 0) || (i && +i.value === nq)) return setTimeout(function () { ok(true); }, 700);
+        if ((!i && nq === 0) || (i && +i.value === nq)) return ok(true);
         if (Date.now() - t0 > max) return ok(false);
         setTimeout(mirar, 120);
       })();
     });
   }
+  function respiro(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function cambiarQ(id, nq, modal) {
     nq = Math.max(0, nq);
     function pedir() { try { if (nq === 0) window.LS.removeItem(+id, modal); else window.LS.changeQuantity(+id, nq, modal); } catch (e) { } }
+    congelado++; congeladoT = Date.now(); ocupar(1);
     cola = cola.then(function () {
       if (!window.LS) return;
-      ocupar(1);
       pedir();
       return esperarQ(id, nq, 6000).then(function (ok) {
         if (ok) return;
         pedir();
         return esperarQ(id, nq, 8000);
-      }).then(function () { ocupar(-1); programar(); });
+      });
+    }).then(function () {
+      congelado--; ocupar(-1); programar();
+      return respiro(500);
+    });
+  }
+  // Borrar: un solo pedido al servidor con todas las líneas en 0 (~0,5 s en vez de ~1,9 s por línea). El renglón se
+  // va al toque y la respuesta se le pasa al tema para que acomode sus totales. Si falla, se borra de a una con el tema.
+  function borrarJuntos(ids, modal, filas) {
+    filas.forEach(function (f) { f.classList.add('sale'); setTimeout(function () { f.classList.add('fuera'); }, 200); });
+    congelado++; congeladoT = Date.now(); ocupar(1);
+    cola = cola.then(function () {
+      if (!window.LS || !ids.length) return false;
+      [].forEach.call(d.querySelectorAll('.msn-c'), function (c) { c.classList.add('msn-act'); });
+      var body = ids.map(function (i) { return 'quantity[' + i + ']=0'; }).join('&') + '&cart_page=' + (d.querySelector('#shoppingCartPage') ? 1 : 0);
+      return fetch('/cart/update/', { method: 'POST', credentials: 'same-origin', body: body,
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.success || !j.cart) return false;
+          ids.forEach(function (i) {
+            try { window.LS.onItemDeleteSuccess(j, 0, +i, modal); } catch (e) { }
+            [].forEach.call(d.querySelectorAll('.js-cart-item[data-item-id="' + i + '"]'), function (x) { x.remove(); });
+          });
+          return true;
+        }, function () { return false; });
+    }).then(function (ok) {
+      congelado--; ocupar(-1);
+      [].forEach.call(d.querySelectorAll('.msn-act'), function (c) { c.classList.remove('msn-act'); });
+      if (!ok) { filas.forEach(function (f) { f.classList.remove('sale', 'fuera'); }); ids.forEach(function (i) { cambiarQ(i, 0, modal); }); }
+      programar();
     });
   }
 
-  /* Meta: una a la vez */
+  /* Meta: una sola pista hasta las cuotas, con el envío gratis en el medio */
   function metas(ctx, prod) {
     var meta = ctx.querySelector('.msn-meta'), ancla = ctx.querySelector('.msn-lista') || ctx.querySelector('.js-ajax-cart-list');
+    var E = CFG.envio, C = CFG.cuotas;
     if (!meta) {
       meta = d.createElement('div'); meta.className = 'msn-meta';
-      meta.innerHTML = '<p class="m1"><span class="ic"></span><span class="tt"></span></p><div class="bar"><i></i></div>';
+      meta.innerHTML = '<p class="m1"></p><div class="pista"><i></i>' +
+        '<span class="hito h1" style="left:' + (E / C * 100).toFixed(1) + '%">' + CAMION + '<small>Envío gratis</small></span>' +
+        '<span class="hito h2" style="left:100%">' + TARJ + '<small>3 cuotas</small></span></div>';
       if (ancla) ancla.parentNode.insertBefore(meta, ancla); else ctx.insertBefore(meta, ctx.firstChild);
     }
-    var E = CFG.envio, C = CFG.cuotas, ic, t, w;
-    if (prod < E) { ic = CAMION; t = 'Te faltan <b>' + plata(E - prod) + '</b> para el <b>envío gratis</b>'; w = prod / E; }
-    else if (prod < C) { ic = TARJ; t = 'Ya tenés envío gratis. Con <b>' + plata(C - prod) + '</b> más, pagás en <b>3 cuotas sin interés</b>'; w = prod / C; }
-    else { ic = TICK; t = 'Tenés <b>envío gratis</b> y <b>3 cuotas sin interés</b>'; w = 1; }
-    poner(meta.querySelector('.ic'), ic); poner(meta.querySelector('.tt'), t);
-    meta.querySelector('.bar i').style.width = (Math.max(.03, Math.min(1, w)) * 100).toFixed(1) + '%';
-    meta.classList.toggle('ok', w >= 1);
+    var t;
+    if (prod < E) t = 'Te faltan <b>' + plata(E - prod) + '</b> para el <b>envío gratis</b>';
+    else if (prod < C) t = '¡Ya tenés envío gratis! Con <b>' + plata(C - prod) + '</b> más, pagás en <b>3 cuotas sin interés</b>';
+    else t = '¡Tenés <b>envío gratis</b> y <b>3 cuotas sin interés</b>!';
+    poner(meta.querySelector('.m1'), t);
+    meta.querySelector('.pista>i').style.width = (Math.max(.02, Math.min(1, prod / C)) * 100).toFixed(1) + '%';
+    meta.querySelector('.h1').classList.toggle('ok', prod >= E);
+    meta.querySelector('.h2').classList.toggle('ok', prod >= C);
+    meta.classList.toggle('ok', prod >= C);
   }
 
   function totales(ctx, tot, prod, envio) {
@@ -6209,10 +6253,19 @@ try {
     var ac = t.closest('.msn-lista [data-a]');
     if (ac) {
       var r = ac.closest('.msn-r'), a = ac.getAttribute('data-a');
-      if (a === 'quitarkit') JSON.parse(r.getAttribute('data-kit')).forEach(function (x) { cambiarQ(x[0], x[1], !!x[2]); });
-      else {
+      if (a === 'quitarkit') {
+        var xs = JSON.parse(r.getAttribute('data-kit')), ceros = xs.filter(function (x) { return x[1] <= 0; });
+        if (ceros.length) borrarJuntos(ceros.map(function (x) { return x[0]; }), !!ceros[0][2], [r]);
+        xs.forEach(function (x) { if (x[1] > 0) cambiarQ(x[0], x[1], !!x[2]); });
+      } else {
         var id = r.getAttribute('data-id'), q = +r.getAttribute('data-q'), ex = +r.getAttribute('data-ex'), m = r.getAttribute('data-m') === '1';
-        cambiarQ(id, a === 'mas' ? q + 1 : a === 'menos' ? q - 1 : q - ex, m);
+        var nq = a === 'mas' ? q + 1 : a === 'menos' ? q - 1 : q - ex;
+        if (nq <= 0) borrarJuntos([id], m, [r]);
+        else {
+          var n = r.querySelector('.msn-st span');
+          if (n) n.textContent = nq;
+          cambiarQ(id, nq, m);
+        }
       }
       return;
     }
@@ -6275,6 +6328,7 @@ try {
 
   var fallas = 0;
   function tick() {
+    if (congelado && Date.now() - congeladoT < 15000) return;
     try {
       var ctxs = [].slice.call(d.querySelectorAll('form[data-store="cart-form"]'));
       var m = d.getElementById('modal-cart');
