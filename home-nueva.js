@@ -12,6 +12,8 @@
   window.__msHN = 1;
 
   var d = document, H = d.documentElement;
+  // Tiendanube no deja editar el título de la portada sin cambiarle el nombre a la tienda. Google lee este.
+  d.title = 'Localizador para iPhone y Android sin abono | MySearch';
   var CFG = {
     usos: 'https://media.mysearchoficial.com/explica/home-uso-',
     resenas: '4,8 · 467 reseñas',

@@ -263,7 +263,7 @@
       var c = accCfg(k), o = ACC[k] = { estado: 'cargando' };
       var ca = leerCache('msp-acc-' + c.id);
       if (ca) { o.vs = ca.vs; o.img = ca.img; o.estado = 'ok'; return; }
-      fetch(c.url, { credentials: 'same-origin' }).then(function (r) {
+      fetch(c.url, { credentials: 'same-origin', priority: 'low' }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
         return r.text();
       }).then(function (h) {

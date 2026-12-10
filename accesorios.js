@@ -314,7 +314,7 @@
     var c = C.con, k = 'msac-p-' + c.id + (N ? 'n3' : ''), z = d.getElementById('msac-z');
     function poner(t) { var e = z && z.querySelector(N ? '.a-ap' : '.msac-co .cp'); if (e && t) e.innerHTML = t; }
     try { var g = sessionStorage.getItem(k); if (g) return poner(g); } catch (e) {}
-    fetch(c.url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+    fetch(c.url, { credentials: 'same-origin', priority: 'low' }).then(function (r) { return r.text(); }).then(function (h) {
       var doc = new DOMParser().parseFromString(h, 'text/html'), v = variantes(doc)[0];
       if (!v) return;
       var s = v.compare_at_price_number > v.price_number ? '<s>' + plata(v.compare_at_price_number) + '</s>' : '';

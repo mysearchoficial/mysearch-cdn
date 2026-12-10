@@ -86,7 +86,7 @@
     var k = 'mstr-1';
     try { var g = sessionStorage.getItem(k); if (g) return cb(JSON.parse(g)); } catch (e) {}
     if (!window.fetch || !window.DOMParser) return cb(null);
-    fetch('/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+    fetch('/', { credentials: 'same-origin', priority: 'low' }).then(function (r) { return r.text(); }).then(function (h) {
       var out = leer(new DOMParser().parseFromString(h, 'text/html'));
       if (out) try { sessionStorage.setItem(k, JSON.stringify(out)); } catch (e) {}
       cb(out);
