@@ -186,8 +186,10 @@ try {
         var top = window.innerHeight, ck = d.querySelector('.js-notification-cookie-banner'), bar = d.getElementById('msp-bar');
         if (ck && ck.offsetHeight) top = Math.min(top, ck.getBoundingClientRect().top);
         if (bar && bar.classList.contains('on') && bar.offsetHeight) top = Math.min(top, bar.getBoundingClientRect().top);
-        H.style.setProperty('--ms-wab', Math.max(12, Math.round(window.innerHeight - top + 12)) + 'px');
-        H.classList.add('mswa-on');
+        // Solo si cambia: el observer de la clase de <html> volvería a llamar en cada cuadro, sin fin.
+        var v = Math.max(12, Math.round(window.innerHeight - top + 12)) + 'px';
+        if (H.style.getPropertyValue('--ms-wab') !== v) H.style.setProperty('--ms-wab', v);
+        if (!H.classList.contains('mswa-on')) H.classList.add('mswa-on');
       };
       var waPide = function () { if (!waRaf) waRaf = requestAnimationFrame(function () { try { waPos(); } catch (e) { d.documentElement.classList.remove('mswa-on'); } }); };
       waPide();
@@ -589,6 +591,7 @@ if (!window.msNuevo) {
 
 /* ---- bf-timer.js ---- */
 try {
+if (!window.msNuevo) {
 /* My Search · Black Friday: barra negra con cuenta regresiva arriba de todo.
    Va dentro del encabezado fijo del tema, así que acompaña al bajar (celular y computadora).
    Mientras está, se oculta la barra de anuncios (slot before_main_content de NubeSDK, 53px).
@@ -675,6 +678,8 @@ try {
     t = setTimeout(function () { var hd = cabecera(); if (html.classList.contains('msbt-on') && (!bar.parentNode || (hd && hd.firstChild !== bar))) poner(); }, 100);
   }).observe(cabecera() || d.body || html, { childList: true });
 }();
+}
+
 } catch (e) { if (window.console) console.error('ms.js: bf-timer.js', e); }
 
 /* ---- combo-os.js ---- */
@@ -2024,6 +2029,14 @@ try {
     } catch (e) {
       if (!N) throw e;
       fallo = true; limpiar(); H.classList.remove('msac-on', 'msac-n');
+      // El sello de Wigy esconde con su propio CSS el botón y las variantes nativas: se vuelven a mostrar para que la
+      // ficha siga siendo comprable (igual que ficha-packs.js).
+      if (!d.getElementById('msac-fallback')) {
+        var f = 'html #product_form ', fb = d.createElement('style');
+        fb.id = 'msac-fallback';
+        fb.textContent = f + '.js-addtocart,' + f + '.btn-add-to-cart,' + f + '.js-product-variants{display:block!important}';
+        (d.head || H).appendChild(fb);
+      }
       if (window.console) console.error('accesorios.js', e);
       return false;
     }
@@ -2173,6 +2186,7 @@ try {
   /* Barra de aviso */
   var path = location.pathname;
   function texto() {
+    if (ahora >= DESDE) return null;
     return { href: LOC, html: '<span><b>Kit Navidad</b>&nbsp;·&nbsp;<u>Ver el kit</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
   }
   var t = texto();
@@ -2304,7 +2318,7 @@ try {
    Falla abierta: html.msg-on (que cambia el aspecto) se pone recién cuando el swiper existe y los botones se armaron;
    si algo falla se saca la clase y lo agregado, y queda la galería de hoy. */
 !function () {
-  if (!window.msNuevo) return;
+  if (!window.msNuevo || location.pathname.indexOf('/productos/') !== 0) return;
   var d = document, H = d.documentElement;
   if (d.getElementById('msg-css')) return;
 
@@ -3411,6 +3425,15 @@ try {
         S + ' .p-m b{font-size:14px}' + S + ' .p-pr strong{font-size:19px}' + S + ' .p-rib{font-size:9.5px;letter-spacing:.3px;padding:7px 10px}' +
         S + ' .p-seg button{font-size:14px;gap:6px}' + S + ' .p-u .p-seg{width:160px}' + S + ' .p-ar{column-gap:10px;padding:10px}' +
       '}' +
+      // 320 px (Galaxy chicos, iPhone SE 1): el nombre y el precio se pisaban; el precio pasa abajo del nombre.
+      '@media(max-width:345px){' +
+        S + ' .p-hd{grid-template-columns:20px 40px minmax(0,1fr) auto;column-gap:8px;padding:10px}' + S + ' .p-im{width:40px;height:40px}' +
+        S + ' .p-m b{font-size:13.5px}' + S + ' .p-pr strong{font-size:17px}' + S + ' .p-pr s{font-size:10.5px}' +
+        S + ' .p-ar,' + S + ' .p-ar.h,#msp-hoja .p-ar,#msp-hoja .p-ar.h{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px}' +
+        S + ' .p-ai,#msp-hoja .p-ai{grid-row:1 / 3;width:40px;height:40px}' +
+        S + ' .p-ap,#msp-hoja .p-ap{grid-column:2;grid-row:2;text-align:left}' +
+        S + ' .p-ar>:nth-child(4),#msp-hoja .p-ar>:nth-child(4){grid-column:3;grid-row:1 / 3}' +
+      '}' +
       // barra fija (celular)
       '#msp-bar{display:none}' +
       '@media(max-width:767px){' +
@@ -3586,7 +3609,7 @@ try {
       elAdd.disabled = est.agregando || sinActual; elAdd.setAttribute('aria-busy', est.agregando ? 'true' : 'false');
       elAdd.classList.toggle('p-off', sinActual);
       elAdd.innerHTML = sinActual ? 'Sin stock' : est.agregando ? IC.spin + 'Agregando' : esc(etiqueta());
-      var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : est.error === 'tope' ? 'No pudimos agregarlo. Probá de nuevo o escribinos por <a href="https://wa.me/5493816155468" target="_blank" rel="noopener">WhatsApp</a>' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
+      var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : est.error === 'lento' ? 'Está tardando un poco más de lo normal, ya lo estamos agregando…' : est.error === 'tope' ? 'No pudimos agregarlo. Probá de nuevo o escribinos por <a href="https://wa.me/5493816155468" target="_blank" rel="noopener">WhatsApp</a>' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
       ponerHtml(elErr, msg);
       ponerHtml(elU, htmlFilas());
       var nom = nombreBarra() + textoAcc();
@@ -3769,10 +3792,15 @@ try {
       if (est.agregando || sinStock(est.k)) return;
       var ps = pasos(), kit = est.k === 'kit', antes = null, nativo = typeof window.msCarrito === 'function', ev = elegido(), val = totalTarjeta();
       est.agregando = true; est.error = false; pintar();
-      var vivo = true, tope = setTimeout(function () {
+      // A los 10 s solo se avisa que tarda: el botón sigue frenado porque el pedido puede seguir agregando y un segundo
+      // toque sumaría otro kit. Se libera recién a los 30 s, cuando ya no hay pedido vivo que esperar.
+      var vivo = true, lento = setTimeout(function () {
+        if (!vivo) return;
+        est.error = 'lento'; try { pintar(); } catch (e) { caer(e); }
+      }, 10000), tope = setTimeout(function () {
         if (!vivo) return;
         vivo = false; est.agregando = false; est.error = 'tope'; try { pintar(); } catch (e) { caer(e); }
-      }, 10000);
+      }, 30000);
       carritoServidor().then(function (a) {
         antes = a;
         if (nativo) return window.msCarrito(ps);
@@ -3781,12 +3809,17 @@ try {
         return pr;
       }).then(function () { return carritoServidor(); }).then(function (despues) {
         if (!vivo) return;
-        clearTimeout(tope);
+        clearTimeout(tope); clearTimeout(lento); est.error = false;
         if (!completo(antes, despues, ps)) throw new Error('faltan pasos');
         pixel(ps, val);
         est.agregando = false; pintar(); emitir('agregado', ev);
         if (!nativo) location.href = '/comprar/';
-      }).catch(function () { if (!vivo) return; vivo = false; clearTimeout(tope); est.agregando = false; est.error = kit ? 'kit' : 'gen'; try { pintar(); } catch (e) { caer(e); } });
+      }).catch(function () {
+        if (!vivo) return;
+        vivo = false; clearTimeout(tope); clearTimeout(lento); est.agregando = false; est.error = kit ? 'kit' : 'gen';
+        try { pintar(); } catch (e) { caer(e); }
+        if (kit && window.msAbrirCarrito) try { window.msAbrirCarrito(); } catch (e) { }
+      });
     }
 
     // ---------- hoja "¿Le sumás algo?" (una vez por sesión, solo si no sumó ningún accesorio) ----------
@@ -5752,6 +5785,7 @@ try {
     /* lista propia */
     '.msn-lista{display:flex;flex-direction:column;transition:opacity .15s}#modal-cart .msn-lista{padding:0 16px}.msn-lista.ocupado{opacity:.5;pointer-events:none}' +
     '.msn-r.sale{opacity:0;transform:translateX(24px);transition:opacity .2s,transform .2s}.msn-r.sale.fuera{display:none}' +
+    '.msn-agr .msn-lista,.msn-agr .msn-sug button.sum,.msn-act .msn-sug button.sum,.msn-agr .js-ajax-cart-submit,.msn-act .js-ajax-cart-submit{pointer-events:none;opacity:.5}' +
     '.msn-res,.cart-total,.msn-transf{transition:opacity .15s}.msn-act .msn-res,.msn-act .cart-total,.msn-act .msn-transf,.msn-act .msn-meta{opacity:.45}' +
     '.msn-r{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--ms-linea)}' +
     '.msn-r .im{flex:none;display:block;width:60px;height:60px;box-sizing:border-box;border:1px solid var(--ms-linea);border-radius:10px;background:#fff;overflow:hidden}' +
@@ -5762,7 +5796,7 @@ try {
     '.msn-r .pz{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:6px}.msn-r .pz b{font:700 15px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
     '.msn-r .pz s{font:400 12.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45)}' +
     '.msn-r .ah{display:block;margin-top:3px;font:600 12.5px/1.3 Inter,sans-serif;color:var(--ms-ok)}' +
-    '.msn-r .ch{display:inline-block;margin:0 0 4px;height:18px;padding:0 6px;border-radius:4px;background:var(--ms-lima);font:700 10px/18px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}' +
+    '.msn-r .ch{display:inline-block;max-width:100%;margin:0 0 4px;padding:2px 6px;border-radius:4px;background:var(--ms-lima);font:700 10px/14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}' +
     '.msn-r .msn-ac{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}' +
     '.msn-st{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff}' +
     '.msn-st button{display:grid;place-items:center;width:32px;height:31px;padding:0;border:0;background:none;color:var(--ms-azul);cursor:pointer}.msn-st button svg{width:14px;height:14px}.msn-st button[disabled]{opacity:.3;cursor:default}' +
@@ -5843,7 +5877,8 @@ try {
   function leer(ctx) {
     return [].map.call(ctx.querySelectorAll('.js-cart-item'), function (el) {
       var m = (el.getAttribute('data-store') || '').match(/cart-item-(\d+)/), pid = m ? +m[1] : 0, k = claveDe(pid);
-      var qi = el.querySelector('.js-cart-quantity-input'), q = Math.max(1, parseInt(qi && qi.value, 10) || 1);
+      var qi = el.querySelector('.js-cart-quantity-input'), q = parseInt(qi && qi.value, 10);
+      if (!(q >= 1)) throw new Error('cantidad ilegible');
       var a = el.querySelector('[data-component="line-item.name"] a'), sv = el.querySelector('[data-component="name.short-variant-name"]');
       var vt = txt(sv).replace(/^\(|\)$/g, '');
       var v = /\b(ios|iphone)\b/i.test(vt) ? 'iOS' : /\bandroid\b/i.test(vt) ? 'Android' : '';
@@ -5854,7 +5889,7 @@ try {
       return {
         id: el.getAttribute('data-item-id'), pid: pid, k: k, q: q, v: v, vt: vt, nom: (k && CFG.nombres[k]) || txt(a), href: a ? a.href : '',
         img: img ? (img.currentSrc || img.src) : '', unit: sub / q, cmpU: cmp > sub ? cmp / q : 0,
-        lab: txt(el.querySelector('.js-cart-item-promotion-label')), modal: !mb || /true/.test(mb.getAttribute('onclick') || '')
+        lab: (function (e) { return e && e.style.display !== 'none' && !(e.parentNode && e.parentNode.style && e.parentNode.style.display === 'none') ? txt(e) : ''; })(el.querySelector('.js-cart-item-promotion-label')), modal: !mb || /true/.test(mb.getAttribute('onclick') || '')
       };
     });
   }
@@ -5873,7 +5908,9 @@ try {
   function promos(ctx) {
     var R = { d3: 0, dk: 0, otros: [], todo: 0 };
     [].forEach.call(ctx.querySelectorAll('.js-total-promotions-detail-row'), function (r) {
-      var t = txt(r.querySelector('.cart-promotion-detail')).replace(/\s*:\s*$/, ''), m = num(txt(r.querySelector('.cart-promotion-number')));
+      // Al agregar por JS el tema usa .cart-promotion-detail/-number; al cargar la página, .cart-promotion-label/-price.
+      var t = txt(r.querySelector('.cart-promotion-detail,.cart-promotion-label')).replace(/\s*:\s*$/, ''),
+        m = num(txt(r.querySelector('.cart-promotion-number,.cart-promotion-price')));
       if (!m) return;
       R.todo += m;
       if (/3\s*[x×]\s*2/i.test(t)) R.d3 += m;
@@ -5887,7 +5924,9 @@ try {
   function armar(ls, S, R) {
     var n = S.kit ? Math.min(Math.floor(S.L / 3), S.KT, Math.floor(S.K / 2)) : 0;
     var falta = { L: 3 * n, KT: n, K: 2 * n }, kit = [], lista = 0, pL = 0;
-    ls.forEach(function (l) {
+    // El tema lista del renglón más nuevo al más viejo: el kit se arma con los más viejos, que son los que entraron
+    // con él. Con el kit en negro y Key Tag azules sumados después, los azules son el extra.
+    ls.slice().reverse().forEach(function (l) {
       var t = Math.min(l.q, falta[l.k] || 0);
       if (t) falta[l.k] -= t;
       l.kq = t; l.ex = l.q - t;
@@ -5932,10 +5971,12 @@ try {
       '<span>' + q + '</span><button type="button" data-a="mas" aria-label="Uno más">' + MAS + '</button></div>' +
       '<button type="button" class="qt" data-a="quitar">Quitar</button></div></div>';
   }
-  function cuadra(ctx, A, R) {
+  // Lo que dibujamos tiene que dar el subtotal menos las promociones y también el total del tema sin el envío: si el
+  // tema cambia cómo muestra una promoción y no la leemos, se ve su lista y no una con otros precios.
+  function cuadra(ctx, A, R, prod) {
     var sub = num(txt(ctx.querySelector('.js-cart-subtotal')));
     var nuestro = A.filas - A.d3 - A.otros.reduce(function (s, o) { return s + o[1]; }, 0);
-    return sub > 0 && Math.abs(nuestro - (sub - R.todo)) <= 2;
+    return sub > 0 && Math.abs(nuestro - (sub - R.todo)) <= 2 && Math.abs(nuestro - prod) <= 2;
   }
   function pintarLista(ctx, ls, A) {
     var lista = ctx.querySelector('.js-ajax-cart-list');
@@ -5962,12 +6003,15 @@ try {
   }
 
   /* Cambiar cantidades con el tema, de a una y esperando a que el tema la tome */
-  var cola = Promise.resolve(), ocupado = 0;
+  var cola = Promise.resolve(), ocupado = 0, activos = 0;
   function ocupar(x) { ocupado = Math.max(0, ocupado + x); [].forEach.call(d.querySelectorAll('.msn-lista'), function (m) { m.classList.toggle('ocupado', ocupado > 0); }); }
+  function actuar(x) { activos = Math.max(0, activos + x); [].forEach.call(d.querySelectorAll('.msn-c'), function (c) { c.classList.toggle('msn-act', activos > 0); }); }
+  function encolar(job, fin) { cola = cola.then(job).then(fin, fin); }
   // El tema ignora un cambio mientras procesa el anterior: se espera a que tome cada uno y, si en 6 s no lo tomó, se le
   // pide de nuevo una vez. Mientras tanto la lista no se redibuja (queda el número nuevo) y el que sigue en la cola
-  // espera medio segundo más, que es lo que tarda el tema en soltarse.
-  var congelado = 0, congeladoT = 0;
+  // espera medio segundo más, que es lo que tarda el tema en soltarse. Los toques seguidos en + o − del mismo renglón
+  // se juntan: se pide la última cantidad (pend) y, si cambió mientras el tema trabajaba, se vuelve a pedir.
+  var congelado = 0, congeladoT = 0, pend = {}, enCola = {};
   function esperarQ(id, nq, max) {
     return new Promise(function (ok) {
       var t0 = Date.now();
@@ -5981,19 +6025,23 @@ try {
   }
   function respiro(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function cambiarQ(id, nq, modal) {
-    nq = Math.max(0, nq);
-    function pedir() { try { if (nq === 0) window.LS.removeItem(+id, modal); else window.LS.changeQuantity(+id, nq, modal); } catch (e) { } }
-    congelado++; congeladoT = Date.now(); ocupar(1);
-    cola = cola.then(function () {
+    pend[id] = Math.max(0, nq);
+    if (enCola[id]) return;
+    enCola[id] = true;
+    congelado++; congeladoT = Date.now(); actuar(1);
+    encolar(function paso() {
       if (!window.LS) return;
+      var q = pend[id];
+      function pedir() { congeladoT = Date.now(); try { if (q === 0) window.LS.removeItem(+id, modal); else window.LS.changeQuantity(+id, q, modal); } catch (e) { } }
       pedir();
-      return esperarQ(id, nq, 6000).then(function (ok) {
+      return esperarQ(id, q, 6000).then(function (ok) {
         if (ok) return;
         pedir();
-        return esperarQ(id, nq, 8000);
-      });
-    }).then(function () {
-      congelado--; ocupar(-1); programar();
+        return esperarQ(id, q, 8000);
+      }).then(function () { if (pend[id] !== q) return respiro(500).then(paso); });
+    }, function () {
+      delete enCola[id];
+      congelado--; actuar(-1); programar();
       return respiro(500);
     });
   }
@@ -6001,26 +6049,32 @@ try {
   // va al toque y la respuesta se le pasa al tema para que acomode sus totales. Si falla, se borra de a una con el tema.
   function borrarJuntos(ids, modal, filas) {
     filas.forEach(function (f) { f.classList.add('sale'); setTimeout(function () { f.classList.add('fuera'); }, 200); });
-    congelado++; congeladoT = Date.now(); ocupar(1);
-    cola = cola.then(function () {
+    congelado++; congeladoT = Date.now(); ocupar(1); actuar(1);
+    encolar(function () {
       if (!window.LS || !ids.length) return false;
-      [].forEach.call(d.querySelectorAll('.msn-c'), function (c) { c.classList.add('msn-act'); });
-      var body = ids.map(function (i) { return 'quantity[' + i + ']=0'; }).join('&') + '&cart_page=' + (d.querySelector('#shoppingCartPage') ? 1 : 0);
-      return fetch('/cart/update/', { method: 'POST', credentials: 'same-origin', body: body,
+      // Igual que el tema: los kits nativos (el pack de tarjetas) van como kit_quantities.
+      var gr = (window.LS.cart && window.LS.cart.grouped_items) || [];
+      var body = ids.map(function (i) {
+        var kit = gr.some(function (g) { return g.is_kit && g.item_id == i; });
+        return (kit ? 'kit_quantities[' : 'quantity[') + i + ']=0';
+      }).join('&') + '&cart_page=' + (d.querySelector('#shoppingCartPage') ? 1 : 0);
+      var ab = window.AbortController ? new AbortController() : null, tope = setTimeout(function () { if (ab) ab.abort(); }, 12000);
+      return fetch('/cart/update/', { method: 'POST', credentials: 'same-origin', body: body, signal: ab ? ab.signal : undefined,
         headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' } })
+        .then(function (r) { clearTimeout(tope); return r; }, function (e) { clearTimeout(tope); throw e; })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || !j.success || !j.cart) return false;
+          // El tema acomoda totales, envío y carrito vacío con la respuesta: una vez alcanza; los renglones se sacan acá.
+          try { window.LS.onItemDeleteSuccess(j, 0, +ids[ids.length - 1], modal); } catch (e) { }
           ids.forEach(function (i) {
-            try { window.LS.onItemDeleteSuccess(j, 0, +i, modal); } catch (e) { }
             [].forEach.call(d.querySelectorAll('.js-cart-item[data-item-id="' + i + '"]'), function (x) { x.remove(); });
           });
           return true;
         }, function () { return false; });
-    }).then(function (ok) {
-      congelado--; ocupar(-1);
-      [].forEach.call(d.querySelectorAll('.msn-act'), function (c) { c.classList.remove('msn-act'); });
-      if (!ok) { filas.forEach(function (f) { f.classList.remove('sale', 'fuera'); }); ids.forEach(function (i) { cambiarQ(i, 0, modal); }); }
+    }, function (ok) {
+      congelado--; ocupar(-1); actuar(-1);
+      if (ok !== true) { filas.forEach(function (f) { f.classList.remove('sale', 'fuera'); }); ids.forEach(function (i) { cambiarQ(i, 0, modal); }); }
       programar();
     });
   }
@@ -6086,7 +6140,7 @@ try {
       });
       try { sessionStorage.setItem('msn-ficha-' + k, JSON.stringify({ t: Date.now(), vs: vs })); } catch (e) { }
       return vs;
-    }).catch(function () { delete fichas[k]; return []; });
+    }).catch(function () { setTimeout(function () { delete fichas[k]; }, 60000); return []; });
     return fichas[k];
   }
   function disponibles(vs) { return vs.filter(function (v) { return v.available; }); }
@@ -6162,10 +6216,13 @@ try {
     var envio = typeof window.msEnvioCarrito === 'function' ? window.msEnvioCarrito(tot) : 0;
     var prod = total - envio;
     var R = promos(ctx), A = armar(ls, S, R);
-    if (cuadra(ctx, A, R) && pintarLista(ctx, ls, A)) resumen(ctx, A); else quitarLista(ctx);
-    pintarCargando(ctx);
-    metas(ctx, prod);
-    totales(ctx, tot, prod, envio);
+    ctx.classList.toggle('msn-agr', pintarCargando(ctx));
+    // Si los números no cuadran se ve el carrito del tema, sin la barra ni la transferencia nuestras.
+    if (cuadra(ctx, A, R, prod) && pintarLista(ctx, ls, A)) {
+      resumen(ctx, A);
+      metas(ctx, prod);
+      totales(ctx, tot, prod, envio);
+    } else { quitarLista(ctx); sacar(ctx, '.msn-meta,.msn-transf,.msn-tnota'); }
     var seg = [].filter.call(ctx.querySelectorAll('a.js-modal-close.btn-link'), function (x) { return !x.classList.contains('msn-h'); })[0];
     cambiar(seg, 'Seguir comprando');
     encabezado(ctx, ls.reduce(function (n, l) { return n + l.q; }, 0));
@@ -6259,11 +6316,15 @@ try {
         xs.forEach(function (x) { if (x[1] > 0) cambiarQ(x[0], x[1], !!x[2]); });
       } else {
         var id = r.getAttribute('data-id'), q = +r.getAttribute('data-q'), ex = +r.getAttribute('data-ex'), m = r.getAttribute('data-m') === '1';
-        var nq = a === 'mas' ? q + 1 : a === 'menos' ? q - 1 : q - ex;
-        if (nq <= 0) borrarJuntos([id], m, [r]);
+        var kq = q - ex, base = pend[id] != null ? pend[id] : q;
+        var nq = a === 'mas' ? base + 1 : a === 'menos' ? base - 1 : kq;
+        if (a === 'menos' && nq < Math.max(kq, 1)) return;
+        if (nq <= 0 && !enCola[id]) borrarJuntos([id], m, [r]);
         else {
-          var n = r.querySelector('.msn-st span');
-          if (n) n.textContent = nq;
+          if (nq - kq <= 0) { r.classList.add('sale'); setTimeout(function () { r.classList.add('fuera'); }, 200); }
+          var n = r.querySelector('.msn-st span'), mn = r.querySelector('[data-a="menos"]');
+          if (n) n.textContent = nq - kq;
+          if (mn) mn.disabled = !kq && nq <= 1;
           cambiarQ(id, nq, m);
         }
       }
@@ -6321,14 +6382,16 @@ try {
     [].forEach.call(d.querySelectorAll(PROPIOS + ',.msn-cargando,.msn-vacio,.msn-hd'), function (e) { e.remove(); });
     [].forEach.call(d.querySelectorAll('.msn-h'), function (e) { e.classList.remove('msn-h'); });
     [].forEach.call(d.querySelectorAll('[data-msn-orig]'), function (b) { texto(b, b.getAttribute('data-msn-orig')); b.removeAttribute('data-msn-orig'); });
-    [].forEach.call(d.querySelectorAll('.msn-blink,.msn-c,.msn-l'), function (e) { e.classList.remove('msn-blink', 'msn-c', 'msn-l'); });
+    [].forEach.call(d.querySelectorAll('.msn-blink,.msn-c,.msn-l,.msn-agr,.msn-act'), function (e) { e.classList.remove('msn-blink', 'msn-c', 'msn-l', 'msn-agr', 'msn-act'); });
     pidiendo = {};
     de.classList.remove('msn-on');
   }
 
   var fallas = 0;
+  var apagado = false;
   function tick() {
-    if (congelado && Date.now() - congeladoT < 15000) return;
+    if (apagado || (congelado && Date.now() - congeladoT < 15000)) return;
+    pend = {};
     try {
       var ctxs = [].slice.call(d.querySelectorAll('form[data-store="cart-form"]'));
       var m = d.getElementById('modal-cart');
@@ -6357,7 +6420,7 @@ try {
       fallas = 0;
     } catch (e) {
       limpiar();
-      if (++fallas >= 3) { clearInterval(iv); if (window.console) console.error('carrito-nuevo', e); }
+      if (++fallas >= 3) { apagado = true; clearInterval(iv); limpiar(); if (window.console) console.error('carrito-nuevo', e); }
     }
   }
   var tProg = 0;
