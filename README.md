@@ -32,6 +32,8 @@ Después de editar cualquiera, correr `./build.sh`, commitear y cambiar el commi
 - `navidad-portada.js`: portada con la caja que se abre, la nieve y el trineo. Si falla una imagen, vuelve el carrusel.
 - `navidad-deco.js`: gorrito del logo, guirnalda, kit envuelto en la home y las fichas, reno y moño al agregar.
 - `navidad-fx.js`: aparición al bajar, cascabel del carrito y mouse en PC.
+- `navidad-regalo.js`: el popup del cupón de Marketing Nube envuelto para regalo. Solo el aspecto; el monto se lee de su título.
+- `css-avanzado.min.css`: va al final del campo "CSS avanzado" del tema (no en el sello), así se aplica antes de dibujar la página. Tapa lo viejo hasta que corre `ms.js`; si `ms.js` no carga, el `onerror` del sello pone `html.ms-no` y se muestra la tienda sin cambios.
 - `navidad.js`: etiqueta "Ideal para regalar".
 
 Las imágenes son `explica/navidad-v3-*.webp`, en media.mysearchoficial.com. Se prueba otra fecha con `window.msAhora`.
