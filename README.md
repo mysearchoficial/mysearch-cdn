@@ -27,3 +27,15 @@ El sello carga **un solo archivo**, `ms.js`, que se arma con `./build.sh` juntan
 `kit-bf.js` (Kit Black Friday), `pack3-tarjeta.js` ("Lleva 3" de la Tarjeta agrega el kit nativo "Pack 3 Tarjetas", producto 383780051), `autopack-tarjeta.js` (3 tarjetas sueltas en el carrito se cambian solas por el pack), `transf-carrito.js` (línea "O $X con Transferencia" en el carrito cuando el tema la oculta por promos), `barra-compra.js` (barra de compra fija en celular) y `videos-arriba.js`.
 Después de editar cualquiera, correr `./build.sh`, commitear y cambiar el commit en la línea del sello.
 `bf-timer.js` y `kit-bf.js` se apagan solos el 01/12/2026 00:00; el resto queda.
+
+## Navidad (01/12 al 25/12/2026, se apaga sola el 26/12)
+- `navidad-portada.js`: portada con la caja que se abre, la nieve y el trineo. Si falla una imagen, vuelve el carrusel.
+- `navidad-deco.js`: gorrito del logo, guirnalda, kit envuelto en la home y las fichas, reno y moño al agregar.
+- `navidad-fx.js`: aparición al bajar, cascabel del carrito y mouse en PC.
+- `navidad.js`: etiqueta "Ideal para regalar".
+
+Las imágenes son `explica/navidad-v3-*.webp`, en media.mysearchoficial.com. Se prueba otra fecha con `window.msAhora`.
+
+## Pulido general
+- `pulido.js` va después de `carrito-nuevo.js` y antes de `navidad.js`. Tiene el ancho único de toda la tienda, el pie azul, las categorías con sus preguntas, el login, Contacto, Quiénes somos y los ajustes de celular y tablet. No depende de la fecha.
+- La tarjeta roja del kit en las categorías se cambia sola por "¿No sabés cuál te conviene?" después del 31/12/2026.

@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"
 {
   echo "/* My Search · ms.js — generado por build.sh, no editar a mano. */"
-  for f in nuevo-flag.js sin-popup.js tira-acc.js huecos.js faq-plegable.js paginas.js contacto.js carrito-lateral.js autopack-tarjeta.js transf-carrito.js accesorios.js encabezado.js galeria.js portadas.js home-nueva.js ficha-packs.js ficha-bloques.js ficha-videos.js carrito-nuevo.js; do
+  for f in nuevo-flag.js sin-popup.js tira-acc.js huecos.js faq-plegable.js paginas.js contacto.js carrito-lateral.js autopack-tarjeta.js transf-carrito.js accesorios.js encabezado.js galeria.js portadas.js home-nueva.js ficha-packs.js ficha-bloques.js ficha-videos.js carrito-nuevo.js pulido.js navidad.js navidad-portada.js navidad-deco.js navidad-fx.js; do
     echo; echo "/* ---- $f ---- */"
     echo "try {"
     cat "$f"

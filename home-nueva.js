@@ -1,7 +1,7 @@
 /* My Search · home más corta para celular (versión nueva, sin Wigy).
    Corre solo con window.msNuevo y solo en la home. Orden final (con CSS `order`, sin mover nodos del tema):
-   carrusel · franja de confianza · Elegí el tuyo (Localizador y Tarjeta) · franja del Kit · accesorios · Así lo usan ·
-   ¿Qué querés cuidar? · reseñas · Matías y Franco · preguntas frecuentes · (Instagram, fuera del contenedor).
+   carrusel · franja de confianza · Elegí el tuyo (Localizador y Tarjeta) · franja del Kit · accesorios · ¿Qué querés cuidar? (videos) ·
+   reseñas · preguntas frecuentes · Matías y Franco · (Instagram, fuera del contenedor).
    Precios, fotos y enlaces se leen de las tarjetas nativas de "productos destacados"; lo que no está en la página va en CFG.
    Falla abierta: la clase html.mshn-on (que oculta lo repetido y reordena) se pone recién cuando todo se dibujó bien.
    Para probar fechas: window.msAhora = <ms> antes del script. */
@@ -94,8 +94,9 @@
     C + '[data-store="home-banner-categories"]{order:7}' +
     C + 'body.template-home .js-home-sections-container>[data-store="home-banner-categories"]{order:7}' +
     C + '#mshn-rv{order:8}' +
-    C + '[data-store="home-image-text-module"]{order:9}' +
-    C + '#msfaq{order:10}' +
+    /* el CSS del tema les pone order con más especificidad: por eso el selector largo */
+    C + 'body.template-home .js-home-sections-container>#msfaq{order:9}' +
+    C + 'body.template-home .js-home-sections-container>[data-store="home-image-text-module"]{order:10}' +
     C + '.js-nubesdk-slot{order:20}' +
     C + '#msel,' + C + '#mscmp,' + C + '#ms3p,' + C + '.section-video-home,' + C + '.section-informative-banners,' + C + 'section.msrv,' + C + '[data-store="home-products-featured"],' + C + '.mshn-off{display:none!important}' +
     /* franja de confianza: grilla 2x2 (4 en PC), sin caja */
@@ -167,8 +168,14 @@
     '.mshn-v{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}' +
     '.mshn-v figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#e9e5da;box-shadow:var(--ms-s1)}' +
     '.mshn-v video{display:block;width:100%;height:100%;object-fit:cover}' +
-    '.mshn-v figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));color:#fff;font:700 14px/1.2 "Plus Jakarta Sans",Inter,sans-serif}' +
-    '@media(min-width:768px){.mshn-v{grid-template-columns:repeat(4,1fr);gap:16px}.mshn-v figcaption{padding:40px 16px 14px;font-size:16px}}' +
+    '.mshn-v a{display:block;height:100%;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}.mshn-v video{pointer-events:none}' +
+    '.mshn-v .cp{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:28px 12px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6));color:#fff;font:700 14px/1.2 "Plus Jakarta Sans",Inter,sans-serif}' +
+    '.mshn-v .cp svg{flex:none;width:16px;height:16px;transition:transform .16s var(--ms-ease)}' +
+    '.mshn-v a[href]{transition:transform .16s var(--ms-ease)}.mshn-v a[href]:active{transform:scale(.98)}.mshn-v a:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:14px}' +
+    '@media(hover:hover){.mshn-v video{transition:transform .4s}.mshn-v a[href]:hover video{transform:scale(1.04)}.mshn-v a[href]:hover .cp svg{transform:translateX(3px)}}' +
+    '@media(min-width:768px){.mshn-v{grid-template-columns:repeat(4,1fr);gap:16px}.mshn-v .cp{padding:40px 16px 16px;font-size:16px}}' +
+    /* los usos en video llevan a su categoría: la fila de fotos del tema sobra */
+    C.trim() + '.mshn-uso [data-store="home-banner-categories"]{display:none!important}' +
     '#mshn-rv figure{flex:0 0 280px;max-width:86%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:12px;min-height:168px;padding:16px;background:#fff;border:1px solid var(--ms-linea);border-radius:14px;box-shadow:var(--ms-s1);box-sizing:border-box}' +
     '#mshn-rv blockquote{margin:0;padding:0;border:0;quotes:none;font:400 15px/1.5 Inter,sans-serif;font-style:normal;color:var(--ms-azul);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}' +
     '#mshn-rv figcaption{display:flex;align-items:center;gap:10px;margin-top:auto}' +
@@ -188,20 +195,23 @@
     C + '#msfaq .w{max-width:1120px;padding:0 16px}' +
     C + '#msfaq h2{font:700 22px/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}' +
     C + '#msfaq .sb{font:400 14px/1.45 Inter,sans-serif;color:var(--ms-azul-70);margin:0 0 16px}' +
-    C + '#msfaq details{max-width:760px;padding:0;border-top:1px solid var(--ms-linea);border-bottom:0}' +
+    C + '#msfaq details{padding:0;border-top:1px solid var(--ms-linea);border-bottom:0}' +
     C + '#msfaq details:last-of-type{border-bottom:1px solid var(--ms-linea)}' +
     C + '#msfaq summary{box-sizing:border-box;align-items:center;gap:12px;min-height:56px;padding:16px 0;font:600 15.5px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul)}' +
     C + '#msfaq summary::-webkit-details-marker{display:none}' +
     C + '#msfaq summary::after,' + C + '#msfaq details[open] summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 1.75px no-repeat,linear-gradient(currentColor,currentColor) center/1.75px 18px no-repeat;transition:transform .2s var(--ms-ease)}' +
     C + '#msfaq details[open] summary::after{transform:rotate(45deg)}' +
     C + '#msfaq summary:focus-visible{outline:2px solid var(--ms-azul);outline-offset:2px}' +
-    C + '#msfaq details p{margin:0;padding:0 32px 18px 0;font:400 15px/1.6 Inter,sans-serif;color:var(--ms-azul-70)}' +
+    C + '#msfaq details p{max-width:680px;margin:0;padding:0 32px 18px 0;font:400 15px/1.6 Inter,sans-serif;color:var(--ms-azul-70)}' +
     '@supports selector(::details-content){' + C + '#msfaq details::details-content{block-size:0;overflow:clip;transition:block-size .24s var(--ms-ease),content-visibility .24s allow-discrete}' + C + '#msfaq details[open]::details-content{block-size:auto}}' +
     C + '#msfaq .wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:24px;padding:0 16px;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff;font:700 14.5px/1 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul)!important;text-decoration:none!important}' +
     C + '#msfaq .wa:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2712%27 fill=%27%2325D366%27/%3E%3Cpath d=%27M12 4.6a7.4 7.4 0 0 0-6.3 11.2L4.6 19.6l3.9-1a7.4 7.4 0 1 0 3.5-14z%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.6%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M9.3 8.6c.3-.4.7-.3.9 0l.7 1.1c.2.3.1.6-.1.8l-.4.5c.5 1 1.3 1.8 2.4 2.4l.5-.4c.2-.2.6-.3.8-.1l1.1.7c.3.2.4.6.1.9-.7.9-1.7 1.1-2.7.7-2.2-.8-3.6-2.3-4.3-4.3-.2-.8.2-1.5 1-2.3z%27 fill=%27%23fff%27/%3E%3C/svg%3E") center/contain no-repeat}' +
     /* matías y franco y reseñas: separación pareja */
     C + 'section.msrv{margin-top:0}' +
-    C + '.mshn-fq{display:none!important}' +
+    '@media(max-width:1023px){' + C + '.mshn-fq{display:none!important}}' +
+    /* PC: título y WhatsApp a la izquierda, las preguntas ocupan el resto */
+    '@media(min-width:1024px){' + C + '#msfaq .w{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:64px}' +
+      C + '#msfaq .w>h2,' + C + '#msfaq .w>.sb,' + C + '#msfaq .w>.wa{grid-column:1;justify-self:start}' + C + '#msfaq .w>.wa{align-self:start;margin-top:8px}' + C + '#msfaq .mshn-qs{grid-column:2;grid-row:1/4}}' +
     '@media(min-width:768px){' +
       '.mshn{padding:36px 24px}' +
       '.mshn h2{font-size:26px;line-height:1.2}.mshn .sb{font-size:16px;line-height:1.5;margin-bottom:24px}' +
@@ -255,16 +265,15 @@
     s.id = 'mshn-elegi'; s.className = 'mshn';
     function card(p, tag, of3, rows, btn, cls) {
       return '<div class="mshn-c"><a class="im" href="' + esc(p.u) + '" aria-label="' + esc(p.n) + '"' + (p.i ? ' style="background-image:url(' + esc(p.i) + ')"' : '') + '></a>' +
-        '<div class="bd">' + tag + '<div class="nm">' + esc(p.n.replace(/ MySearch$/i, '')) + '</div><div class="pr">' + money(Math.round(p.p * (1 - CFG.transf))) + '<small>por transferencia</small></div><div class="pt">' + money(p.p) + ' con tarjeta</div>' +
-        '<div class="of3">' + of3 + '</div><dl>' + rows + '</dl><a class="mshn-btn ' + cls + '" href="' + esc(p.u) + '">' + btn + '</a></div></div>';
+        '<div class="bd">' + tag + '<div class="nm">' + esc(p.n.replace(/ MySearch$/i, '')) + '</div><div class="pr">' + money(Math.round(p.p * (1 - CFG.transf))) + '<small>por transferencia</small></div>' + (of3 ? '<div class="of3">' + of3 + '</div>' : '') + '<div class="pt">' + money(p.p) + ' con tarjeta</div>' + (of3 ? '' : '<div class="of3">&nbsp;</div>') + '<dl>' + rows + '</dl><a class="mshn-btn ' + cls + '" href="' + esc(p.u) + '">' + btn + '</a></div></div>';
     }
     function fila(t, v) { return '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>'; }
-    var of3 = L.x3 || ('3 por ' + money(2 * L.p));
+    var of3 = '3 por ' + money(Math.round(2 * L.p * (1 - CFG.transf)));
     s.innerHTML = '<div class="w"><h2>Elegí el tuyo</h2><p class="sb">Dos formatos, la misma tranquilidad.</p><div class="mshn-g">' +
       card(L, '<span class="tg of">3x2</span>', esc(of3),
         fila('Ideal para', 'Llaves, auto, mascota, mochila') + fila('Batería', '10 a 12 meses · pila reemplazable') + fila('Tamaño', '32 mm'),
         'Ver localizador', 'a') +
-      card(T, '<span class="tg nu">Nuevo</span>', '&nbsp;',
+      card(T, '<span class="tg nu">Nuevo</span>', '',
         fila('Ideal para', 'Billetera, documentos, valija') + fila('Batería', '3 a 6 meses · recargable') + fila('Tamaño', '1,8 mm de espesor'),
         'Ver tarjeta', 'a') +
       '</div></div>';
@@ -280,7 +289,7 @@
     function cu(p) { return '<i' + (p && p.i ? ' style="background-image:url(' + esc(p.i) + ')"' : '') + '></i>'; }
     var s = d.createElement('section');
     s.id = 'mshn-kit';
-    s.innerHTML = '<div class="mshn-k"><div class="bn"><span>Kit Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis</span></div>' +
+    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Kit Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis</span></div>' +
       '<div class="bd"><div class="t"><b>Kit: ' + CFG.kit.locs + ' localizadores + tarjeta + ' + CFG.kit.keytags + '&nbsp;Key&nbsp;Tag</b>' +
       '<span><strong>' + money(tr) + '</strong> por transferencia' + (pct > 0 ? ' · ' + pct + '% menos que por separado' : '') + '</span></div>' +
       '<div class="cx" aria-hidden="true">' + cu(L) + '<u>+</u>' + cu(T) + '<u>+</u>' + cu(K) + '</div>' +
@@ -311,7 +320,7 @@
     s.id = 'mshn-vid'; s.className = 'mshn';
     s.innerHTML = '<div class="w"><h2>Así lo usan</h2><p class="sb">Va donde lo necesites.</p><div class="mshn-v">' +
       us.map(function (u) {
-        return '<figure><video muted playsinline loop preload="metadata" poster="' + CFG.usos + u[0] + '.webp" data-src="' + CFG.usos + u[0] + '.mp4" aria-label="' + u[1] + '"></video><figcaption>' + u[1] + '</figcaption></figure>';
+        return '<figure><a data-uso="' + u[0] + '"><video muted playsinline loop preload="metadata" poster="' + CFG.usos + u[0] + '.webp" data-src="' + CFG.usos + u[0] + '.mp4" aria-label="' + u[1] + '"></video><span class="cp"><span>' + u[1] + '</span></span></a></figure>';
       }).join('') + '</div></div>';
     var vs = [].slice.call(s.querySelectorAll('video'));
     var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -342,12 +351,41 @@
     return s;
   }
 
+  // Los videos toman el link de las tarjetas "¿Qué querés cuidar?" del tema. Si falta alguno, quedan las dos secciones como estaban.
+  function unir() {
+    var v = $('#mshn-vid'), b = $('[data-store="home-banner-categories"]');
+    if (!v || !b || H.classList.contains('mshn-uso')) return;
+    var us = { auto: [/vehiculo|auto/, 'Auto y moto'], perro: [/mascota/, 'Mascota'], llaves: [/llaves/, 'Llaves y mochila'], billetera: [/billetera/, 'Billetera y documentos'] };
+    var ls = [].slice.call(b.querySelectorAll('a[href]')), as = [].slice.call(v.querySelectorAll('a[data-uso]'));
+    var hs = as.map(function (a) {
+      var l = ls.filter(function (x) { return us[a.getAttribute('data-uso')][0].test(x.getAttribute('href').replace(/\/$/, '').split('/').pop()); })[0];
+      return l && l.getAttribute('href');
+    });
+    if (!hs.length || hs.some(function (h) { return !h; })) return;
+    as.forEach(function (a, i) {
+      var t = us[a.getAttribute('data-uso')][1];
+      a.href = hs[i];
+      a.setAttribute('aria-label', t);
+      $('.cp', a).innerHTML = '<span>' + t + '</span>' + svg('chev', 16, 2.25);
+    });
+    $('h2', v).textContent = '¿Qué querés cuidar?';
+    $('.sb', v).textContent = 'Tocá y mirá cuál te conviene.';
+    H.classList.add('mshn-uso');
+  }
+
   /* ---- retoques de texto en bloques nativos o del sello (idempotentes) ---- */
   function retoques() {
+    unir();
     [].slice.call(d.querySelectorAll('[data-store="home-banner-categories"] h2')).forEach(function (h) {
       if (/tener localizado/i.test(h.textContent)) h.textContent = '¿Qué querés cuidar?';
     });
     var q = $('#msfaq');
+    var ds = q ? [].slice.call(q.querySelectorAll('.w>details')) : [];
+    if (ds.length) {
+      var qs = d.createElement('div'); qs.className = 'mshn-qs';
+      ds[0].parentNode.insertBefore(qs, ds[0]);
+      ds.forEach(function (x) { qs.appendChild(x); });
+    }
     if (q) [].slice.call(q.querySelectorAll('details')).forEach(function (x) {
       var t = (($('summary', x) || {}).textContent || '');
       if (/abono|Android/i.test(t)) x.classList.add('mshn-fq');
@@ -381,7 +419,7 @@
       if (window.console) console.error('home-nueva.js', e);
       var o = d.querySelectorAll('#mshn-conf,#mshn-elegi,#mshn-vid,#mshn-kit,#mshn-acc,#mshn-rv');
       [].forEach.call(o, function (n) { n.parentNode && n.parentNode.removeChild(n); });
-      H.classList.remove('mshn-on');
+      H.classList.remove('mshn-on', 'mshn-uso');
       hecho = false; obs && obs.disconnect();
     }
   }

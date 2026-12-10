@@ -37,6 +37,7 @@
       loc3: 'https://media.mysearchoficial.com/packs/loc-3.webp',
       tarj: 'https://media.mysearchoficial.com/packs/tarj-1.webp',
       tarj3: 'https://media.mysearchoficial.com/packs/tarj-3.webp',
+      kit: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp',
       key: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/ms-th-keytag.jpg',
       app: { iOS: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-app-findmy.png', Android: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-app-findhub.png' }
     },
@@ -409,6 +410,7 @@
       S + ' .p-ap,#msp-hoja .p-ap{text-align:right;white-space:nowrap;line-height:1.15}' +
       S + ' .p-ap s,#msp-hoja .p-ap s{display:block;font:500 11.5px ' + IN + ';color:var(--ms-a45)}' +
       S + ' .p-ap strong,#msp-hoja .p-ap strong{display:block;font:800 15px ' + JK + '}' +
+      S + ' .p-ap small,#msp-hoja .p-ap small{display:block;margin-top:2px;font:500 11.5px ' + IN + ';color:var(--ms-a70,#5a6880)}' +
       S + ' .p-vs,#msp-hoja .p-vs{grid-column:1 / -1;display:flex;flex-direction:column;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--ms-linea);cursor:default}' +
       S + ' .p-vr,#msp-hoja .p-vr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0}' +
       S + ' .p-vl,#msp-hoja .p-vl{flex:none;min-width:48px;font:600 12px ' + IN + ';color:var(--ms-a70)}' +
@@ -576,7 +578,7 @@
     }
     function htmlFila(a, modo) {
       var c = a.cfg, v = a.v, on = !!(est.accs[c.k] && est.accs[c.k].on), im = a.A.img ? 'background-image:url(' + esc(a.A.img) + ')' : '';
-      var pr = '<strong>' + plata(v.precio) + '</strong>';
+      var pr = '<strong>' + plata(v.transf) + '</strong><small>' + plata(v.precio) + ' con tarjeta</small>';
       var sel = '';
       if (on) {
         c.props.forEach(function (nom, i) {
@@ -650,7 +652,7 @@
       if (fb !== ultimo) {
         ultimo = fb;
         bar.className = (est.k === 'kit' ? 'k ' : '') + (bar.className.indexOf('on') > -1 ? 'on' : '');
-        bSm.textContent = nom; bPr.textContent = plata(tot); bIm.style.backgroundImage = 'url(' + sel.thumb + ')';
+        bSm.textContent = nom; bPr.textContent = plata(tot); bIm.style.backgroundImage = 'url(' + (est.k === 'kit' ? CFG.img.kit : sel.thumb) + ')';
         bBtn.disabled = est.agregando || sinActual; bBtn.classList.toggle('p-off', sinActual); bBtn.innerHTML = est.agregando ? IC.spin : sinActual ? 'Sin stock' : 'Agregar'; bBtn.setAttribute('aria-label', est.agregando ? 'Agregando' : sinActual ? 'Sin stock' : 'Agregar al carrito');
       }
       barraRaf();

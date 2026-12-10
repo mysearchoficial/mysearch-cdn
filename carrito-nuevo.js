@@ -73,7 +73,7 @@
     '.msn-r .nm{display:block;font:700 14.5px/1.3 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ms-azul);text-decoration:none}' +
     '.msn-r .vr{display:block;margin-top:2px;font:400 12.5px/1.35 Inter,sans-serif;color:var(--ms-azul-70)}' +
     '.msn-r .pz{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:6px}.msn-r .pz b{font:700 15px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}' +
-    '.msn-r .pz s{font:400 12.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45)}' +
+    '.msn-r .pz small{font:500 12px/1.2 Inter,sans-serif;color:var(--ms-azul-70)}.msn-r .pt{display:block;margin-top:2px;font:400 12.5px/1.3 Inter,sans-serif;color:var(--ms-azul-70);font-variant-numeric:tabular-nums}' +
     '.msn-r .ah{display:block;margin-top:3px;font:600 12.5px/1.3 Inter,sans-serif;color:var(--ms-ok)}' +
     '.msn-r .ch{display:inline-block;max-width:100%;margin:0 0 4px;padding:2px 6px;border-radius:4px;background:var(--ms-lima);font:700 10px/14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}' +
     '.msn-r .msn-ac{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}' +
@@ -96,6 +96,7 @@
     '.msn-sug .s-t{flex:1 1 auto;min-width:0}.msn-sug .s-t b{display:block;font:700 14.5px/1.25 "Plus Jakarta Sans",Inter,sans-serif}' +
     '.msn-sug .s-t span.h{display:block;margin-top:2px;font:400 12.5px/1.35 Inter,sans-serif;color:var(--ms-azul-70)}' +
     '.msn-sug .s-p{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.msn-sug .s-p em{font:700 14.5px/1 "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}.msn-sug .s-p em.gr{color:var(--ms-ok)}' +
+    '.msn-sug .s-p em{text-align:right}.msn-sug .s-p em small{display:block;margin-top:4px;font:400 11.5px/1 Inter,sans-serif;letter-spacing:0;color:var(--ms-azul-70)}' +
     '.msn-sug .sw{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.msn-sug .sw small{font:500 12.5px/1 Inter,sans-serif;color:var(--ms-azul)}' +
     '.msn-sug .sw button{flex:none;width:24px;height:24px;padding:0;border:1px solid var(--ms-linea-2);border-radius:50%;cursor:pointer;transition:box-shadow .16s var(--ms-ease)}' +
     '.msn-sug .sw button[aria-checked=true]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ms-azul)}' +
@@ -111,10 +112,10 @@
     P + '.cart-shipping-costs-container{font:400 14px/1.4 Inter,sans-serif!important;color:var(--ms-azul-70)}' +
     P + '.cart-shipping-costs-price{font:500 14px/1.4 Inter,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--ms-azul);opacity:1!important}' +
     P + '.cart-total{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 8px!important;padding-top:12px;border-top:1px solid var(--ms-linea)}' +
-    P + '.cart-total-label{font:700 17px/1.2 "Plus Jakarta Sans",Inter,sans-serif!important;color:var(--ms-azul)}' +
-    P + '.cart-total-price{font:800 22px/1.1 "Plus Jakarta Sans",Inter,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ms-azul);width:auto;flex:none;padding:0 2px}' +
-    '.msn-transf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px;padding:10px 12px;border-radius:10px;background:rgba(31,138,76,.08);font:600 14px/1.3 Inter,sans-serif}' +
-    '.msn-transf b{flex:none;font:800 19px/1.1 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ms-ok)}' +
+    P + '.cart-total-label{font:500 14px/1.4 Inter,sans-serif!important;color:var(--ms-azul-70)}' +
+    P + '.cart-total-price{font:600 15px/1.3 Inter,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--ms-azul);width:auto;flex:none;padding:0 2px}' +
+    '.msn-transf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;padding:14px 12px;border-radius:10px;background:rgba(31,138,76,.08);font:700 15.5px/1.25 "Plus Jakarta Sans",Inter,sans-serif}' +
+    '.msn-transf b{flex:none;font:800 24px/1.1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ms-ok)}' +
     '.msn-tnota{margin:0 0 12px;font:400 12.5px/1.35 Inter,sans-serif;color:var(--ms-azul-70)}' +
     'html.msn-on #modal-cart .js-ajax-cart-submit{margin-left:0;margin-right:0}' +
     'html.msn-on #modal-cart .js-ajax-cart-submit .btn-primary{box-sizing:border-box;height:56px;border:0;border-radius:10px;background:var(--ms-azul);color:#fff;font:700 17px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.01em;box-shadow:var(--ms-s-btn);transition:background-color .16s var(--ms-ease),transform .16s var(--ms-ease)}' +
@@ -233,6 +234,11 @@
     var cols = K.map(function (l) { return l.vt; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
     return lt + ', ' + (A.n > 1 ? A.n + ' tarjetas' : 'tarjeta') + ' y ' + nK + ' Key Tag' + (cols.length ? ' (' + cols.join(', ') + ')' : '');
   }
+  // El precio que se promociona es el de transferencia; el de tarjeta va chico al lado (pedido de Carlos, 10/12/2026).
+  function conTransf(n) { return n * (1 - CFG.transf); }
+  function precioFila(n) {
+    return '<span class="pz" data-lista="' + Math.round(n) + '"><b>' + plata(conTransf(n)) + '</b><small>por transferencia</small></span><span class="pt">' + plata(n) + ' con tarjeta</span>';
+  }
   function filaKit(A) {
     var por = function (k) { return A.kit.filter(function (l) { return l.k === k; })[0]; };
     var imgs = ['L', 'KT', 'K'].map(por).filter(Boolean).map(function (l) { return '<img alt="" src="' + esc(l.img) + '">'; }).join('');
@@ -241,20 +247,19 @@
     return '<div class="msn-r kit" data-kit="' + esc(JSON.stringify(quitar)) + '"><div class="im kim">' + imgs + '</div><div class="tx">' +
       (pct >= 5 ? '<span class="kb">' + pct + '% off</span>' : '') +
       '<span class="nm">' + esc(CFG.kitNombre) + (A.n > 1 ? ' ×' + A.n : '') + '</span><span class="vr">' + esc(composicion(A)) + '</span>' +
-      '<span class="pz"><b>' + plata(A.precio) + '</b>' + (ah > 0 ? '<s>' + plata(A.lista) + '</s>' : '') + '</span>' +
-      (ah > 0 ? '<span class="ah">Ahorrás ' + plata(ah) + '</span>' : '') +
+      precioFila(A.precio) + (ah > 0 ? '<span class="ah">Ahorrás ' + plata(conTransf(ah)) + '</span>' : '') +
       '</div><div class="msn-ac"><button type="button" class="qt" data-a="quitarkit">Quitar</button></div></div>';
   }
   function filaLinea(l, conKit) {
-    var q = l.ex, dto = l.dto || 0, pr = q * l.unit - dto, cmp = dto ? q * l.unit : l.cmpU ? q * l.cmpU : 0;
+    var q = l.ex, dto = l.dto || 0, pr = q * l.unit - dto;
     var vr = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : l.k === 'KT' ? '' : l.vt;
     if (conKit && l.kq) vr = (vr ? vr + ' · ' : '') + 'además del kit';
     var chip = l.k === 'L' && l.lab && !(conKit && l.kq) ? '<span class="ch">' + esc(l.lab) + '</span>' : '';
     return '<div class="msn-r" data-id="' + esc(l.id) + '" data-q="' + l.q + '" data-ex="' + q + '" data-m="' + (l.modal ? 1 : 0) + '">' +
       '<a class="im" href="' + esc(l.href) + '"><img alt="" src="' + esc(l.img) + '"></a><div class="tx">' + chip +
       '<a class="nm" href="' + esc(l.href) + '">' + esc(l.nom) + '</a>' + (vr ? '<span class="vr">' + esc(vr) + '</span>' : '') +
-      '<span class="pz"><b>' + (dto && pr <= 0 ? 'Gratis' : plata(pr)) + '</b>' + (cmp > pr + 1 ? '<s>' + plata(cmp) + '</s>' : '') + '</span>' +
-      (dto ? '<span class="ah">' + (pr <= 0 ? 'De regalo con el 3x2' : 'Ahorrás ' + plata(dto)) + '</span>' : '') + '</div>' +
+      (dto && pr <= 0 ? '<span class="pz" data-lista="0"><b>Gratis</b></span>' : precioFila(pr)) +
+      (dto ? '<span class="ah">' + (pr <= 0 ? 'De regalo con el 3x2' : 'Ahorrás ' + plata(conTransf(dto))) + '</span>' : '') + '</div>' +
       '<div class="msn-ac"><div class="msn-st"><button type="button" data-a="menos" aria-label="Uno menos"' + (q <= 1 && !l.kq ? ' disabled' : '') + '>' + MENOS + '</button>' +
       '<span>' + q + '</span><button type="button" data-a="mas" aria-label="Uno más">' + MAS + '</button></div>' +
       '<button type="button" class="qt" data-a="quitar">Quitar</button></div></div>';
@@ -392,10 +397,10 @@
   function totales(ctx, tot, prod, envio) {
     if (/,00\s*$/.test(tot.textContent)) tot.textContent = tot.textContent.trim().replace(/,00$/, '');
     var fila = tot.closest('.cart-total') || tot.parentNode;
-    cambiar(ctx.querySelector('.cart-total-label'), 'Total');
+    cambiar(ctx.querySelector('.cart-total-label'), 'Total con tarjeta');
     var tr = despues(fila, 'msn-transf');
-    poner(tr, '<span>Con transferencia</span><b>' + plata(prod * (1 - CFG.transf) + envio) + '</b>');
-    poner(despues(tr, 'msn-tnota', 'p'), 'Pagás 10% menos. Lo elegís en el próximo paso.');
+    poner(tr, '<span>Total por transferencia</span><b>' + plata(conTransf(prod) + envio) + '</b>');
+    poner(despues(tr, 'msn-tnota', 'p'), 'Es 10% menos. Elegís cómo pagar en el próximo paso.');
   }
 
   /* Agregando: lo avisa carrito-lateral.js */
@@ -539,15 +544,15 @@
     el.className = 'msn-sug';
     if (r.t === 'x2') {
       nom = 'Sumá ' + r.falta + (r.falta > 1 ? ' localizadores ' : ' localizador ') + cel(r.v.option0);
-      ayuda = 'Llevá 3 y pagás 2: los 3 por ' + plata(r.total) + (r.total >= CFG.envio ? ' y envío gratis.' : '.');
-      if (r.falta === 1) { precioTxt = 'Gratis'; gr = true; } else precioTxt = '+' + plata(r.unit);
+      ayuda = 'Llevá 3 y pagás 2: los 3 por ' + plata(conTransf(r.total)) + ' con transferencia' + (r.total >= CFG.envio ? ' y envío gratis.' : '.');
+      if (r.falta === 1) { precioTxt = 'Gratis'; gr = true; } else precioTxt = '+' + plata(conTransf(r.unit)) + '<small>' + plata(r.unit) + ' con tarjeta</small>';
       img = r.v.image_url;
       el.setAttribute('data-post', JSON.stringify([['add_to_cart', CFG.ids.L], ['variation[0]', r.v.option0], ['quantity', r.falta]]));
     } else {
       var vs = r.vs, pref = CFG.preferida[r.k], v0 = vs.filter(function (z) { return z.option0 === pref; })[0] || vs[0];
       nom = CFG.nombres[r.k];
       ayuda = r.otro ? 'Para el localizador que te queda sin accesorio.' : CFG.razones[r.k];
-      precioTxt = plata(precio(v0)); img = v0.image_url;
+      precioTxt = plata(conTransf(precio(v0))) + '<small>' + plata(precio(v0)) + ' con tarjeta</small>'; img = v0.image_url;
       var col = vs.every(function (z) { return z.option0 && !z.option1 && CFG.colores[String(z.option0).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')]; });
       if (vs.length > 1 && col) {
         sel = '<div class="sw" role="radiogroup" aria-label="Color">' + vs.map(function (z, i) {

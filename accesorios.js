@@ -161,7 +161,7 @@
     '#msac-z .a-qt button{display:flex;align-items:center;justify-content:center;width:44px;height:40px;margin:0;padding:0;border:0;background:#fff;color:' + AZ + ';font:600 20px/1 Inter,sans-serif;cursor:pointer}' +
     '#msac-z .a-qt button:disabled{color:#8d97a8;cursor:default}#msac-z .a-qt button:focus-visible{outline:3px solid #5b8def;outline-offset:-3px}' +
     '#msac-z .a-qt output{display:block;min-width:36px;text-align:center;font:700 15px "Plus Jakarta Sans",Inter,sans-serif;color:' + AZ + '}' +
-    '#msac-z .a-ap{text-align:right;white-space:nowrap;line-height:1.15}#msac-z .a-ap strong{display:block;font:800 15px "Plus Jakarta Sans",Inter,sans-serif}' +
+    '#msac-z .a-ap{text-align:right;white-space:nowrap;line-height:1.15}#msac-z .a-ap small{display:block;margin-top:2px;font:500 11.5px Inter,sans-serif;color:#5a6880}#msac-z .a-ap strong{display:block;font:800 15px "Plus Jakarta Sans",Inter,sans-serif}' +
     '#msac-z .a-ar .msac-add{min-width:76px;height:44px;margin:0;padding:0 10px;border:1.5px solid ' + AZ + ';border-radius:10px;background:#fff;color:' + AZ + ';font:700 13.5px Inter,sans-serif;cursor:pointer}' +
     '#msac-z .a-ar .msac-add[disabled]{opacity:.6;cursor:default}' +
     '@media(max-width:374px){#msac-z .a-hd{column-gap:8px;padding:11px 9px}#msac-z .a-pr strong{font-size:19px}#msac-z .a-ar{grid-template-columns:48px minmax(0,1fr) auto;row-gap:6px}#msac-z .a-ar .msac-add{grid-column:1 / -1}}';
@@ -311,14 +311,14 @@
   }
   // Precio del producto de «Completá»: se lee de su ficha una vez por sesión.
   function precioCompl() {
-    var c = C.con, k = 'msac-p-' + c.id + (N ? 'n2' : ''), z = d.getElementById('msac-z');
+    var c = C.con, k = 'msac-p-' + c.id + (N ? 'n3' : ''), z = d.getElementById('msac-z');
     function poner(t) { var e = z && z.querySelector(N ? '.a-ap' : '.msac-co .cp'); if (e && t) e.innerHTML = t; }
     try { var g = sessionStorage.getItem(k); if (g) return poner(g); } catch (e) {}
     fetch(c.url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
       var doc = new DOMParser().parseFromString(h, 'text/html'), v = variantes(doc)[0];
       if (!v) return;
       var s = v.compare_at_price_number > v.price_number ? '<s>' + plata(v.compare_at_price_number) + '</s>' : '';
-      var t = N ? '<strong>' + plata(v.price_number) + '</strong>' : plata(v.price_number) + s;
+      var t = N ? '<strong>' + plata(transf(v)) + '</strong><small>' + plata(v.price_number) + ' con tarjeta</small>' : plata(v.price_number) + s;
       try { sessionStorage.setItem(k, t); } catch (e) {}
       poner(t);
     }).catch(function () {});
