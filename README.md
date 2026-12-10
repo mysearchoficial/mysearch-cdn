@@ -40,10 +40,10 @@ Las imágenes son `explica/navidad-v3-*.webp`, en media.mysearchoficial.com. Se 
 
 ## Carga en dos partes (desde el 10/12/2026)
 `build.sh` arma dos archivos y el sello carga los dos, con el mismo commit:
-- `ms.js`: lo que se ve primero (encabezado y portada). Va con `fetchpriority="high"`.
+- `ms.js`: lo que se ve primero (encabezado y portada). Solo se adelanta en la portada; en las demás páginas lo llama `ms-resto.js`. No ponerle `fetchpriority`: en las fichas le gana a la foto.
 - `ms-resto.js`: fichas, carrito, páginas, pulido y el resto de Navidad.
 
-Con un solo archivo, la portada esperaba a bajar 146 KB y en un celular lento tardaba unos 8 segundos en aparecer; así tarda unos 3,5. Un módulo nuevo va en `ms-resto.js`, salvo que dibuje lo primero que se ve. Si alguno de los dos no carga, su `onerror` pone `html.ms-no`.
+Con un solo archivo, la portada esperaba a bajar 146 KB y en un celular lento tardaba unos 8 segundos en aparecer; así tarda unos 4. Un módulo nuevo va en `ms-resto.js`, salvo que dibuje lo primero que se ve. Si alguno de los dos no carga, su `onerror` pone `html.ms-no`.
 
 ## Pulido general
 - `pulido.js` va después de `carrito-nuevo.js` y antes de `navidad.js`. Tiene el ancho único de toda la tienda, el pie azul, las categorías con sus preguntas, el login, Contacto, Quiénes somos y los ajustes de celular y tablet. No depende de la fecha.

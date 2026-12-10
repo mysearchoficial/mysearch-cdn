@@ -1,4 +1,6 @@
 /* My Search · ms.js — generado por build.sh, no editar a mano. */
+window.msPrimero = function () {
+window.msPrimero = null;
 
 /* ---- nuevo-flag.js ---- */
 try {
@@ -1443,3 +1445,5 @@ try {
 }();
 
 } catch (e) { if (window.console) console.error('ms.js: navidad-portada.js', e); }
+};
+if (location.pathname === '/' || location.pathname === '') window.msPrimero();

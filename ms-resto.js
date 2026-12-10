@@ -1,4 +1,5 @@
 /* My Search · ms-resto.js — generado por build.sh, no editar a mano. */
+if (window.msPrimero) window.msPrimero();
 
 /* ---- faq-plegable.js ---- */
 try {
