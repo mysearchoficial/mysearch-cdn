@@ -89,11 +89,16 @@
   function fd(c) { var f = new FormData(); c.forEach(function (x) { f.append(x[0], x[1]); }); return f; }
   function items() { try { return JSON.stringify((window.LS && LS.cart && LS.cart.items || []).map(function (i) { return i.item_id + ':' + i.quantity; })); } catch (e) { return ''; } }
 
+  function avisar(n) { try { d.dispatchEvent(new CustomEvent(n)); } catch (e) {} }
+  // El carrito lateral se abre al tocar (con "Agregando…", lo dibuja carrito-nuevo.js) y los pasos intermedios
+  // no siguen la redirección a /comprar/: el pedido ya agregó el producto y bajar la página entera costaba ~0,5 s por paso.
   window.msCarrito = function (pasos) {
     var resto = pasos.slice(0, -1), ult = pasos[pasos.length - 1];
     var p = Promise.resolve();
+    avisar('ms:agregando');
+    if (window.msNuevo) abrir();
     resto.forEach(function (c) {
-      p = p.then(function () { return fetch('/comprar/', { method: 'POST', body: fd(c), credentials: 'same-origin' }).catch(function () {}); });
+      p = p.then(function () { return fetch('/comprar/', { method: 'POST', body: fd(c), credentials: 'same-origin', redirect: 'manual' }).catch(function () {}); });
     });
     return p.then(function () {
       var J = window.jQueryNuvem, L = window.LS;
@@ -113,8 +118,9 @@
         })();
       });
     }).then(function () {
+      avisar('ms:agregado');
       if (!abrir()) location.href = '/comprar/';
-    }).catch(function () { location.href = '/comprar/'; });
+    }).catch(function () { avisar('ms:agregado'); location.href = '/comprar/'; });
   };
 }();
 

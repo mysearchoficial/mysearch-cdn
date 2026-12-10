@@ -1,0 +1,154 @@
+/* My Search · encabezado compacto — CSS avanzado de Tiendanube (tema Lima).
+   Va en el CSS avanzado de la tienda para que llegue con el primer dibujo; encabezado.js no cambia ninguna medida.
+   No depende de clases que ponga el JS: sin ms.js el encabezado se ve igual y con el aviso nativo del tema, en 36 px.
+   - Aviso: 36 px (el nativo, que ms.js reemplaza por la barra roja de igual alto).
+   - Celular y tablet (hasta 1023 px): hamburguesa, logo de 28 px, fila de 56 px (55 en celular).
+   - Escritorio (desde 1024 px): una sola fila de 64 px, logo de 32 px, menu en linea, carrito a la derecha.
+   El prefijo html:root sube la especificidad por encima de las reglas del tema. */
+
+html:root [data-nubesdk-slot="before_main_content"]{height:36px!important;min-height:36px!important;max-height:36px!important;overflow:hidden}
+
+/* carrito: solo la cantidad, sin parentesis */
+html:root #ajax-cart .btn>span.d-md-inline-block:not(.js-cart-widget-amount){display:none!important}
+html:root #ajax-cart .js-cart-widget-amount{display:inline-flex!important;position:absolute;top:-2px;right:-4px;min-width:17px;height:17px;margin:0;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#d6f367;color:#13294b;font:800 10.5px/17px Inter,sans-serif;align-items:center;justify-content:center}
+html:root #ajax-cart .btn-utility{position:relative;padding:8px!important;display:inline-flex!important;align-items:center}
+
+/* celular y tablet */
+@media(max-width:1023px){
+  html:root header.js-head-main{display:block}
+  html:root body.template-product header.js-head-main{position:static}
+  html:root header.js-head-main>.container-fluid{padding:0}
+  html:root header.js-head-main>.container-fluid>.row{margin:0;height:56px;flex-wrap:nowrap;align-items:center}
+  html:root header.js-head-main>.container-fluid>.row>.col-utility.d-md-none{display:flex!important;flex:0 0 56px;max-width:56px;padding:0 0 0 6px!important;align-items:center}
+  html:root header.js-head-main>.container-fluid>.row>.col-utility.order-1{display:none!important}
+  html:root header.js-head-main>.container-fluid>.row>.col.text-center{flex:1 1 auto;min-width:0;margin:0;padding:0;max-width:none;text-align:center}
+  html:root header.js-head-main>.container-fluid>.row>.col-utility-cart{flex:0 0 56px;max-width:56px;width:56px;padding:0 8px 0 0!important;text-align:right}
+  html:root header.js-head-main>.container-fluid>.row>.col-utility-cart .utilities-container{display:block}
+  html:root #logo{display:block;height:auto;width:100%;max-width:none}
+  html:root #logo img.logo-img{height:28px!important;width:auto!important;max-width:none!important;max-height:28px!important;margin:0!important;padding:0!important}
+  html:root header.js-head-main .js-menu-and-banners-row{display:none!important}
+}
+@media(max-width:767px){
+  html:root header.js-head-main>.container-fluid>.row{height:55px}
+}
+
+/* escritorio */
+@media(min-width:1024px){
+  html:root header.js-head-main>.container-fluid{display:flex;flex-wrap:nowrap;align-items:center;height:64px;padding:0 24px;max-width:1400px;margin:0 auto}
+  html:root header.js-head-main>.container-fluid>.row{display:contents}
+  html:root header.js-head-main>.container-fluid>.row>.col-utility.order-1{display:none!important}
+  html:root header.js-head-main>.container-fluid>.row>.col.text-center{order:1;flex:0 0 auto;width:auto;max-width:none;margin:0 28px 0 0;padding:0;text-align:left}
+  html:root #logo{display:block;height:auto;width:auto;max-width:none}
+  html:root #logo img.logo-img{height:32px!important;width:auto!important;max-width:none!important;max-height:32px!important;margin:0!important;display:block}
+  html:root header.js-head-main>.container-fluid>.row>.col-utility-cart{order:3;flex:0 0 auto;width:auto;max-width:none;padding:0;margin-left:auto}
+  html:root header.js-head-main .js-menu-and-banners-row{order:2;flex:1 1 auto;min-width:0;margin:0;border:0;height:64px;align-items:stretch}
+  html:root header.js-head-main .js-desktop-nav-col{padding:0;text-align:left;flex:1 1 auto;max-width:none}
+  html:root header.js-head-main .nav-desktop{height:64px}
+  html:root header.js-head-main .nav-desktop-list{display:flex;align-items:stretch;height:64px;padding:0;margin:0!important;overflow:visible}
+  html:root header.js-head-main .nav-desktop-list-arrow{display:none!important}
+  html:root header.js-head-main .nav-desktop-list>.nav-main-item{display:flex;align-items:center;height:64px;padding:0 13px;position:relative}
+  html:root header.js-head-main .nav-desktop-list .nav-item-container{display:flex;align-items:center;height:64px}
+  html:root header.js-head-main .nav-desktop-list>.nav-main-item>a,html:root header.js-head-main .nav-desktop-list .nav-item-container>a{display:flex;align-items:center;height:64px;padding:0;font-size:14px;font-weight:600;line-height:1;white-space:nowrap}
+  html:root header.js-head-main .nav-dropdown .desktop-dropdown{top:100%;left:0;width:max-content;min-width:230px;max-width:320px}
+}
+@media(min-width:1200px){
+  html:root header.js-head-main>.container-fluid{max-width:1140px;padding:0 15px}
+}
+@media(min-width:1400px){
+  html:root header.js-head-main>.container-fluid{max-width:1300px}
+}
+
+/* galeria de la ficha: la marca de la miniatura activa va por dentro (antes era un box-shadow de 2 px por fuera,
+   y el contenedor del swiper, con overflow:hidden, la recortaba arriba y a los lados). Pisa las reglas de la galeria del contenido. */
+@media(min-width:768px){
+  html:root body.template-product [data-store^="product-image"] .js-swiper-product-thumbs{padding:4px}
+  html:root body.template-product [data-store^="product-image"] .product-thumb{position:relative}
+  html:root body.template-product [data-store^="product-image"] .product-thumb.selected{box-shadow:none}
+  html:root body.template-product [data-store^="product-image"] .product-thumb::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;box-sizing:border-box;border:2px solid #13294b;border-radius:10px;opacity:0;pointer-events:none;z-index:2}
+  html:root body.template-product [data-store^="product-image"] .product-thumb.selected::after{opacity:1}
+  html:root body.template-product [data-store^="product-image"] .js-video-thumb .embed-responsive{position:absolute;left:0;top:0;right:0;bottom:0;width:auto;height:auto;padding:0}
+  html:root body.template-product [data-store^="product-image"] .js-video-thumb .embed-responsive::before{display:none}
+  html:root body.template-product [data-store^="product-image"] .js-video-thumb .js-video-image,html:root body.template-product [data-store^="product-image"] .js-video-thumb .js-video-image img{position:absolute;left:0;top:0;width:100%;height:100%}
+  html:root body.template-product [data-store^="product-image"] .js-video-thumb .js-video-image img{object-fit:cover;padding:0}
+}
+/* My Search · contenido que ms.js reemplaza al cargar - CSS avanzado de Tiendanube (tema Lima).
+   Llega con el primer dibujo: la pagina ya sale con la geometria final y lo nativo que ms.js reemplaza se esconde sin dejar saltos.
+   Anti-flicker: visibility:hidden con salida de emergencia (animacion a los 4 s). ms.js lo saca antes con html.msp-on / html.msac-on.
+   No depende de clases que ponga el JS para mostrarse. */
+
+@keyframes ms-ver{to{visibility:visible}}
+/* ficha: galeria a sangre en celular (igual que galeria.js) */
+@media(max-width:767px){
+  body.template-product #single-product{padding-top:0!important}
+  body.template-product [data-store^="product-image"]>.col-md-2{display:none}
+  body.template-product [data-store^="product-image"] .product-image-container{padding:0;position:relative;background:#efece3}
+  body.template-product [data-store^="product-image"] .js-swiper-product{margin:0!important;border-radius:0;background:#efece3}
+  body.template-product [data-store^="product-image"] .js-product-slide{background:#efece3}
+}
+/* resena: lugar reservado hasta que la pagina la dibuja (alto + margen finales) y medida final */
+@media(max-width:767px){
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) .page-header:not(:has(#mspx))::before{content:"";display:block;height:60px}
+  body.template-product:is(:has([data-store^="product-image-334472039"]),:has([data-store^="product-image-334472089"]),:has([data-store^="product-image-334472124"]),:has([data-store^="product-image-375889757"]),:has([data-store^="product-image-375890360"])) .page-header:not(:has(#mspx))::before{content:"";display:block;height:76px}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx{padding:6px 12px!important;margin-bottom:8px!important}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx .t>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx .t small{font-size:12.5px}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx .go{font-size:13px}
+}
+@media(min-width:768px){
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"]),:has([data-store^="product-image-334472039"]),:has([data-store^="product-image-334472089"]),:has([data-store^="product-image-334472124"]),:has([data-store^="product-image-375889757"]),:has([data-store^="product-image-375890360"])) .page-header:not(:has(#mspx))::before{content:"";display:block;height:76px}
+}
+@media(min-width:1024px){
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) .page-header:not(:has(#mspx))::before{height:24px}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx{margin:0 0 4px;padding:0;border:0;box-shadow:none;background:none;max-width:none}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx .t{justify-content:flex-start;gap:14px}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx .t>div{display:flex;align-items:center;gap:8px}
+  body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) #mspx small{margin:0}
+  body.template-product .section-single-product h1.js-product-name{margin:0 0 4px}
+}
+/* ficha en dos columnas desde 1024 px (igual que encabezado.js) */
+@media(min-width:1024px){
+  html:root body.template-product .section-single-product{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:start}
+  html:root body.template-product .section-single-product>*{grid-column:1/-1}
+  html:root body.template-product .section-single-product>.col-md-8{grid-column:1;grid-row:1;max-width:none;width:auto;min-width:0;padding-right:20px;align-self:stretch}
+  html:root body.template-product .section-single-product>.col{grid-column:2;grid-row:1;max-width:none;width:auto;min-width:0;padding-top:0;align-self:start}
+  html:root body.template-product .section-single-product>#product-description{grid-column:1/-1;grid-row:2}
+}
+body.template-product .section-single-product>.col>.labels{display:none}
+body.template-product [data-store^="product-image"] .js-swiper-product{margin-bottom:0!important}
+@media(min-width:768px){
+  body.template-product [data-store^="product-image"] .js-swiper-product{border-radius:14px;background:#efece3;box-shadow:0 1px 2px rgba(19,41,75,.05),0 6px 16px -6px rgba(19,41,75,.10);border:1px solid rgba(19,41,75,.09)}
+  body.template-product [data-store^="product-image"] .js-product-slide{background:#efece3}
+  body.template-product [data-store^="product-image"] .js-swiper-product-thumbs{padding:2px}
+  body.template-product [data-store^="product-image"] .product-thumb{padding-bottom:100%!important;border-radius:10px;overflow:hidden;background:#efece3;opacity:.55}
+  body.template-product [data-store^="product-image"] .product-thumb.selected{opacity:1;box-shadow:0 0 0 2px #13294b}
+  body.template-product [data-store^="product-image"] .product-thumb img{object-fit:contain;padding:4px;box-sizing:border-box}
+  body.template-product [data-store^="product-image"] .js-swiper-product-thumb-controls .swiper-product-thumb-control{width:28px;height:28px;margin:0 4px;border:0;background:none;color:#5a6880}
+}
+/* cookies en una linea (igual que encabezado.js) */
+body .js-notification-cookie-banner{padding:4px 12px}
+body .js-notification-cookie-banner .row{flex-wrap:nowrap;margin:0}
+body .js-notification-cookie-banner .col{padding-right:8px;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .js-notification-cookie-banner .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;white-space:nowrap;padding:0 16px;font-size:13px;letter-spacing:0}
+/* ficha: nombre, resena y cookies con la medida final */
+body.template-product h1.js-product-name{font:800 26px/1.15 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.02em!important}
+@media(min-width:768px){body.template-product h1.js-product-name{font-size:32px!important;line-height:1.1!important}}
+body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"]),:has([data-store^="product-image-334472039"]),:has([data-store^="product-image-334472089"]),:has([data-store^="product-image-334472124"]),:has([data-store^="product-image-375889757"]),:has([data-store^="product-image-375890360"])) #mspx .b,body.template-product:is(:has([data-store^="product-image-334472039"]),:has([data-store^="product-image-334472089"]),:has([data-store^="product-image-334472124"]),:has([data-store^="product-image-375889757"]),:has([data-store^="product-image-375890360"])) .page-header .breadcrumbs{display:none!important}
+@media(max-width:767px),(min-width:1024px){body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) .page-header .breadcrumbs{display:none!important}}
+/* lo nativo que ms.js reemplaza (precio, formulario, descripcion) no se dibuja hasta que ms.js termino o pasan 4 s */
+html:not(.msp-on) body.template-product:is(:has([data-store^="product-image-334471967"]),:has([data-store^="product-image-375874883"])) .section-single-product>.col>.page-header~*{visibility:hidden;animation:ms-ver .01s linear 4s forwards}
+html:not(.msac-on) body.template-product:is(:has([data-store^="product-image-334472039"]),:has([data-store^="product-image-334472089"]),:has([data-store^="product-image-334472124"]),:has([data-store^="product-image-375889757"]),:has([data-store^="product-image-375890360"])) .section-single-product>.col>.page-header~*{visibility:hidden;animation:ms-ver .01s linear 4s forwards}
+/* home: el orden final sale del CSS (igual que home-nueva.js). Lo nativo que home-nueva.js reemplaza queda reservado e invisible */
+body.template-home .js-home-sections-container{display:flex;flex-direction:column}
+body.template-home .js-home-sections-container>*{min-width:0;max-width:100%}
+body.template-home .js-home-sections-container>.section-slider-home{order:1}
+body.template-home .js-home-sections-container>[data-store="home-banner-categories"]{order:6}
+body.template-home .js-home-sections-container>[data-store="home-image-text-module"]{order:8}
+body.template-home .js-home-sections-container>#msfaq{order:9}
+body.template-home .js-home-sections-container>.js-nubesdk-slot{order:20}
+body.template-home .js-home-sections-container>:is(.section-informative-banners,#msel,#mscmp,#ms3p,.section-video-home,section.msrv,[data-store="home-products-featured"]){order:2}
+html:not(.mshn-on) body.template-home .js-home-sections-container>:not(.section-slider-home){visibility:hidden;animation:ms-ver .01s linear 4s forwards}
+/* home: puntos del carrusel dentro de la imagen (igual que portadas.js) */
+body.template-home :is(.js-home-mobile-slider-visibility,.js-home-main-slider-visibility){position:relative}
+body.template-home .js-swiper-home-pagination-mobile,body.template-home .js-swiper-home-pagination{position:absolute!important;left:0;right:0;bottom:16px;top:auto;z-index:10;display:flex!important;justify-content:center;align-items:center;gap:6px;width:auto!important;height:6px;margin:0!important;padding:0!important;line-height:0;transform:none!important;pointer-events:none}
+body.template-home :is(.js-swiper-home-pagination-mobile,.js-swiper-home-pagination) .swiper-pagination-bullet{width:6px;height:6px;margin:0!important;border-radius:50%;background:rgba(255,255,255,.5);opacity:1;pointer-events:auto}
+body.template-home :is(.js-swiper-home-pagination-mobile,.js-swiper-home-pagination) .swiper-pagination-bullet-active{width:20px;border-radius:3px;background:#fff}

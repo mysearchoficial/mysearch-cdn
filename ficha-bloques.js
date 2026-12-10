@@ -137,9 +137,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarla: si no te gusta, la devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ],
   "fun": [
@@ -164,9 +164,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ],
   "car": [
@@ -196,9 +196,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ],
   "gen": [
@@ -208,9 +208,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ],
   "kt": [
@@ -240,9 +240,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ],
   "cp": [
@@ -272,9 +272,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ],
   "cg": [
@@ -304,9 +304,9 @@
     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente. Según tu zona, llega entre 2 y 4 días hábiles después de acreditado el pago.</p><p>🚚 Envío gratis desde $95.000.</p>"
    },
    {
-    "q": "¿Y si no me convence?",
-    "i": "lock",
-    "a": "<p>🛡️ Tenés 30 días para probarlo: si no te gusta, lo devolvés y te reintegramos el total de tu compra.</p><p>Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    "q": "¿Tiene garantía?",
+    "i": "info",
+    "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
    }
   ]
  },
@@ -314,7 +314,7 @@
   "tel": "5493816155468",
   "horario": "de 8 a 20 h",
   "despacho": "Sale el mismo día si comprás antes de las 13 h (lun. a vie.)",
-  "garantiaLinea": "si no te sirve, te devolvemos la plata",
+  "garantiaSub": "Si tiene una falla de fábrica, escribinos y lo resolvemos",
   "falla": "Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.",
   "waProducto": {
    "loc": "Hola! Necesito ayuda para vincular mi localizador MySearch",
@@ -483,9 +483,10 @@
   "res": {
    "loc": [
     [
-     "Lo estoy probando espectacular, anda muy bien",
+     "Probé el localizador que portaba mi perro que estaba acá desde muy lejos, Madrid, Roma y funcionaba muy bien.",
      "WhatsApp",
-     "oct 2026"
+     "nov 2026",
+     "Aníbal D."
     ],
     [
      "Lo tengo en mi camioneta y súper funciona",
@@ -493,8 +494,8 @@
      "oct 2026"
     ],
     [
-     "Excelente! Ya la usamos en el arnés de la gatita de mi hija!",
-     "Instagram",
+     "Lo estoy probando espectacular, anda muy bien",
+     "WhatsApp",
      "oct 2026"
     ]
    ],
@@ -523,9 +524,14 @@
   "faq": {
    "loc": [
     {
-     "q": "En casa hay iPhone y Android, ¿cuál compro?",
-     "i": "phone",
-     "a": "<p>Cada localizador se vincula con un tipo de celular: iPhone (app Encontrar) o Android (app Localizador).</p><p>Si en casa hay de los dos, al comprar elegís uno por uno: por ejemplo, 2 para iPhone y 1 para Android en el pack de 3. El descuento aplica igual.</p>"
+     "q": "¿Funciona con iPhone y Android?",
+     "i": "info",
+     "a": "<p>Sí. El localizador viene en dos versiones: iPhone (app Encontrar) y Android (app Localizador). Elegís la de tu celular al comprar.</p><p>Si en casa hay de los dos, elegís uno por uno: por ejemplo, 2 para iPhone y 1 para Android en el pack de 3. El descuento aplica igual.</p>"
+    },
+    {
+     "q": "¿Tiene abono o costo mensual?",
+     "i": "info",
+     "a": "<p>No. Lo pagás una sola vez. Funciona con la red de Apple (app Encontrar) o de Google (app Localizador), así que no necesita chip ni abono.</p>"
     },
     {
      "q": "¿Lo veo en tiempo real y en cualquier lugar?",
@@ -533,36 +539,63 @@
      "a": "<p>No es un GPS con chip que lo sigue minuto a minuto. Su ubicación se actualiza cada vez que pasa cerca un celular compatible. En la ciudad eso pasa todo el tiempo; en el campo o en una ruta vacía, menos.</p><p>Siempre ves el último lugar donde lo detectaron y hace cuánto.</p>"
     },
     {
-     "q": "¿Pago algo por mes?",
-     "i": "check",
-     "a": "<p>No. Lo pagás una sola vez. Funciona con la red de Apple (app Encontrar) o de Google (app Localizador), así que no necesita chip ni abono.</p>"
+     "q": "¿Cuánto dura la batería?",
+     "i": "info",
+     "a": "<p>De 10 a 12 meses. Después le cambiás la pila.</p>"
     },
     {
-     "q": "¿Con cuántas personas lo puedo compartir?",
-     "i": "heart",
+     "q": "¿Se puede mojar?",
+     "i": "info",
+     "a": "<p>Sí, es resistente al agua.</p>"
+    },
+    {
+     "q": "¿Lo puedo compartir con mi familia?",
+     "i": "info",
      "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una lo ve desde su celular, siempre que use el mismo sistema que vos (iPhone con iPhone, Android con Android).</p><p>Ideal para las llaves del auto de la casa o la mascota de todos.</p>"
     },
     {
+     "q": "¿Cuándo me llega y cuánto cuesta el envío?",
+     "i": "info",
+     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente, por Andreani a tu casa o a sucursal.</p><p>A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5).</p><p>Envío gratis desde %ENVIO%.</p>"
+    },
+    {
+     "q": "¿Tiene garantía?",
+     "i": "info",
+     "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    },
+    {
+     "q": "¿Cómo pago?",
+     "i": "info",
+     "a": "<p>Con Mercado Pago, tarjeta de crédito o débito, o transferencia con 10% de descuento.</p><p>3 cuotas sin interés en compras desde $145.000.</p>"
+    },
+    {
      "q": "¿Sirve si me roban el auto, la moto o la mochila?",
-     "i": "lock",
+     "i": "info",
      "a": "<p>Te ayuda a saber dónde quedó, sobre todo si lo escondés con la funda imantada. Pero no reemplaza a un GPS con chip: la ubicación depende de que pasen celulares cerca.</p><p>Si te roban algo, no vayas a buscarlo solo: pasale la ubicación a la policía.</p>"
+    },
+    {
+     "q": "¿Localizador o GPS?",
+     "i": "info",
+     "a": "<p>Depende de qué necesitás.</p>",
+     "x": "cmp"
+    },
+    {
+     "q": "Ficha técnica",
+     "i": "info",
+     "a": "",
+     "x": "tec"
     }
    ],
    "tar": [
     {
-     "q": "¿Con qué la cargo?",
+     "q": "¿Funciona con iPhone y Android?",
      "i": "info",
-     "a": "<p>Con cualquier cargador inalámbrico, como el del celular: la apoyás encima y carga sola, sin cables.</p><p>Si no tenés, el cargador MySearch lo sumás por %CARGADOR%.</p>"
-    },
-    {
-     "q": "En casa hay iPhone y Android, ¿sirve para los dos?",
-     "i": "phone",
      "a": "<p>Sí, es la misma tarjeta para los dos sistemas, pero funciona con uno por vez: la vinculás al celular de quien la va a usar.</p><p>Con iPhone la ves en la app Encontrar.<br>Con Android, en la app Localizador.</p>"
     },
     {
-     "q": "¿Con cuántas personas la comparto?",
-     "i": "heart",
-     "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una la ve desde su celular.</p><p>Eso sí: todos tienen que usar el mismo sistema con el que vinculaste la tarjeta.</p>"
+     "q": "¿Tiene abono o costo mensual?",
+     "i": "info",
+     "a": "<p>No. Lo pagás una vez y listo. Funciona con las apps gratis que ya vienen en tu celular.</p>"
     },
     {
      "q": "¿La veo en tiempo real y en cualquier lugar?",
@@ -570,14 +603,87 @@
      "a": "<p>No es un GPS con chip que la sigue minuto a minuto. Su ubicación se actualiza cada vez que pasa cerca un celular compatible.</p><p>En la ciudad eso pasa todo el tiempo; en el campo o en una ruta vacía, menos.</p><p>Siempre ves el último lugar donde la detectaron, y si está cerca la hacés sonar.</p>"
     },
     {
+     "q": "¿Cuánto dura la batería y con qué la cargo?",
+     "i": "info",
+     "a": "<p>De 3 a 6 meses por carga, sin pilas.</p><p>Con cualquier cargador inalámbrico, como el del celular: la apoyás encima y carga sola, sin cables.</p><p>Si no tenés, el cargador MySearch lo sumás por %CARGADOR%.</p>"
+    },
+    {
+     "q": "¿Se puede mojar?",
+     "i": "info",
+     "a": "<p>Sí, es resistente al agua.</p>"
+    },
+    {
+     "q": "¿La puedo compartir con mi familia?",
+     "i": "info",
+     "a": "<p>Hasta 6 personas en total: vos y 5 más. Cada una la ve desde su celular.</p><p>Eso sí: todos tienen que usar el mismo sistema con el que vinculaste la tarjeta.</p>"
+    },
+    {
+     "q": "¿Cuándo me llega y cuánto cuesta el envío?",
+     "i": "info",
+     "a": "<p>Despachamos de lunes a viernes: si comprás antes de las 13 h, sale ese mismo día; si no, el día hábil siguiente, por Andreani a tu casa o a sucursal.</p><p>A CABA y GBA llega en 2 días hábiles; al resto del país, en 2 o 3 (Patagonia, de 3 a 5).</p><p>Envío gratis desde %ENVIO%.</p>"
+    },
+    {
+     "q": "¿Tiene garantía?",
+     "i": "info",
+     "a": "<p>Sí, 30 días. Si tiene una falla de fábrica, escribinos por WhatsApp y lo resolvemos.</p>"
+    },
+    {
+     "q": "¿Cómo pago?",
+     "i": "info",
+     "a": "<p>Con Mercado Pago, tarjeta de crédito o débito, o transferencia con 10% de descuento.</p><p>3 cuotas sin interés en compras desde $145.000.</p>"
+    },
+    {
      "q": "¿Entra en mi billetera?",
-     "i": "package",
+     "i": "info",
      "a": "<p>Sí: mide 82,6 × 51 mm, como una tarjeta de crédito, y tiene 1,8 mm de espesor.</p><p>También va en el porta documentos, la valija o la mochila.</p>"
+    },
+    {
+     "q": "¿Qué es el modo perdido?",
+     "i": "info",
+     "a": "<p>Activalo desde la app: si alguien la encuentra, ve desde su celular los datos de contacto que vos elijas y te la puede devolver.</p>"
+    },
+    {
+     "q": "¿Tarjeta o localizador?",
+     "i": "info",
+     "a": "",
+     "x": "tl"
+    },
+    {
+     "q": "¿Localizador o GPS?",
+     "i": "info",
+     "a": "",
+     "x": "cmp"
+    },
+    {
+     "q": "Ficha técnica",
+     "i": "info",
+     "a": "",
+     "x": "tec"
     }
    ]
   },
   "duenos": "Armamos cada pedido en Tucumán. Si te trabás al vincularlo, lo hacemos juntos por WhatsApp.",
-  "foto": "https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-matias-franco.jpg"
+  "foto": "https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-matias-franco.jpg",
+  "como": {
+   "loc": {
+    "img43": "https://media.mysearchoficial.com/explica/como-funciona-loc-43.webp?v=2",
+    "img11": "https://media.mysearchoficial.com/explica/como-funciona-loc-11.webp?v=2",
+    "alt": "El localizador emite una señal Bluetooth, cualquier celular que pasa cerca avisa dónde está, de forma anónima, y vos lo ves en tu mapa",
+    "t": "¿Cómo sabe dónde está?",
+    "x": [
+     "Lo encuentran los celulares que pasan cerca, de forma anónima. Cerca tuyo, lo hacés sonar desde la app."
+    ]
+   },
+   "tar": {
+    "img43": "https://media.mysearchoficial.com/explica/como-funciona-tarj-43.webp?v=2",
+    "img11": "https://media.mysearchoficial.com/explica/como-funciona-tarj-11.webp?v=2",
+    "alt": "La tarjeta emite una señal Bluetooth, cualquier celular que pasa cerca avisa dónde está, de forma anónima, y vos la ves en tu mapa",
+    "t": "¿Cómo sabe dónde está?",
+    "x": [
+     "La encuentran los celulares que pasan cerca, de forma anónima. Cerca tuyo, la hacés sonar desde la app."
+    ]
+   }
+  }
  },
  "comp": {
   "loc": {
@@ -623,21 +729,22 @@
      "e": "Paso 1",
      "t": "Abrí la app",
      "x": "Encontrar en iPhone o Localizador en Android.",
-     "img": "loc-1.webp"
+     "img": "https://media.mysearchoficial.com/explica/paso-loc-1.webp?v=2"
     },
     {
      "e": "Paso 2",
      "t": "Encendelo y acercalo",
      "x": "Presioná dos veces el botón. Aparece en la pantalla: tocá \"Agregar\".",
-     "img": "loc-2.webp"
+     "img": "https://media.mysearchoficial.com/explica/paso-loc-2.webp?v=2"
     },
     {
      "e": "Paso 3",
      "t": "Ponele un nombre y listo",
      "x": "Ya lo ves en el mapa. Si te trabás, te ayudamos por WhatsApp.",
-     "img": "loc-3.webp"
+     "img": "https://media.mysearchoficial.com/explica/paso-loc-3.webp?v=2"
     }
-   ]
+   ],
+   "ti": 1
   },
   "tar": {
    "t": "¿Cómo se usa?",
@@ -646,22 +753,23 @@
     {
      "e": "Paso 1",
      "t": "La vinculás",
-     "x": "Abrís Encontrar (iPhone) o Localizador (Android), tocás \"Agregar\" y la acercás al celular.",
-     "img": "tar-1.webp"
+     "x": "Mantenés apretado el botón unos segundos, abrís Encontrar (iPhone) o Localizador (Android), tocás \"Agregar\" y la acercás al celular.",
+     "img": "https://media.mysearchoficial.com/explica/paso-tarj-1.webp?v=2"
     },
     {
      "e": "Paso 2",
      "t": "La guardás",
      "x": "En la billetera, el porta documentos o la valija. Entra donde entra una tarjeta.",
-     "img": "tar-2.webp"
+     "img": "https://media.mysearchoficial.com/explica/paso-tarj-2.webp?v=2"
     },
     {
      "e": "Paso 3",
      "t": "La encontrás",
      "x": "Si está cerca la hacés sonar; si quedó lejos, la ves en el mapa.",
-     "img": "tar-3.webp"
+     "img": "https://media.mysearchoficial.com/explica/paso-tarj-3.webp?v=2"
     }
-   ]
+   ],
+   "ti": 1
   },
   "fun": {
    "t": "¿Cómo se usa?",
@@ -767,8 +875,8 @@
   }
  },
  "garantia": {
-  "t": "Garantía de 30 días",
-  "s": "Confiamos en los resultados del producto. Si no te gusta podés devolverlo y te reintegramos el total de tu compra."
+  "t": "30 días de garantía",
+  "s": "Si tiene una falla de fábrica, escribinos y lo resolvemos"
  },
  "cinta": {
   "loc": [
@@ -797,7 +905,6 @@
    "ben": "loc",
    "a": [
     "faq:loc",
-    "cinta:loc",
     "comp:loc",
     "pasos:loc"
    ],
@@ -814,28 +921,27 @@
    "a": [
     "faq:tar",
     "garantia",
-    "cinta:otros",
     "pasos:tar"
    ]
   },
   "375889757": {
+   "acc": "fun",
    "nombre": "Funda",
    "a": [
     "faq:fun",
-    "garantia",
-    "cinta:otros"
+    "garantia"
    ],
    "c": [
     "pasos:fun"
    ]
   },
   "375890360": {
+   "acc": "car",
    "nombre": "Cargador",
    "alerta": "car",
    "a": [
     "faq:car",
-    "garantia",
-    "cinta:otros"
+    "garantia"
    ],
    "c": [
     "pasos:car",
@@ -843,35 +949,34 @@
    ]
   },
   "334472124": {
+   "acc": "kt",
    "nombre": "Key Tag",
    "a": [
     "faq:kt",
-    "garantia",
-    "cinta:otros"
+    "garantia"
    ]
   },
   "334472039": {
+   "acc": "cp",
    "nombre": "Collar Perro",
    "a": [
     "faq:cp",
-    "garantia",
-    "cinta:otros"
+    "garantia"
    ]
   },
   "334472089": {
+   "acc": "cg",
    "nombre": "Collar Gato",
    "a": [
     "faq:cg",
-    "garantia",
-    "cinta:otros"
+    "garantia"
    ]
   },
   "global": {
    "nombre": "Otros productos",
    "a": [
     "faq:gen",
-    "garantia",
-    "cinta:otros"
+    "garantia"
    ]
   }
  }
@@ -909,17 +1014,20 @@
     return: '<path d="M4 8v5h5"/><path d="M5 13a8 8 0 1 0 2-6"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
     x: '<path d="M7 7l10 10M17 7 7 17"/>',
-    ok: '<path d="m6 12.5 4 4 8-9"/>'
+    ok: '<path d="m6 12.5 4 4 8-9"/>',
+    chev: '<path d="m9 6 6 6-6 6"/>'
   };
   function svg(k, s, w) {
     return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || IC.info) + '</svg>';
   }
 
   var css =
+    ':root{--ms-azul:#13294b;--ms-azul-hondo:#0c1c36;--ms-azul-70:#5a6880;--ms-azul-45:#8d97a8;--ms-linea:rgba(19,41,75,.09);--ms-linea-2:rgba(19,41,75,.16);--ms-fondo:#f7f5ef;--ms-hueso:#efece3;--ms-lima:#d6f367;--ms-rojo:#E3262F;--ms-ok:#1f8a4c;--ms-r-card:14px;--ms-r-ctl:10px;--ms-r-tag:4px;--ms-s1:0 1px 2px rgba(19,41,75,.05),0 6px 16px -6px rgba(19,41,75,.10);--ms-s2:0 2px 4px rgba(19,41,75,.06),0 14px 32px -10px rgba(19,41,75,.22);--ms-ease:cubic-bezier(.2,.7,.2,1);interpolate-size:allow-keywords}' +
     '.msb,.msb *{box-sizing:border-box}' +
     '.msb{font-family:Inter,sans-serif;color:#13294b;text-align:left;max-width:100%;margin:0 0 24px}' +
     '.msb svg{flex:none}' +
-    '.msb-h{font:800 22px/1.2 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.02em;margin:0 0 12px!important;color:#13294b!important;text-transform:none!important}' +
+    '.msb-h{font:800 22px/1.2 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.02em;margin:0 0 16px!important;color:#13294b!important;text-transform:none!important}' +
+    '@media(min-width:768px){.msb-h{font-size:26px!important;line-height:1.2!important;margin-bottom:24px!important}}' +
     '.msb-h.c{text-align:center}' +
     '#msb-a,#msb-b{margin-top:20px}' +
     '#msb-p{margin:0 0 4px}' +
@@ -933,27 +1041,11 @@
     '.msb-ben i{flex:none;width:30px;height:30px;border-radius:50%;background:#13294b;color:#faf8f3;display:flex;align-items:center;justify-content:center}' +
     '.msb-ben i svg{width:16px;height:16px}' +
     '.msb-ben p{margin:0;font-size:15px;line-height:1.35}' +
-    /* preguntas frecuentes */
-    '.msb-faq details{background:#fff;border:1px solid #e6e8ee;border-radius:12px;margin:0 0 8px;overflow:hidden}' +
-    '.msb-faq summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 14px;cursor:pointer;list-style:none;font:600 15px/1.3 Inter,sans-serif;color:#13294b}' +
-    '.msb-faq summary::-webkit-details-marker{display:none}' +
-    '.msb-faq summary svg{width:16px;height:16px;color:#5d6472}' +
-    '.msb-faq summary span{flex:1;min-width:0}' +
-    '.msb-faq summary:after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #13294b;border-bottom:2px solid #13294b;transform:rotate(45deg) translateY(-2px);transition:transform .15s}' +
-    '.msb-faq details[open] summary:after{transform:rotate(-135deg) translateY(-2px)}' +
-    '.msb-faq .a{padding:0 14px 14px 40px;font-size:14px;line-height:1.5;color:#4a5160}' +
-    '.msb-faq .a p{margin:0 0 8px}.msb-faq .a p:last-child{margin:0}.msb-faq .a div{margin-top:8px}' +
     /* garantía */
     '.msb-gar{display:flex;gap:14px;align-items:flex-start;background:#fff9f3;border:1px solid #e7ded6;border-radius:12px;padding:18px}' +
     '.msb-gar svg{width:28px;height:28px;color:#13294b;margin-top:1px}' +
     '.msb-gar b{display:block;font:700 17px/1.3 Inter,sans-serif;margin:0 0 4px}' +
     '.msb-gar p{margin:0;font-size:14.5px;line-height:1.5;color:#333}' +
-    /* cinta */
-    '.msb-cin{background:#fff;border-radius:10px;overflow:hidden;padding:12px 0;border:1px solid #eceae4}' +
-    '.msb-cin .tr{display:flex;width:max-content;animation:msb-mq 40s linear infinite}' +
-    '.msb-cin span{flex:none;margin-right:50px;font:700 13.5px/1.2 Inter,sans-serif;color:#000e55;white-space:nowrap}' +
-    '@keyframes msb-mq{to{transform:translateX(-25%)}}' +
-    '@media(prefers-reduced-motion:reduce){.msb-cin .tr{animation:none;width:auto;flex-wrap:wrap;padding:0 14px;row-gap:6px}.msb-cin span[aria-hidden]{display:none}}' +
     /* comparador */
     '.msb-cmp{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:18px 14px}' +
     '.msb-cmp .hd{margin:0 0 14px}.msb-cmp .hd p{margin:0;font-size:14.5px;color:#5d6472}' +
@@ -968,14 +1060,14 @@
     '.msb-cmp .no{opacity:.55}' +
     /* pasos */
     '.msb-pas .sub{text-align:center;margin:-4px 0 18px;font-size:15px;color:#5d6472}' +
-    '.msb-pas ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}' +
+    '.msb-pas ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}' +
     '.msb-pas li{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:14px;margin:0}' +
     '.msb-pas .e{display:inline-block;background:#13294b;color:#fff;border-radius:999px;padding:4px 12px;font:700 12.5px/1.3 Inter,sans-serif;margin:0 0 8px}' +
     '.msb-pas h4{font:700 17px/1.25 Inter,sans-serif!important;margin:0 0 4px!important;color:#13294b;text-transform:none!important}' +
     '.msb-pas li p{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:#4a5160}' +
     '.msb-pas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#eceae4}' +
     /* estadísticas */
-    '.msb-sta .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;background:#fff;border:1px solid #13294b;border-radius:14px;padding:20px 10px}' +
+    '.msb-sta .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;background:#fff;border:1px solid #13294b;border-radius:14px;padding:20px 10px}' +
     '.msb-sta .g.n4{grid-template-columns:repeat(2,minmax(0,1fr))}' +
     '.msb-sta .s{text-align:center;padding:0 4px}' +
     '.msb-sta .s svg{width:26px;height:26px}' +
@@ -1005,16 +1097,12 @@
     }).join('') + '</div>';
   }
   function faq(k) {
-    return '<section class="msb msb-faq"><h3 class="msb-h">Preguntas frecuentes</h3>' + CFG.faq[k].map(function (x, i) {
-      return '<details' + (i ? '' : ' open') + '><summary>' + svg(x.i, 16, 1.8) + '<span>' + esc(x.q) + '</span></summary><div class="a">' + sub(x.a) + '</div></details>';
-    }).join('') + '</section>';
+    return '<section class="msb msb-faq"><h3 class="msb-h">Preguntas frecuentes</h3><div class="ac">' + CFG.faq[k].map(function (x) {
+      return '<details><summary><span>' + esc(x.q) + '</span></summary><div class="a">' + sub(x.a) + '</div></details>';
+    }).join('') + '</div></section>';
   }
   function garantia() { return '<section class="msb msb-gar">' + svg('shield', 28, 1.7) + '<div><b>' + esc(CFG.garantia.t) + '</b><p>' + esc(CFG.garantia.s) + '</p></div></section>'; }
-  function cinta(k) {
-    var set = CFG.cinta[k].map(function (m) { return '<span>' + esc(sub(m)) + '</span>'; }).join(''), h = '';
-    for (var i = 0; i < 4; i++) h += i ? set.replace(/<span>/g, '<span aria-hidden="true">') : set;
-    return '<div class="msb msb-cin" role="marquee" aria-label="Promociones"><div class="tr">' + h + '</div></div>';
-  }
+  function cinta() { return ''; }
   function comp(k) {
     var c = CFG.comp[k];
     return '<section class="msb msb-cmp"><div class="hd"><h3 class="msb-h" style="margin-bottom:4px!important">' + esc(c.t) + '</h3><p>' + esc(c.s) + '</p></div><div class="tb">' +
@@ -1026,7 +1114,7 @@
   function pasos(k) {
     var p = CFG.pasos[k];
     return '<section class="msb msb-pas"><h3 class="msb-h c">' + esc(p.t) + '</h3><p class="sub">' + esc(p.s) + '</p><ol>' + p.p.map(function (s) {
-      return '<li><span class="e">' + esc(s.e) + '</span><h4>' + esc(s.t) + '</h4><p>' + s.x + '</p><img loading="lazy" decoding="async" width="720" height="540" alt="' + esc(s.t) + '" src="' + CFG.img + s.img + '"></li>';
+      return '<li><span class="e">' + esc(s.e) + '</span><h4>' + esc(s.t) + '</h4><p>' + s.x + '</p><img loading="lazy" decoding="async" width="720" height="540" alt="' + esc(s.t) + '" src="' + (/^(https?:|\/)/.test(s.img) ? s.img : CFG.img + s.img) + '"></li>';
     }).join('') + '</ol></section>';
   }
   function stats(k) {
@@ -1045,13 +1133,13 @@
   function kWa(t) { return 'https://wa.me/' + K.tel + '?text=' + encodeURIComponent(t); }
   function kLinea() { return '<p class="msb-lin">' + esc(K.linea[P.corta]) + '</p>'; }
   function kConfianza() {
-    function li(ic, h) { return '<li>' + svg(ic, 20, 1.7) + '<span>' + h + '</span></li>'; }
+    function li(ic, t, sb, cls) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + svg(ic, 20, 1.75) + '<span><span class="t">' + t + '</span><span class="s">' + sb + '</span></span></li>'; }
     return '<ul class="msb-tr">' +
-      li('truck', '<b>' + esc(K.despacho) + '</b> · Envío gratis desde ' + plata(CFG.envio)) +
-      li('shield', '<b>30 días de garantía:</b> ' + esc(K.garantiaLinea)) +
-      li('chat', '<a href="' + kWa(K.waProducto[P.corta]) + '" target="_blank" rel="noopener"><b>Te ayudamos a vincularlo por WhatsApp</b></a>, ' + esc(K.horario)) + '</ul>';
+      li('truck', esc(K.despacho), 'Envío gratis desde ' + plata(CFG.envio)) +
+      li('shield', '30 días de garantía', esc(K.garantiaSub)) +
+      '<li class="wa"><a href="' + kWa(K.waProducto[P.corta]) + '" target="_blank" rel="noopener">' + svg('chat', 20, 1.75) + '<span><span class="t">Te ayudamos a vincularlo por WhatsApp</span><span class="s">' + esc(K.horario.charAt(0).toUpperCase() + K.horario.slice(1)) + '</span></span>' + svg('chev', 14, 2) + '</a></li></ul>';
   }
-  function kAcc(t, body) { return '<details><summary><span>' + esc(t) + '</span></summary><div class="b">' + body + '</div></details>'; }
+  function kAcc(t, body, ic) { return '<details><summary>' + (ic ? svg(ic, 18, 1.75) : '') + '<span>' + esc(t) + '</span></summary><div class="b">' + body + '</div></details>'; }
   function kP(l) { return l.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
   function kTabla(c) {
     return '<div class="msb-cmp"><div class="tb"><div class="th"></div><div class="th m">' + esc(c.marca) + '</div><div class="th o">' + esc(c.otros) + '</div>' +
@@ -1067,59 +1155,124 @@
   function kTec() {
     return '<dl class="msb-tec">' + K.tec[P.corta].map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
   }
-  function kAcordeones() {
-    var k = P.corta, h = '';
-    h += kAcc('¿Localizador o GPS?', kP(K.gps[k]) + kTabla(K.cmp[k]));
-    if (k == 'tar') h += kAcc('¿Tarjeta o localizador?', kTL());
-    h += kAcc('Cuotas y formas de pago', kP([K.cuotas.n + ' cuotas sin interés en compras desde ' + plata(K.cuotas.desde) + '.', K.transf + '% de descuento pagando por transferencia.', K.medios]));
-    h += kAcc('Envíos y despacho', kP(K.envios.concat(['Envío gratis desde ' + plata(CFG.envio) + '.'])));
-    h += kAcc('Garantía de 30 días', kP([CFG.garantia.s.replace('devolverlo', k == 'tar' ? 'devolverla' : 'devolverlo'), K.falla]));
-    h += kAcc('Ficha técnica', kTec());
-    return '<section class="msb msb-acc">' + h + '</section>';
+  // "Cómo funciona": dibujo 4:3 en PC y 1:1 en celular (las imágenes ya traen los rótulos), un título y una línea. Si la imagen no carga, el bloque se saca.
+  function kComo() {
+    var c = K.como && K.como[P.corta];
+    if (!c) return '';
+    return '<section class="msb msb-como"><h3 class="msb-h">' + esc(c.t) + '</h3><div class="im"><picture><source media="(min-width:768px)" srcset="' + esc(c.img43) + '"><img loading="lazy" decoding="async" width="1600" height="1600" alt="' + esc(c.alt) + '" src="' + esc(c.img11) + '" onerror="var s=this.closest(&quot;section&quot;);if(s)s.classList.add(&quot;msb-x&quot;)"></picture></div>' + kP(c.x) + '</section>';
   }
-  function kResenas() {
-    return '<section class="msb msb-rvc" data-msb-rv="c"><h3 class="msb-h">Lo que dicen</h3><p class="top"><span class="st" aria-hidden="true">★★★★★</span> <b>' + esc(K.nota) + '</b> · ' + esc(K.cant) + ' reseñas</p><div class="rv">' +
-      K.res[P.corta].map(function (r) { return '<figure><blockquote>“' + esc(r[0]) + '”</blockquote><figcaption>Cliente · ' + esc(r[1]) + ' · ' + esc(r[2]) + '</figcaption></figure>'; }).join('') +
-      '</div><button class="msb-bt" type="button" data-msb-all>Ver las ' + esc(K.cant) + '</button></section>';
+  function kEstrellas(n, t) { var h = ''; for (var i = 0; i < n; i++) h += '<svg viewBox="0 0 24 24" width="' + t + '" height="' + t + '" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>'; return h; }
+  function kResenas(k) {
+    k = k || P.corta;
+    var logo = { WhatsApp: RV.i.wa, Instagram: RV.i.ig };
+    return '<section class="msb msb-rvc" data-msb-rv="c"><div class="rvh"><h3 class="msb-h">Lo que dicen</h3><p class="top"><b>' + esc(K.nota) + '</b><span class="st" role="img" aria-label="5 estrellas">' + kEstrellas(5, 14) + '</span><span>' + esc(K.cant) + ' reseñas</span></p></div><div class="rv">' +
+      K.res[k].map(function (r) {
+        var nom = r[3], lg = logo[r[1]] || '';
+        return '<figure><span class="st" aria-hidden="true">' + kEstrellas(5, 12) + '</span><blockquote>“' + esc(r[0]) + '”</blockquote><figcaption>' +
+          (nom ? '<span class="av">' + esc(nom.charAt(0)) + '</span><span class="pie"><b>' + esc(nom) + '</b><span class="or">' + lg + esc(r[1]) + ' · ' + esc(r[2]) + '</span></span>'
+               : '<span class="av lg">' + lg + '</span><span class="pie"><b>' + esc(r[1]) + '</b><span class="or">' + esc(r[2]) + '</span></span>') + '</figcaption></figure>';
+      }).join('') + '</div><button class="msb-ln" type="button" data-msb-all>Ver las ' + esc(K.cant) + ' reseñas' + svg('chev', 14, 2) + '</button></section>';
   }
-  function kPasos() {
-    var p = CFG.pasos[P.corta];
-    return '<section class="msb msb-st"><h3 class="msb-h">' + esc(K.pasosTitulo[P.corta]) + '</h3><ol>' + p.p.map(function (s, i) {
-      return '<li><i>' + (i + 1) + '</i><div><b>' + esc(s.t) + '</b><span>' + s.x + '</span></div></li>';
+  // Pasos: una imagen cuadrada por paso. Con p.ti la imagen ya trae el número y el título: debajo va solo la frase.
+  function kPasos(k) {
+    k = k || P.corta;
+    var p = CFG.pasos[k];
+    return '<section class="msb msb-st' + (p.ti ? ' ti' : '') + '"><h3 class="msb-h">' + esc(K.pasosTitulo[k] || 'Cómo se usa, en 3 pasos') + '</h3><ol class="msb-st-carousel">' + p.p.map(function (s, i) {
+      var src = /^(https?:|\/)/.test(s.img) ? s.img : CFG.img + s.img;
+      return '<li><span class="im"><img loading="lazy" decoding="async" width="720" height="720" alt="' + esc((p.ti ? (i + 1) + '. ' : '') + s.t) + '" src="' + src + '" onerror="this.parentNode.className=&quot;im x&quot;"></span><div class="tx">' +
+        (p.ti ? '' : '<i>' + (i + 1) + '</i><b>' + esc(s.t) + '</b>') + '<span>' + s.x + '</span></div></li>';
     }).join('') + '</ol></section>';
   }
+  // Una sola lista de preguntas: lo técnico (tablas, ficha técnica) va adentro como una pregunta más
   function kFaq() {
-    return '<section class="msb msb-faq msb-faqk"><h3 class="msb-h">Preguntas frecuentes</h3><div class="g">' + K.faq[P.corta].map(function (x) {
-      return '<details><summary><span>' + esc(x.q) + '</span></summary><div class="a">' + sub(x.a) + '</div></details>';
+    return '<section class="msb msb-faq msb-faqk"><h3 class="msb-h">Preguntas frecuentes</h3><div class="ac">' + K.faq[P.corta].map(function (x) {
+      var t = x.x == 'cmp' ? kTabla(K.cmp[P.corta]) : x.x == 'tl' ? kTL() : x.x == 'tec' ? kTec() : '';
+      return '<details><summary><span>' + esc(x.q) + '</span></summary><div class="' + (t ? 'b' : 'a') + '">' + sub(x.a) + t + '</div></details>';
     }).join('') + '</div></section>';
   }
   function kDuenos() {
     return '<section class="msb msb-due"><img src="' + K.foto + '" alt="Matías y Franco, de MySearch" width="64" height="64" loading="lazy" decoding="async"><div><h3>Somos Matías y Franco</h3><p>' + esc(K.duenos) + '</p>' +
-      '<a class="msb-wa" href="' + kWa('Hola Matías y Franco! Tengo una consulta sobre ' + CFG.productos[id].nombre + ' MySearch') + '" target="_blank" rel="noopener">' + svg('chat', 18, 1.9) + 'WhatsApp</a></div></section>';
+      '<a class="msb-wa" href="' + kWa('Hola Matías y Franco! Tengo una consulta sobre ' + CFG.productos[id].nombre + ' MySearch') + '" target="_blank" rel="noopener">' + RV.i.wa + 'WhatsApp</a></div></section>';
+  }
+  // Accesorios (Funda, Key Tag, Collares, Cargador): la zona de compra la dibuja accesorios.js; acá va lo de abajo, una sola vez y sin repetir
+  function kAccFaq() {
+    var re = /[\uD83C-\uD83E][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\u200D]/g;
+    return '<section class="msb msb-faq msb-faqk"><h3 class="msb-h">Preguntas frecuentes</h3><div class="ac">' + CFG.faq[P.acc].map(function (x) {
+      return '<details><summary><span>' + esc(x.q) + '</span></summary><div class="a">' + sub(x.a).replace(re, '').replace(/(<p>)\s+/g, '$1') + '</div></details>';
+    }).join('') + '</div></section>';
+  }
+  // "Otros accesorios": la tira (tira-acc.js, la misma de la home) reemplaza a "Productos similares" y "Para comprar con este producto" del tema.
+  // Accesorios: sin el propio ni el Localizador; Localizador y Tarjeta: los accesorios y el otro formato en lugar de sí mismos.
+  function otPoner() {
+    var s = d.getElementById('msb-ot'), T = window.msTira;
+    if (!s || s.getAttribute('data-ot')) return;
+    s.setAttribute('data-ot', '1');
+    function falla() { if (s.parentNode) s.parentNode.removeChild(s); H.classList.add('msb-otfail'); }
+    if (!T) return falla();
+    T.datos(function (D) {
+      try {
+        var sin = [id].concat(P.corta ? [] : ['334471967']);
+        var l = T.lista(D, sin);
+        if (!s.parentNode) return;
+        if (l.length < 3) throw 0;
+        T.css();
+        s.innerHTML = '<h3 class="msb-h">Otros accesorios</h3>' + T.html(l);
+        T.atar(s);
+        s.removeAttribute('hidden');
+      } catch (e) { falla(); }
+    });
+  }
+  function izIzq(izq, html, fila) { var a = d.createElement('div'); a.id = 'msb-iz'; a.className = 'msb-izq' + (fila ? ' msb-izh' : ''); a.innerHTML = html; izq.appendChild(a); }
+  function ponerAcc() {
+    var fm = d.getElementById('product_form'), mg = d.querySelector('.breadcrumbs');
+    if (!fm) return;
+    if (P.alerta && mg) { var al = CFG.alerta[P.alerta]; caja('msb-al', 'msb msb-ale', mg, '<b>' + esc(al.t) + '</b><span>' + esc(al.s) + '</span>'); }
+    if (!d.getElementById('msb-a') && !d.getElementById('msb-w')) {
+      var sec = innerWidth >= 1024 ? d.querySelector('.section-single-product') : null;
+      var izq = sec && sec.querySelector(':scope>.col-md-8');
+      var rs = '<div id="msb-r">' + kResenas('loc') + '</div>';
+      var abajo = (CFG.pasos[P.acc] ? kPasos(P.acc) : '') + (izq ? '' : rs) + '<section id="msb-ot" class="msb msb-ot" hidden></section>' + kAccFaq() + kDuenos();
+      if (sec) {
+        // PC: debajo de la galería, las reseñas (al lado de la compra); el resto de la información, a lo ancho debajo de las dos columnas
+        if (izq) izIzq(izq, rs, true); // en fila: la compra de un accesorio es corta
+        var w = d.createElement('div'); w.id = 'msb-w'; w.innerHTML = abajo; sec.appendChild(w);
+      } else caja('msb-a', '', fm, abajo);
+    }
+    var inf = d.querySelector('[data-store^="product-info-"]');
+    if (inf && d.getElementById('msac-z')) [].forEach.call(inf.querySelectorAll('.js-nubesdk-slot'), function (e) {
+      if (e.closest('form') || e.classList.contains('msb-xk')) return;
+      if (e.offsetHeight > 60 && (!(e.textContent || '').trim() || e.querySelector('#nube-sdk-slot-after_product_detail_price'))) e.classList.add('msb-x', 'msb-xk');
+    });
+    var cp = d.getElementById('complementary-products'), pv = cp && cp.previousElementSibling;
+    if (pv && pv.classList.contains('js-nubesdk-slot') && !(pv.textContent || '').trim()) pv.classList.add('msb-x', 'msb-xk');
+    if (d.getElementById('msb-a') || d.getElementById('msb-w')) { H.classList.add('msb-acc'); otPoner(); }
   }
   function kLimpiar() {
-    H.classList.remove('msb-corta');
+    H.classList.remove('msb-corta', 'msb-acc', 'msb-otfail');
     [].forEach.call(d.querySelectorAll('.msb-xk'), function (e) { e.classList.remove('msb-x', 'msb-xk'); });
-    ['msb-l', 'msb-t', 'msb-a', 'msb-w', 'msb-r'].forEach(function (i) { var e = d.getElementById(i); if (e && e.parentNode) e.parentNode.removeChild(e); });
+    ['msb-l', 'msb-t', 'msb-a', 'msb-iz', 'msb-w', 'msb-r'].forEach(function (i) { var e = d.getElementById(i); if (e && e.parentNode) e.parentNode.removeChild(e); });
   }
-  var kCss = d.createElement('style'); kCss.id = 'msb-kcss'; kCss.textContent = "#msb-l,#msb-t{margin:0}.msb-lin{margin:0 0 8px;font:500 15px/1.4 Inter,sans-serif;color:#4a5160}.msb-tr{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.msb-tr li{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.4;color:#4a5160}.msb-tr svg{color:#13294b;margin-top:1px}.msb-tr b{color:#13294b;font-weight:600}.msb-tr a{color:#13294b;text-decoration:underline;text-underline-offset:2px}.msb-acc{border:1px solid #e6e8ee;border-radius:12px;background:#fff;overflow:hidden;margin:0 0 20px}.msb-acc details+details{border-top:1px solid #eef0f4}.msb-acc summary,.msb-faqk summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 16px;cursor:pointer;list-style:none;font:600 15px/1.3 Inter,sans-serif;color:#13294b}.msb-acc summary::-webkit-details-marker,.msb-faqk summary::-webkit-details-marker{display:none}.msb-acc summary span,.msb-faqk summary span{flex:1;min-width:0}.msb-acc summary:after,.msb-faqk summary:after{content:\"\";flex:none;width:8px;height:8px;border-right:2px solid #13294b;border-bottom:2px solid #13294b;transform:rotate(45deg) translateY(-2px);transition:transform .15s}.msb-acc details[open] summary:after,.msb-faqk details[open] summary:after{transform:rotate(-135deg) translateY(-2px)}.msb-acc .b{padding:0 16px 16px;font-size:14.5px;line-height:1.5;color:#4a5160}.msb-acc .b p{margin:0 0 8px}.msb-acc .b p:last-child{margin:0}.msb-acc .msb-cmp{display:block;border:0;border-radius:0;background:none;padding:0;margin:12px 0 0}.msb-tec div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #eef0f4;font-size:14.5px}.msb-tec div:first-child{border-top:0}.msb-tec,.msb-tl{margin:0}.msb-tec dt{font-weight:600;color:#13294b;flex:none}.msb-tec dd{margin:0;text-align:right}.msb-tl>div{padding:10px 0;border-top:1px solid #eef0f4}.msb-tl>div:first-child{border-top:0;padding-top:0}.msb-tl dt{font:700 12.5px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a90a0}.msb-tl dd{margin:5px 0 0;font-size:14.5px;line-height:1.4}.msb-tl dd span{display:block;font:700 12.5px/1.2 Inter,sans-serif;color:#13294b;margin-bottom:1px}.msb-rvc .top{margin:-4px 0 12px;font-size:14.5px;color:#4a5160}.msb-rvc .st{color:#e3a008;letter-spacing:1px}.msb-rvc .top b{color:#13294b}.msb-rvc figure{margin:0 0 8px;background:#fff;border:1px solid #e6e8ee;border-radius:12px;padding:10px 14px}.msb-rvc blockquote{margin:0 0 6px;padding:0;border:0;quotes:none;font:500 15.5px/1.4 Inter,sans-serif;color:#13294b}.msb-rvc figcaption{font-size:12.5px;color:#8a90a0}.msb-bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:0 16px;border:1.5px solid #13294b;background:#fff;color:#13294b;border-radius:12px;font:700 15px/1 Inter,sans-serif;cursor:pointer}.msb-st ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}.msb-st li{display:flex;gap:14px;align-items:flex-start;margin:0;padding:0}.msb-st i{flex:none;width:30px;font:800 32px/1 \"Plus Jakarta Sans\",Inter,sans-serif;font-style:normal;color:#13294b}.msb-st b{display:block;font:700 16px/1.3 Inter,sans-serif;color:#13294b}.msb-st span{display:block;margin-top:2px;font-size:14.5px;line-height:1.45;color:#4a5160}.msb-faqk .g{display:grid;gap:8px}.msb-faqk details{margin:0}.msb-faqk .a{padding:0 16px 14px}.msb-due{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:14px}.msb-due img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}.msb-due h3{margin:0 0 4px!important;font:800 18px/1.2 \"Plus Jakarta Sans\",Inter,sans-serif!important;color:#13294b!important;text-transform:none!important}.msb-due p{margin:0 0 10px;font-size:14px;line-height:1.45;color:#4a5160}.msb-wa{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid #13294b;border-radius:999px;font:700 14px/1 Inter,sans-serif;color:#13294b!important;text-decoration:none!important}#msb-vid:empty{display:none}#msb-vid .msv{margin:0 0 20px;min-height:0}@media(max-width:767px){#msb-vid .msv-c{flex-basis:140px}#msb-vid .msv{min-height:330px}}@media(min-width:768px){#msb-w{max-width:1080px;margin:0 auto;width:100%;box-sizing:border-box;padding:0}#msb-w>.msb:last-child{margin-bottom:0}.msb-izq{margin-top:20px}.msb-izq .msb-acc{margin-bottom:0}.msb-st ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.msb-faqk .g{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.msb-rvc .rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}html.msp-on.msb-corta [data-store^=\"product-price-\"],html.msp-on.msb-corta [data-store^=\"product-info-\"]>.labels,html.msp-on.msb-corta #mspx .b,html.msp-on.msb-corta #nube-sdk-slot-after_product_detail_add_to_cart,html.msb-corta #product-description,html.msb-corta #msl-after,html.msb-corta #msfx-trust,html.msb-corta .msfi,html.msb-corta .msft,html.msb-corta #msl-pasos,html.msb-corta .mspk-nt{display:none!important}@media(max-width:767px){html.msb-corta .page-header .breadcrumbs{display:none!important}}#msb-a .msb{margin-bottom:20px}#msb-a .msb-h{margin-bottom:10px!important}@media(max-width:767px){html.msp-on.msb-corta #mspx{padding:6px 12px!important;margin-bottom:8px!important}html.msp-on.msb-corta #mspx .t>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}html.msp-on.msb-corta #mspx .t small{font-size:12.5px}html.msp-on.msb-corta #mspx .go{font-size:13px}}@media(min-width:1024px){html.msb-corta .section-single-product{margin-bottom:0!important}html.msb-corta #complementary-products{padding-top:40px!important}}"; d.head.appendChild(kCss);
+  var kCss = d.createElement('style'); kCss.id = 'msb-kcss'; kCss.textContent = "#msb-l,#msb-t{margin:0}.msb-lin{margin:0 0 8px;font:500 15px/1.4 Inter,sans-serif;color:#4a5160}#msb-t{margin:0}.msb-tr{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}.msb-tr li{display:flex;gap:10px;align-items:flex-start;margin:0;font:500 14px/1.4 Inter,sans-serif;color:var(--ms-azul)}.msb-tr li>svg,.msb-tr a>svg:first-child{color:var(--ms-azul);margin-top:1px}.msb-tr .t{display:block}.msb-tr .s{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--ms-azul-70)}.msb-tr .wa a{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;margin:-6px 0;padding:6px 0;color:inherit;text-decoration:none}.msb-tr .wa a>span{flex:1;min-width:0}.msb-tr .wa a>svg:last-child{align-self:center;color:var(--ms-azul-70);transition:transform .16s var(--ms-ease)}@media(hover:hover){.msb-tr .wa a:hover>svg:last-child{transform:translateX(2px)}}/* acordeón único: filetes, sin tarjeta */.msb-acc{margin:0 0 20px}.ac{border-top:1px solid var(--ms-linea);max-width:760px}.ac details{margin:0;border-bottom:1px solid var(--ms-linea)}.ac summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:16px 0;cursor:pointer;list-style:none;font:600 15.5px/1.3 \"Plus Jakarta Sans\",Inter,sans-serif;color:var(--ms-azul);-webkit-tap-highlight-color:transparent}.ac summary::-webkit-details-marker{display:none}.ac summary>svg{flex:none;width:18px;height:18px}.ac summary>span{flex:1;min-width:0}.ac summary:after{content:\"\";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 1.75px no-repeat,linear-gradient(currentColor,currentColor) center/1.75px 18px no-repeat;transition:transform .2s var(--ms-ease)}.ac details[open] summary:after{transform:rotate(45deg)}.ac summary:focus-visible{outline:2px solid var(--ms-azul);outline-offset:2px}.ac summary:focus:not(:focus-visible){outline:none}.ac .b,.ac .a{padding:0 32px 0 0;font:400 15px/1.6 Inter,sans-serif;color:var(--ms-azul-70)}.ac .b>:last-child,.ac .a>:last-child{margin-bottom:18px!important}.ac .b p,.ac .a p{margin:0 0 8px}.ac .a div{margin-top:8px}@supports selector(::details-content){.ac details::details-content{block-size:0;overflow:clip;transition:block-size .24s var(--ms-ease),content-visibility .24s allow-discrete}.ac details[open]::details-content{block-size:auto}}@media(prefers-reduced-motion:reduce){.ac details::details-content,.ac summary:after{transition:none}}@media(min-width:768px){.ac summary{font-size:16.5px}}.ac .msb-cmp{display:block;border:0;border-radius:0;background:none;padding:0;margin:12px 0 0}.msb-tec div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #eef0f4;font-size:14.5px}.msb-tec div:first-child{border-top:0}.msb-tec,.msb-tl{margin:0}.msb-tec dt{font-weight:600;color:#13294b;flex:none}.msb-tec dd{margin:0;text-align:right}.msb-tl>div{padding:10px 0;border-top:1px solid #eef0f4}.msb-tl>div:first-child{border-top:0;padding-top:0}.msb-tl dt{font:700 12.5px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a90a0}.msb-tl dd{margin:5px 0 0;font-size:14.5px;line-height:1.4}.msb-tl dd span{display:block;font:700 12.5px/1.2 Inter,sans-serif;color:#13294b;margin-bottom:1px}/* reseñas */.msb-rvc .rvh{margin:0 0 16px}.msb-rvc .rvh .msb-h{margin:0 0 8px!important}.msb-rvc .top{display:flex;align-items:center;gap:8px;margin:0;font:400 13px/1 Inter,sans-serif;color:var(--ms-azul-70)}.msb-rvc .top b{font:800 28px/1 \"Plus Jakarta Sans\",Inter,sans-serif;color:var(--ms-azul);letter-spacing:-.02em}.msb-rvc .st{display:inline-flex;gap:2px;color:#f5a524}.msb-rvc .rv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;margin:0 -2px}.msb-rvc .rv::-webkit-scrollbar{display:none}.msb-rvc figure{flex:0 0 280px;max-width:86%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:12px;min-height:168px;padding:16px;background:#fff;border:1px solid var(--ms-linea);border-radius:var(--ms-r-card);box-shadow:var(--ms-s1)}.msb-rvc blockquote{margin:0;padding:0;border:0;quotes:none;font:400 15px/1.5 Inter,sans-serif;font-style:normal;color:var(--ms-azul);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.msb-rvc figcaption{display:flex;align-items:center;gap:10px;margin-top:auto}.msb-rvc .av{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ms-hueso);display:flex;align-items:center;justify-content:center;font:700 12px/1 \"Plus Jakarta Sans\",Inter,sans-serif;color:var(--ms-azul)}.msb-rvc .av svg{width:16px;height:16px}.msb-rvc .pie{display:flex;flex-direction:column;gap:2px;min-width:0}.msb-rvc .pie b{font:600 13px/1.2 Inter,sans-serif;color:var(--ms-azul)}.msb-rvc .or{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;font:400 12.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45)}.msb-rvc .or svg{width:12px;height:12px;flex:none}.msb-ln{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ms-azul);font:600 14px/1 Inter,sans-serif;cursor:pointer}.msb-ln svg{transition:transform .16s var(--ms-ease)}@media(hover:hover){.msb-ln:hover{text-decoration:underline;text-underline-offset:4px}.msb-ln:hover svg{transform:translateX(2px)}}.msb-ln:focus-visible{outline:2px solid var(--ms-azul);outline-offset:2px}@media(min-width:768px){.msb-rvc .rvh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}.msb-rvc .rvh .msb-h{margin:0!important}}.msb-st ol{list-style:none;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.msb-st ol::-webkit-scrollbar{display:none}.msb-st li{flex:0 0 78%;max-width:300px;scroll-snap-align:start;display:flex;flex-direction:column;margin:0;padding:0;background:#fff;border:1px solid var(--ms-linea);border-radius:var(--ms-r-card);box-shadow:var(--ms-s1);overflow:hidden}.msb-st .im{display:block;aspect-ratio:1/1;background:var(--ms-hueso)}.msb-st .im.x{display:none}.msb-st .im img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}.msb-st .tx{padding:16px}.msb-st i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 0 8px;border-radius:50%;background:var(--ms-azul);color:#fff;font:700 13px/1 \"Plus Jakarta Sans\",Inter,sans-serif;font-style:normal}.msb-st b{display:block;font:700 16px/1.3 \"Plus Jakarta Sans\",Inter,sans-serif;color:var(--ms-azul)}.msb-st .tx>span{display:block;margin-top:4px;font:400 15px/1.5 Inter,sans-serif;color:var(--ms-azul-70)}/* Cómo funciona */.msb-como .im{position:relative;overflow:hidden;aspect-ratio:1/1;border-radius:var(--ms-r-card);background:#faf8f4;border:1px solid var(--ms-linea);margin:0 0 16px}.msb-como .im img{display:block;width:100%;height:100%;object-fit:cover}.msb-como p{margin:0;font:400 15px/1.55 Inter,sans-serif;color:var(--ms-azul-70);max-width:62ch}@media(min-width:768px){.msb-como .im{aspect-ratio:4/3}}@media(min-width:1024px){#msb-w .msb-como{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:1fr auto auto 1fr;column-gap:56px;margin-bottom:72px}#msb-w .msb-como .im{grid-column:1;grid-row:1/5;margin:0}#msb-w .msb-como .msb-h{grid-column:2;grid-row:2;margin:0 0 12px!important}#msb-w .msb-como p{grid-column:2;grid-row:3;font-size:17px}}.msb-st.ti .tx{padding:12px 16px 16px}.msb-st.ti .tx>span{margin-top:0}/* Matías y Franco: sobre el fondo, sin caja */.msb-due{display:flex;gap:14px;align-items:center;background:none;border:0;padding:0}.msb-due img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover}.msb-due h3{margin:0 0 4px!important;font:700 18px/1.25 \"Plus Jakarta Sans\",Inter,sans-serif!important;letter-spacing:-.02em;color:var(--ms-azul)!important;text-transform:none!important}@media(min-width:768px){.msb-due h3{font-size:19px!important}}.msb-due p{margin:0 0 10px;font:400 14px/1.45 Inter,sans-serif;color:var(--ms-azul-70)}.msb-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ms-linea-2);border-radius:var(--ms-r-ctl);background:#fff;font:700 14.5px/1 \"Plus Jakarta Sans\",Inter,sans-serif;color:var(--ms-azul)!important;text-decoration:none!important;transition:border-color .16s var(--ms-ease),background-color .16s var(--ms-ease)}.msb-wa svg{width:18px;height:18px;flex:none}@media(hover:hover){.msb-wa:hover{border-color:var(--ms-azul)}}.msb-wa:active{background:#f1f4f9}#msb-vid:empty{display:none}#msb-vid .msv{margin:0 0 20px;min-height:0}@media(max-width:767px){#msb-vid .msv-c{flex-basis:140px}#msb-vid .msv{min-height:330px}}@media(min-width:768px){#msb-w{max-width:none;margin:0;width:100%;box-sizing:border-box;padding:0}@media(min-width:1024px){#msb-w{padding:56px 15px 0 0}#msb-w>#msb-a{margin:0 0 72px}}#msb-w>.msb:last-child{margin-bottom:0}.msb-izq{margin-top:20px}.msb-st ol{scroll-padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:2px 2px 4px;overflow:visible}.msb-st li{flex:none;max-width:none}.msb-st .tx{padding:20px}.msb-rvc .rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible;padding:2px;margin:0 -2px 4px}.msb-rvc figure{flex:none;max-width:none;padding:20px}}html.msp-on.msb-corta [data-store^=\"product-price-\"],html.msp-on.msb-corta [data-store^=\"product-info-\"]>.labels,html.msp-on.msb-corta #mspx .b,html.msp-on.msb-corta #nube-sdk-slot-after_product_detail_add_to_cart,html.msb-corta #product-description,html.msb-corta #msl-after,html.msb-corta #msfx-trust,html.msb-corta .msfi,html.msb-corta .msft,html.msb-corta #msl-pasos,html.msb-corta .mspk-nt{display:none!important}@media(max-width:767px){html.msb-corta .page-header .breadcrumbs{display:none!important}}#msb-a .msb,#msb-w .msb{margin-bottom:48px}#msb-a .msb-izq .msb,#msb-a.msb-izq .msb{margin-bottom:0}@media(min-width:768px){#msb-w .msb{margin-bottom:72px}}@media(max-width:767px){html.msp-on.msb-corta #mspx{padding:6px 12px!important;margin-bottom:8px!important}html.msp-on.msb-corta #mspx .t>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}html.msp-on.msb-corta #mspx .t small{font-size:12.5px}html.msp-on.msb-corta #mspx .go{font-size:13px}}html.msb-corta .section-single-product,html.msb-acc .section-single-product{margin-bottom:0!important}html.msb-corta #complementary-products,html.msb-acc #complementary-products{padding-top:48px!important}#msb-a>.msb:last-child{margin-bottom:0}@media(min-width:1024px){html.msb-corta #complementary-products,html.msb-acc #complementary-products{padding-top:72px!important}}html.msb-acc #product-description,html.msb-acc #msl-after,html.msb-acc #msfx-trust,html.msb-acc .msfi,html.msb-acc .msft,html.msb-acc #msl-pasos,html.msb-acc .mspk-nt{display:none!important}@media(max-width:767px){html.msb-acc .page-header .breadcrumbs{display:none!important}}html.msb-acc #nube-sdk-slot-after_product_detail_shipping_options{display:none!important}html.msb-acc #nube-sdk-slot-before_product_detail_related_products{display:none!important}/* B1: \"Para comprar con este producto\" y \"Productos similares\" repiten lo que ya ofrece la ficha; en los accesorios los reemplaza \"Otros accesorios\" */html.msb-corta:not(.msb-otfail) .section-products-related,html.msb-acc:not(.msb-otfail) .section-products-related{display:none!important}.msb-ot .msb-h{margin-bottom:16px!important}@media(min-width:768px){.msb-ot .msb-h{margin-bottom:24px!important}}/* B13 (PC): en la columna de las fotos van también la confianza y los dueños (ficha corta) o las reseñas (accesorios) */.msb-izq #msb-t{margin-top:0}.msb-izq .msb-como{margin-top:32px}#msb-a.msb-izq{margin-bottom:24px}.msb-izq .msb-rvc .rv{display:flex;flex-direction:column;gap:12px;overflow:visible;padding:2px;margin:0 -2px 4px}.msb-izq .msb-rvc figure{flex:none;max-width:none;min-height:0;padding:18px 20px}#msb-iz{margin-top:32px}#msb-iz .msb{margin-bottom:0}.msb-izh .msb-rvc .rv{flex-direction:row;overflow-x:auto;gap:16px;padding:2px 2px 10px;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}.msb-izh .msb-rvc figure{flex:0 0 260px}.msb-izq .msb-rvc .rvh{display:block}.msb-izq .msb-rvc .rvh .msb-h{margin:0 0 8px!important}/* C7: migas fuera también en PC en los accesorios (el Localizador y la Tarjeta no las tienen) */html.msb-acc .page-header .breadcrumbs,html.msb-acc .breadcrumbs{display:none!important}/* C5: \"Medios de pago\" con el mismo estilo que los acordeones de la ficha */html.msb-acc .section-single-product .js-accordion-container.accordion{padding:0!important;margin:0!important;border-top:1px solid var(--ms-linea);border-bottom:1px solid var(--ms-linea)}html.msb-acc .section-single-product .js-accordion-container.accordion .js-accordion-toggle{min-height:56px;padding:16px 0!important;margin:0;align-items:center;color:var(--ms-azul)}html.msb-acc .section-single-product .js-accordion-container.accordion .js-accordion-toggle .h5{font:600 15.5px/1.3 \"Plus Jakarta Sans\",Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--ms-azul)}html.msb-acc .section-single-product .js-accordion-container.accordion .js-accordion-toggle svg{width:18px;height:18px;color:var(--ms-azul);fill:currentColor}@media(min-width:768px){html.msb-acc .section-single-product .js-accordion-container.accordion .js-accordion-toggle .h5{font-size:16.5px!important}}@media(min-width:768px){.msb-tr{gap:24px}}"; d.head.appendChild(kCss);
   function ponerCorta() {
     var fm = d.getElementById('product_form'), pr = d.querySelector('[data-store^="product-price-"]') || d.querySelector('h1.js-product-name');
     var ref = d.getElementById('msp') || fm;
     if (!fm && !ref) return;
     if (pr) caja('msb-l', 'msb', pr, kLinea());
     if (fm && !d.getElementById('msb-a')) {
-      var abajo = '<div id="msb-vid"></div><div id="msb-r">' + kResenas() + '</div>' + kPasos() + kFaq() + kDuenos() + (P.corta == 'loc' ? cinta('loc') : '');
       var sec = innerWidth >= 1024 ? d.querySelector('.section-single-product') : null;
       var izq = sec && sec.querySelector(':scope>.col-md-8');
+      var rsC = '<div id="msb-r">' + kResenas() + '</div>';
+      var abajo = kPasos() + (izq ? '' : rsC) + '<section id="msb-ot" class="msb msb-ot" hidden></section>' + kFaq() + kDuenos();
       if (sec) {
-        // PC: los acordeones van en la columna de las fotos (debajo de la galería); el resto, a todo el ancho debajo de las dos columnas
-        if (izq) { var a = d.createElement('div'); a.id = 'msb-a'; a.className = 'msb-izq'; a.innerHTML = kAcordeones(); izq.appendChild(a); }
-        else caja('msb-a', '', fm, kAcordeones());
-        var w = d.createElement('div'); w.id = 'msb-w'; w.innerHTML = abajo; sec.appendChild(w);
-      } else caja('msb-a', '', fm, kAcordeones() + abajo);
+        // PC: debajo de la galería, las reseñas (al lado de la compra); la confianza va debajo del botón, como en el celular,
+        // y "Cómo funciona" abre la información a lo ancho, debajo de las dos columnas
+        if (izq) izIzq(izq, rsC);
+        // "Así lo usan" (videos reales) primero y después cómo funciona
+        var w = d.createElement('div'); w.id = 'msb-w'; w.innerHTML = '<div id="msb-vid"></div><div id="msb-a">' + kComo() + '</div>' + abajo; sec.appendChild(w);
+      } else caja('msb-a', '', fm, '<div id="msb-vid"></div>' + kComo() + abajo);
     }
-    if (ref) {
+    var ia = d.getElementById('msb-a');
+    if (ref && !(ia && ia.classList.contains('msb-izq'))) {
       caja('msb-t', 'msb', ref, kConfianza());
       var t = d.getElementById('msb-t');
       if (t && t.previousElementSibling !== ref) ref.parentNode.insertBefore(t, ref.nextSibling);
@@ -1133,7 +1286,7 @@
     });
     var cp = d.getElementById('complementary-products'), pv = cp && cp.previousElementSibling;
     if (pv && pv.classList.contains('js-nubesdk-slot') && !(pv.textContent || '').trim()) pv.classList.add('msb-x', 'msb-xk');
-    if (d.getElementById('msb-a')) H.classList.add('msb-corta');
+    if (d.getElementById('msb-a')) { H.classList.add('msb-corta'); otPoner(); }
   }
 
   function caja(id, cls, antes, html, despues) {
@@ -1145,6 +1298,9 @@
   function poner() {
     if (P.corta && !kFallo) {
       try { ponerCorta(); return; } catch (e) { kFallo = true; kLimpiar(); }
+    }
+    if (P.acc && !kFallo) {
+      try { ponerAcc(); return; } catch (e) { kFallo = true; kLimpiar(); }
     }
     var pr = d.querySelector('[data-store^="product-price-"]');
     var fm = d.getElementById('product_form');
@@ -1166,18 +1322,20 @@
 
   // Esconde los bloques de Wigy que ya dibujamos nosotros (se reconocen por el título; Wigy no les pone clase propia).
   var OCULTAR = [/^(🛡️\s*)?Garantía de 30 días/, /^Preguntas frecuentes/, /^(LLEVÁ 3, PAGÁS 2|ENVIOS GRATIS)/, /^¿Localizador o GPS\?/,
-    /^(Se conecta en 3 pasos|¿Cómo se usa\?)/, /^Números que lo demuestran/, /^Lo que tenés que saber/, /^Funciona con celulares con carga inalámbrica/];
+    /^(Se conecta en 3 pasos|¿Cómo se usa\?)/, /^Números que lo demuestran/, /^Lo que tenés que saber/, /^(\uD83D\uDCF1\s*)?Funciona con celulares con carga inalámbrica/];
   var OCULTAR_C = [/^Completá tu/, /^¡Aprovechá las promociones/, /^Lo que más nos preguntan/];
   function ocultar() {
     var slots = d.querySelectorAll('.js-nubesdk-slot');
     for (var i = 0; i < slots.length; i++) {
+      if (P.acc && !kFallo && !slots[i].querySelector('.nube-column') && /^(\uD83D\uDCF1\s*)?Funciona con celulares/.test((slots[i].textContent || '').trim())) slots[i].classList.add('msb-x');
       var top = slots[i].querySelector('.nube-column');
       if (!top) continue;
       for (var k = 0; k < top.children.length; k++) {
         var c = top.children[k];
         if (c.classList.contains('msb-x')) continue;
         var t = (c.textContent || '').trim();
-        if (P.corta && !kFallo) for (var q = 0; q < OCULTAR_C.length; q++) if (OCULTAR_C[q].test(t)) c.classList.add('msb-x');
+        if ((P.corta || P.acc) && !kFallo) for (var q = 0; q < OCULTAR_C.length; q++) if (OCULTAR_C[q].test(t)) c.classList.add('msb-x');
+        if (P.acc && !kFallo && /^Mirala en acción/.test(t)) { c.classList.add('msb-x'); continue; }
         for (var j = 0; j < OCULTAR.length; j++) if (OCULTAR[j].test(t)) {
           c.classList.add('msb-x');
           if (j === 5 && c.nextElementSibling) c.nextElementSibling.classList.add('msb-x');
@@ -1255,7 +1413,7 @@
     }
   }, true);
   function resenas() {
-    if (P.corta && !kFallo) { var g = d.querySelector('#mspx .go[data-msrv-all]'); if (g) g.removeAttribute('data-msrv-all'); return; }
+    if ((P.corta || P.acc) && !kFallo) { var g = d.querySelector('#mspx .go[data-msrv-all]'); if (g) g.removeAttribute('data-msrv-all'); return; }
     var A = d.getElementById('msb-a'), ds = d.getElementById('product-description');
     var w = d.getElementById('msb-r');
     if (!w && !A && !ds) return;
@@ -1282,7 +1440,7 @@
   var t;
   new MutationObserver(function (m) {
     var fuera = false;
-    for (var i = 0; i < m.length; i++) if (!(m[i].target.closest && m[i].target.closest('#msb-a,#msb-b,#msb-p,#msb-al,#msb-r,#msb-rm,#msb-l,#msb-t,#msb-w'))) { fuera = true; break; }
+    for (var i = 0; i < m.length; i++) if (!(m[i].target.closest && m[i].target.closest('#msb-a,#msb-b,#msb-p,#msb-al,#msb-r,#msb-rm,#msb-l,#msb-t,#msb-w,#msb-iz'))) { fuera = true; break; }
     if (!fuera) return;
     clearTimeout(t); t = setTimeout(todo, 120);
   }).observe(d.body || H, { childList: true, subtree: true });
