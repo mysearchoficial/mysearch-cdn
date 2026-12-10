@@ -31,13 +31,24 @@ try {
 /* ---- sin-popup.js ---- */
 try {
 /* My Search · Sin el popup de $3.000 (Perfit / Marketing Nube) en las fichas y en el carrito.
-   Decisión de los dueños (07/12/2026): tapa la compra. En la home y el resto sigue igual. */
+   Decisión de los dueños (07/12/2026): tapa la compra. En la home y el resto sigue igual, salvo con el carrito lateral
+   abierto (10/12/2026): ahí tampoco se ve. */
 !function () {
-  var d = document, b = d.body;
-  if (!b || !/\btemplate-(product|cart)\b/.test(b.className)) return;
+  var d = document, b = d.body, H = d.documentElement;
+  if (!b) return;
   var st = d.createElement('style');
-  st.textContent = '.p-layer{display:none!important}body.p-popup-open{overflow:auto!important}';
+  if (/\btemplate-(product|cart)\b/.test(b.className)) {
+    st.textContent = '.p-layer{display:none!important}body.p-popup-open{overflow:auto!important}';
+    d.head.appendChild(st);
+    return;
+  }
+  st.textContent = 'html.ms-sinpop .p-layer{display:none!important}';
   d.head.appendChild(st);
+  var m = d.getElementById('modal-cart');
+  if (!m || !window.MutationObserver) return;
+  function mirar() { H.classList.toggle('ms-sinpop', m.classList.contains('modal-show')); }
+  new MutationObserver(mirar).observe(m, { attributes: true, attributeFilter: ['class'] });
+  mirar();
 }();
 
 } catch (e) { if (window.console) console.error('ms.js: sin-popup.js', e); }
@@ -5933,9 +5944,17 @@ try {
       if (t) { kit.push(l); lista += t * l.unit; if (l.k === 'L' && !pL) pL = l.unit; }
     });
     var d3k = Math.min(R.d3, n * pL), dk = n ? R.dk : 0;
-    var A = { n: n, kit: kit, lista: lista, precio: lista - d3k - dk, d3: R.d3 - d3k, otros: R.otros.slice() };
+    var A = { n: n, kit: kit, lista: lista, precio: lista - d3k - dk, d3: R.d3 - d3k, d3f: 0, otros: R.otros.slice() };
     if (!n && R.dk) A.otros.unshift(['Descuento', R.dk]);
-    A.filas = (n ? A.precio : 0) + ls.reduce(function (s, l) { return s + l.ex * l.unit; }, 0);
+    // El 3x2 que no se llevó el kit va en los renglones de localizadores: los de regalo caen en el más nuevo, que es el
+    // que completó los 3. Si no cierra en unidades enteras, lo que sobra queda como renglón del resumen.
+    ls.forEach(function (l) {
+      l.dto = 0;
+      if (l.k !== 'L' || l.ex <= 0 || l.unit <= 0 || A.d3 < l.unit - 2) return;
+      var f = Math.min(l.ex, Math.floor((A.d3 + 2) / l.unit));
+      l.dto = f * l.unit; A.d3 = Math.max(0, A.d3 - l.dto); A.d3f += l.dto;
+    });
+    A.filas = (n ? A.precio : 0) + ls.reduce(function (s, l) { return s + l.ex * l.unit - (l.dto || 0); }, 0);
     return A;
   }
   function composicion(A) {
@@ -5959,14 +5978,15 @@ try {
       '</div><div class="msn-ac"><button type="button" class="qt" data-a="quitarkit">Quitar</button></div></div>';
   }
   function filaLinea(l, conKit) {
-    var q = l.ex, pr = q * l.unit, cmp = l.cmpU ? q * l.cmpU : 0;
+    var q = l.ex, dto = l.dto || 0, pr = q * l.unit - dto, cmp = dto ? q * l.unit : l.cmpU ? q * l.cmpU : 0;
     var vr = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : l.k === 'KT' ? '' : l.vt;
     if (conKit && l.kq) vr = (vr ? vr + ' · ' : '') + 'además del kit';
     var chip = l.k === 'L' && l.lab && !(conKit && l.kq) ? '<span class="ch">' + esc(l.lab) + '</span>' : '';
     return '<div class="msn-r" data-id="' + esc(l.id) + '" data-q="' + l.q + '" data-ex="' + q + '" data-m="' + (l.modal ? 1 : 0) + '">' +
       '<a class="im" href="' + esc(l.href) + '"><img alt="" src="' + esc(l.img) + '"></a><div class="tx">' + chip +
       '<a class="nm" href="' + esc(l.href) + '">' + esc(l.nom) + '</a>' + (vr ? '<span class="vr">' + esc(vr) + '</span>' : '') +
-      '<span class="pz"><b>' + plata(pr) + '</b>' + (cmp > pr + 1 ? '<s>' + plata(cmp) + '</s>' : '') + '</span></div>' +
+      '<span class="pz"><b>' + (dto && pr <= 0 ? 'Gratis' : plata(pr)) + '</b>' + (cmp > pr + 1 ? '<s>' + plata(cmp) + '</s>' : '') + '</span>' +
+      (dto ? '<span class="ah">' + (pr <= 0 ? 'De regalo con el 3x2' : 'Ahorrás ' + plata(dto)) + '</span>' : '') + '</div>' +
       '<div class="msn-ac"><div class="msn-st"><button type="button" data-a="menos" aria-label="Uno menos"' + (q <= 1 && !l.kq ? ' disabled' : '') + '>' + MENOS + '</button>' +
       '<span>' + q + '</span><button type="button" data-a="mas" aria-label="Uno más">' + MAS + '</button></div>' +
       '<button type="button" class="qt" data-a="quitar">Quitar</button></div></div>';
@@ -5995,9 +6015,9 @@ try {
     var r = cont.querySelector('.msn-res');
     if (!r) { r = d.createElement('div'); r.className = 'msn-res'; cont.insertBefore(r, cont.firstChild); }
     var dkit = A.n ? A.lista - A.precio : 0;
-    var h = '<div><span>Subtotal</span><span>' + plata(A.filas + dkit) + '</span></div>';
+    var h = '<div><span>Subtotal</span><span>' + plata(A.filas + dkit + A.d3f) + '</span></div>';
     if (dkit > 0) h += '<div class="dto"><span>Descuento ' + esc(CFG.kitNombre) + '</span><span>−' + plata(dkit) + '</span></div>';
-    if (A.d3 > 0) h += '<div class="dto"><span>3x2 en localizadores</span><span>−' + plata(A.d3) + '</span></div>';
+    if (A.d3 + A.d3f > 0) h += '<div class="dto"><span>3x2 en localizadores</span><span>−' + plata(A.d3 + A.d3f) + '</span></div>';
     A.otros.forEach(function (o) { h += '<div class="dto"><span>' + esc(o[0]) + '</span><span>−' + plata(o[1]) + '</span></div>'; });
     poner(r, h);
   }
