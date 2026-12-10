@@ -1,4 +1,4 @@
-/* My Search · Navidad: efectos chicos. Corre solo con window.msNuevo, del 01/12 al 25/12/2026 (hora argentina).
+/* My Search · Navidad: efectos chicos. Corre solo con window.msNuevo, del 01/12 al 31/12/2026 (hora argentina).
    - La home aparece al bajar, el carrito suena como un cascabel al sumar algo y las tarjetas responden al mouse en PC.
    - Falla abierta: todo el CSS vive bajo html.msfx, que se pone cuando el armado salió bien. Los estados escondidos
      los marca el JS; si algo falla se saca todo lo insertado y la página queda como sin este archivo.
@@ -7,7 +7,7 @@
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement;
   if (d.getElementById('msfx-css')) return;
-  var DESDE = Date.parse('2026-12-01T00:00:00-03:00'), HASTA = Date.parse('2026-12-26T00:00:00-03:00');
+  var DESDE = Date.parse('2026-12-01T00:00:00-03:00'), HASTA = Date.parse('2027-01-01T00:00:00-03:00');
   function ahora() { return +window.msAhora || Date.now(); }
   if (ahora() < DESDE || ahora() >= HASTA) return;
 

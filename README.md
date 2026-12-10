@@ -28,7 +28,7 @@ El sello carga **un solo archivo**, `ms.js`, que se arma con `./build.sh` juntan
 Después de editar cualquiera, correr `./build.sh`, commitear y cambiar el commit en la línea del sello.
 `bf-timer.js` y `kit-bf.js` se apagan solos el 01/12/2026 00:00; el resto queda.
 
-## Navidad (01/12 al 25/12/2026, se apaga sola el 26/12)
+## Navidad (01/12 al 31/12/2026, se apaga sola el 01/01/2027; el "Faltan N días" se va el 25/12)
 - `navidad-portada.js`: portada con la caja que se abre, la nieve y el trineo. Si falla una imagen, vuelve el carrusel.
 - `navidad-deco.js`: gorrito del logo, guirnalda, kit envuelto en la home y las fichas, reno y moño al agregar.
 - `navidad-fx.js`: aparición al bajar, cascabel del carrito y mouse en PC.

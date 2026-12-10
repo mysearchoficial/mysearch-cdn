@@ -1,11 +1,11 @@
 /* My Search · Navidad: el popup del cupón (Marketing Nube, ex Perfit) envuelto para regalo.
    Solo cambia cómo se ve. El formulario, el envío y el cupón siguen siendo los de Marketing Nube, y el monto se lee de su
    título: si allá dice $5.000 acá dice $5.000, nunca otro número. Las condiciones (pie) también son las de allá.
-   Del 01/12 al 25/12/2026, como el resto de la Navidad. Falla abierta: si no encuentra el monto, deja el popup como viene. */
+   Del 01/12 al 31/12/2026, como el resto de la Navidad. Falla abierta: si no encuentra el monto, deja el popup como viene. */
 !function () {
   if (!window.msNuevo || !window.MutationObserver) return;
   var d = document, H = d.documentElement, ahora = +window.msAhora || Date.now();
-  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2026-12-26T00:00:00-03:00')) return;
+  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2027-01-01T00:00:00-03:00')) return;
   var FOTO = 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-matias-franco.jpg';
   var J = '"Plus Jakarta Sans",Inter,sans-serif', F = 'html.msn3 form.msrg';
   var css =

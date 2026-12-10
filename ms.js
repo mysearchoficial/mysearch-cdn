@@ -6217,7 +6217,7 @@ try {
 /* ---- navidad.js ---- */
 try {
 /* My Search · Navidad: sello "Ideal para regalar" y aviso de fecha límite (version nueva).
-   Corre solo con window.msNuevo (html.msnuevo). Se apaga solo desde el 26/12/2026 00:00 (hora argentina).
+   Corre solo con window.msNuevo (html.msnuevo). Se apaga solo desde el 01/01/2027 00:00 (hora argentina).
    - Sello: en las 7 fichas (debajo del titulo) y en las tarjetas "Elegí el tuyo" de la portada. En los accesorios de la portada no va.
    - Aviso: APAGADO por defecto. Con window.msNavidad = { antes: 'AAAA-MM-DD' } en el sello, muestra "Pedí antes del jueves 18/12
      y llega antes de Navidad" debajo del boton de compra y en el carrito (lateral y /comprar/), hasta las 23:59 de ese dia.
@@ -6228,7 +6228,7 @@ try {
   var d = document, H = d.documentElement;
   if (d.getElementById('msnv-css')) return;
   var AZ = '#13294b', R = '#E3262F', HUESO = '#efece3';
-  var DESDE = Date.parse('2026-12-26T00:00:00-03:00');
+  var DESDE = Date.parse('2027-01-01T00:00:00-03:00');
   function ahora() { return +window.msAhora || Date.now(); }
   if (ahora() >= DESDE) return;
 
@@ -6341,7 +6341,7 @@ try {
 /* ---- navidad-portada.js ---- */
 try {
 /* My Search · Navidad: portada del kit. Una caja de regalo que se abre y de la que salen los 6 productos.
-   Corre solo con window.msNuevo, en la home, del 01/12 al 25/12/2026 (hora argentina); el 26/12 se apaga solo.
+   Corre solo con window.msNuevo, en la home, del 01/12 al 31/12/2026 (hora argentina); el 01/01 se apaga solo.
    - Cada cara de la caja se proyecta a mano (vista paralela) y se escribe como matrix() 2D: no hay preserve-3d, así que
      el orden de las capas lo decide este archivo y no el navegador.
    - Al terminar empieza la nieve (un canvas, se frena fuera de pantalla y se apaga sola si el equipo no da) y el trineo
@@ -6356,7 +6356,7 @@ try {
   var d = document, H = d.documentElement;
   if (d.getElementById('msnd-css')) return;
   var ahora = +window.msAhora || Date.now();
-  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2026-12-26T00:00:00-03:00')) return;
+  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2027-01-01T00:00:00-03:00')) return;
   var IMG = 'https://media.mysearchoficial.com/explica/navidad-v3-', KIT = '/productos/localizador-mysearch/';
   var PRECIO = 134040, TRANSF = 120636, PCT = 40;
   var quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -6752,7 +6752,7 @@ try {
 /* ---- navidad-deco.js ---- */
 try {
 /* My Search · Navidad: la tienda con su propio papel de regalo.
-   Corre solo con window.msNuevo, del 01/12 al 25/12/2026 (hora argentina); el 26/12 se apaga solo.
+   Corre solo con window.msNuevo, del 01/12 al 31/12/2026 (hora argentina); el 01/01 se apaga solo.
    - Regla: lo que es el kit va envuelto (papel rojo con el pin de la marca, cinta crema y moño); lo que no, queda limpio.
    - Gorrito en el logo, moño en la barra de aviso y guirnalda que cuelga del encabezado (home y fichas) y se guarda al bajar.
    - Kit en la home y en la ficha: muestra las 6 piezas que trae. En la ficha se asoma el reno, que saluda al elegir el kit.
@@ -6763,7 +6763,7 @@ try {
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement;
   if (d.getElementById('msn3-css')) return;
-  var HASTA = Date.parse('2026-12-26T00:00:00-03:00');
+  var HASTA = Date.parse('2027-01-01T00:00:00-03:00');
   function ahora() { return +window.msAhora || Date.now(); }
   if (ahora() < Date.parse('2026-12-01T00:00:00-03:00') || ahora() >= HASTA) return;
   var IMG = 'https://media.mysearchoficial.com/explica/navidad-v3-', D = IMG + 'disco.webp';
@@ -7072,7 +7072,7 @@ try {
 
 /* ---- navidad-fx.js ---- */
 try {
-/* My Search · Navidad: efectos chicos. Corre solo con window.msNuevo, del 01/12 al 25/12/2026 (hora argentina).
+/* My Search · Navidad: efectos chicos. Corre solo con window.msNuevo, del 01/12 al 31/12/2026 (hora argentina).
    - La home aparece al bajar, el carrito suena como un cascabel al sumar algo y las tarjetas responden al mouse en PC.
    - Falla abierta: todo el CSS vive bajo html.msfx, que se pone cuando el armado salió bien. Los estados escondidos
      los marca el JS; si algo falla se saca todo lo insertado y la página queda como sin este archivo.
@@ -7081,7 +7081,7 @@ try {
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement;
   if (d.getElementById('msfx-css')) return;
-  var DESDE = Date.parse('2026-12-01T00:00:00-03:00'), HASTA = Date.parse('2026-12-26T00:00:00-03:00');
+  var DESDE = Date.parse('2026-12-01T00:00:00-03:00'), HASTA = Date.parse('2027-01-01T00:00:00-03:00');
   function ahora() { return +window.msAhora || Date.now(); }
   if (ahora() < DESDE || ahora() >= HASTA) return;
 
@@ -7239,11 +7239,11 @@ try {
 /* My Search · Navidad: el popup del cupón (Marketing Nube, ex Perfit) envuelto para regalo.
    Solo cambia cómo se ve. El formulario, el envío y el cupón siguen siendo los de Marketing Nube, y el monto se lee de su
    título: si allá dice $5.000 acá dice $5.000, nunca otro número. Las condiciones (pie) también son las de allá.
-   Del 01/12 al 25/12/2026, como el resto de la Navidad. Falla abierta: si no encuentra el monto, deja el popup como viene. */
+   Del 01/12 al 31/12/2026, como el resto de la Navidad. Falla abierta: si no encuentra el monto, deja el popup como viene. */
 !function () {
   if (!window.msNuevo || !window.MutationObserver) return;
   var d = document, H = d.documentElement, ahora = +window.msAhora || Date.now();
-  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2026-12-26T00:00:00-03:00')) return;
+  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2027-01-01T00:00:00-03:00')) return;
   var FOTO = 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-matias-franco.jpg';
   var J = '"Plus Jakarta Sans",Inter,sans-serif', F = 'html.msn3 form.msrg';
   var css =

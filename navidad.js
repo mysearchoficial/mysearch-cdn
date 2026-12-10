@@ -1,5 +1,5 @@
 /* My Search · Navidad: sello "Ideal para regalar" y aviso de fecha límite (version nueva).
-   Corre solo con window.msNuevo (html.msnuevo). Se apaga solo desde el 26/12/2026 00:00 (hora argentina).
+   Corre solo con window.msNuevo (html.msnuevo). Se apaga solo desde el 01/01/2027 00:00 (hora argentina).
    - Sello: en las 7 fichas (debajo del titulo) y en las tarjetas "Elegí el tuyo" de la portada. En los accesorios de la portada no va.
    - Aviso: APAGADO por defecto. Con window.msNavidad = { antes: 'AAAA-MM-DD' } en el sello, muestra "Pedí antes del jueves 18/12
      y llega antes de Navidad" debajo del boton de compra y en el carrito (lateral y /comprar/), hasta las 23:59 de ese dia.
@@ -10,7 +10,7 @@
   var d = document, H = d.documentElement;
   if (d.getElementById('msnv-css')) return;
   var AZ = '#13294b', R = '#E3262F', HUESO = '#efece3';
-  var DESDE = Date.parse('2026-12-26T00:00:00-03:00');
+  var DESDE = Date.parse('2027-01-01T00:00:00-03:00');
   function ahora() { return +window.msAhora || Date.now(); }
   if (ahora() >= DESDE) return;
 

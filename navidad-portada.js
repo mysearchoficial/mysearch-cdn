@@ -1,5 +1,5 @@
 /* My Search · Navidad: portada del kit. Una caja de regalo que se abre y de la que salen los 6 productos.
-   Corre solo con window.msNuevo, en la home, del 01/12 al 25/12/2026 (hora argentina); el 26/12 se apaga solo.
+   Corre solo con window.msNuevo, en la home, del 01/12 al 31/12/2026 (hora argentina); el 01/01 se apaga solo.
    - Cada cara de la caja se proyecta a mano (vista paralela) y se escribe como matrix() 2D: no hay preserve-3d, así que
      el orden de las capas lo decide este archivo y no el navegador.
    - Al terminar empieza la nieve (un canvas, se frena fuera de pantalla y se apaga sola si el equipo no da) y el trineo
@@ -14,7 +14,7 @@
   var d = document, H = d.documentElement;
   if (d.getElementById('msnd-css')) return;
   var ahora = +window.msAhora || Date.now();
-  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2026-12-26T00:00:00-03:00')) return;
+  if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2027-01-01T00:00:00-03:00')) return;
   var IMG = 'https://media.mysearchoficial.com/explica/navidad-v3-', KIT = '/productos/localizador-mysearch/';
   var PRECIO = 134040, TRANSF = 120636, PCT = 40;
   var quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);

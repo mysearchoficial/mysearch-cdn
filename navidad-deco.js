@@ -1,5 +1,5 @@
 /* My Search · Navidad: la tienda con su propio papel de regalo.
-   Corre solo con window.msNuevo, del 01/12 al 25/12/2026 (hora argentina); el 26/12 se apaga solo.
+   Corre solo con window.msNuevo, del 01/12 al 31/12/2026 (hora argentina); el 01/01 se apaga solo.
    - Regla: lo que es el kit va envuelto (papel rojo con el pin de la marca, cinta crema y moño); lo que no, queda limpio.
    - Gorrito en el logo, moño en la barra de aviso y guirnalda que cuelga del encabezado (home y fichas) y se guarda al bajar.
    - Kit en la home y en la ficha: muestra las 6 piezas que trae. En la ficha se asoma el reno, que saluda al elegir el kit.
@@ -10,7 +10,7 @@
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement;
   if (d.getElementById('msn3-css')) return;
-  var HASTA = Date.parse('2026-12-26T00:00:00-03:00');
+  var HASTA = Date.parse('2027-01-01T00:00:00-03:00');
   function ahora() { return +window.msAhora || Date.now(); }
   if (ahora() < Date.parse('2026-12-01T00:00:00-03:00') || ahora() >= HASTA) return;
   var IMG = 'https://media.mysearchoficial.com/explica/navidad-v3-', D = IMG + 'disco.webp';
