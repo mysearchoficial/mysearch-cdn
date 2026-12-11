@@ -143,6 +143,7 @@
     'html.msn3 .mshn-k.n3 .t b{font-size:18px;line-height:1.22;letter-spacing:-.01em;text-wrap:balance}' +
     'html.msn3 .mshn-k.n3 .t .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:8px 0 0;color:rgba(255,255,255,.88)}' +
     'html.msn3 .mshn-k.n3 .t .pr strong{font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}' +
+    'html.msn3 .mshn-k.n3 .t .pr del{flex-basis:100%;font:600 14px Inter,sans-serif;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}' +
     'html.msn3 .mshn-k.n3 .t small{display:block;margin-top:6px;font:500 13px/1.35 Inter,sans-serif;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums}' +
     'html.msn3 .mshn-k.n3 .t em{font-style:normal;font-weight:700;color:#fff}' +
     'html.msn3 .mshn-k.n3 a{align-self:flex-start;min-width:176px;height:50px;background:#F4EEE2;color:#13294b;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}' +
@@ -153,7 +154,7 @@
     '@media(max-width:359px){html.msn3 .n3-tr{gap:0 4px;padding:8px}}' +
     '@media(min-width:768px){html.msn3 .n3-v{width:26px;right:38px}html.msn3 .mshn-k.n3>.n3-mono{width:118px;height:90px;top:-30px;right:-8px}html.msn3 .mshn-k.n3 .bn{padding:0 130px 0 20px}html.msn3 .mshn-k.n3 .bd{flex-direction:row;align-items:center;gap:28px;padding:24px 118px 24px 24px}html.msn3 .n3-ma{flex:0 0 300px}html.msn3 .n3-ma .n3-tr{display:none}html.msn3 .mshn-k.n3 .t b{font-size:22px}' +
     'html.msn3 .n3-ba{display:grid;flex:1 1 auto;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;padding:14px;border-radius:8px;background:var(--crema);box-shadow:inset 0 2px 8px rgba(90,60,30,.18)}html.msn3 .n3-ba i{display:block;height:72px;background:center/contain no-repeat}}' +
-    '@media(min-width:1000px){html.msn3 .n3-ma{flex-basis:400px}html.msn3 .n3-ba{grid-template-columns:1fr 1fr 1fr 1.5fr .62fr .62fr;gap:6px 14px;min-height:170px;padding:22px 26px;align-content:center}html.msn3 .n3-ba i{height:112px}}' +
+    '@media(min-width:1000px){html.msn3 .n3-ma{flex-basis:400px}html.msn3 .n3-ba{grid-template-columns:1fr 1fr 1.5fr 1.5fr .62fr .62fr;gap:6px 14px;min-height:170px;padding:22px 26px;align-content:center}html.msn3 .n3-ba i{height:112px}}' +
     '.n3-at{position:absolute;z-index:5;pointer-events:none;--k:var(--at);--k2:var(--ats)}' +
     '.n3-at>div{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden}' +
     '.n3-at i{position:absolute;top:0;bottom:0;right:var(--r,40px);width:8px;background:linear-gradient(rgba(0,0,0,.14),rgba(0,0,0,.14)) 1px 0/1px 100% no-repeat,linear-gradient(rgba(0,0,0,.14),rgba(0,0,0,.14)) calc(100% - 2px) 0/1px 100% no-repeat,var(--at);transform:scaleY(0);transform-origin:50% 0;transition:transform .16s cubic-bezier(.65,0,.35,1)}' +
@@ -221,21 +222,21 @@
   }
 
   /* kit en la home */
-  var TRAE = ' role="img" aria-label="3 localizadores, 1 tarjeta y 2 Key Tag"';
+  var TRAE = ' role="img" aria-label="2 localizadores, 2 tarjetas y 2 Key Tag"';
   function kitHome() {
     var k = $('#mshn-kit .mshn-k');
     if (!k || k.classList.contains('n3') || !k.getAttribute('data-tr')) return;
     var bd = $('.bd', k), a = $('a', bd);
     if (!bd || !a) return;
     var antes = [].slice.call(bd.childNodes), p = +k.getAttribute('data-precio'), tr = +k.getAttribute('data-tr'), ah = +k.getAttribute('data-ahorro'), pct = +k.getAttribute('data-pct');
-    var ma = crear('div', 'n3-ma', '<div class="t"><b>3 localizadores, 1 tarjeta y 2 Key Tag</b><div class="pr"><strong>' + money(tr) + '</strong>por transferencia</div>' +
+    var ma = crear('div', 'n3-ma', '<div class="t"><b>2 localizadores, 2 tarjetas y 2 Key Tag</b><div class="pr">' + (ah > 0 ? '<del>' + money(tr + ah) + '</del>' : '') + '<strong>' + money(tr) + '</strong>por transferencia</div>' +
       '<small>' + money(p) + ' con tarjeta' + (ah > 0 ? '<br><em>Ahorrás ' + money(ah) + ' · ' + pct + '%</em>' : '') + '</small></div>' +
-      '<div class="n3-tr"' + TRAE + '>' + im('loc-x3') + '<b>+</b>' + im('tarjeta') + '<b>+</b>' + im('key-x2') + '</div>');
-    var ba = crear('div', 'n3-ba', im('disco') + im('disco') + im('disco') + im('tarjeta') + im('keytag') + im('keytag'));
-    ba.setAttribute('role', 'img'); ba.setAttribute('aria-label', '3 localizadores, 1 tarjeta y 2 Key Tag');
+      '<div class="n3-tr"' + TRAE + '>' + im('loc-x2') + '<b>+</b>' + im('tarj-x2') + '<b>+</b>' + im('key-x2') + '</div>');
+    var ba = crear('div', 'n3-ba', im('disco') + im('disco') + im('tarjeta') + im('tarjeta') + im('keytag') + im('keytag'));
+    ba.setAttribute('role', 'img'); ba.setAttribute('aria-label', '2 localizadores, 2 tarjetas y 2 Key Tag');
     var tx = a.textContent;
     bd.textContent = ''; bd.appendChild(ma); ma.appendChild(a); bd.appendChild(ba);
-    a.textContent = 'Regalar el kit'; a.setAttribute('data-n3ata', '');
+    a.textContent = 'Regalar el pack'; a.setAttribute('data-n3ata', '');
     k.classList.add('n3');
     var v = poner(k, crear('div', 'n3-v')), m = poner(k, crear('span', '', MONO).firstChild);
     v.setAttribute('aria-hidden', 'true'); m.setAttribute('aria-hidden', 'true');
@@ -249,11 +250,11 @@
     var th = $('.p-th', k), tit = $('.p-m b', k);
     if (!th || !tit) return;
     k.__n3 = 1;
-    var tarj = /^\s*esta tarjeta/i.test(tit.textContent), ant = th.innerHTML, cls = th.className;
-    th.className = 'n3-tr'; th.setAttribute('role', 'img'); th.setAttribute('aria-label', '3 localizadores, 1 tarjeta y 2 Key Tag');
+    var tarj = /^\s*2 tarjetas/i.test(tit.textContent), ant = th.innerHTML, cls = th.className;
+    th.className = 'n3-tr'; th.setAttribute('role', 'img'); th.setAttribute('aria-label', '2 localizadores, 2 tarjetas y 2 Key Tag');
     if (tarj) th.style.gridTemplateColumns = '1.4fr auto 1.85fr auto 1.1fr';
-    th.innerHTML = (tarj ? im('tarjeta') + '<b>+</b>' + im('loc-x3') : im('loc-x3') + '<b>+</b>' + im('tarjeta')) + '<b>+</b>' + im('key-x2');
-    var w = poner(k.parentNode, crear('div', 'n3-pw', '<p class="n3-tx"><b>¿Es para regalar?</b>El kit trae todo.</p><div class="n3-pj" aria-hidden="true">' + reno[0] + '</div>'), k);
+    th.innerHTML = (tarj ? im('tarj-x2') + '<b>+</b>' + im('loc-x2') : im('loc-x2') + '<b>+</b>' + im('tarj-x2')) + '<b>+</b>' + im('key-x2');
+    var w = poner(k.parentNode, crear('div', 'n3-pw', '<p class="n3-tx"><b>¿Es para regalar?</b>El pack trae todo.</p><div class="n3-pj" aria-hidden="true">' + reno[0] + '</div>'), k);
     poner(k.parentNode, crear('div', 'n3-pf', '<div class="n3-pj" aria-hidden="true">' + reno[1] + '</div>'), k);
     deshacer.push(function () { th.className = cls; th.removeAttribute('role'); th.removeAttribute('aria-label'); th.style.gridTemplateColumns = ''; th.innerHTML = ant; });
     if (quieto || !window.IntersectionObserver) return;

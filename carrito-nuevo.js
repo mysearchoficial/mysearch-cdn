@@ -12,10 +12,14 @@
 
   var CFG = {
     envio: 95000, cuotas: 145000, transf: 0.10, kitNombre: 'Kit Navidad',
-    ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089 },
+    ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089,
+      L2: 387590954, L3: 387590963, T2: 387590970, T3: 387590975, PN: 387590981 },
+    // Qué trae cada pack (productos propios con su precio): cuenta como esas unidades para las sugerencias.
+    packs: { L2: { L: 2 }, L3: { L: 3 }, T2: { T: 2 }, T3: { T: 3 }, PN: { L: 2, T: 2, K: 2 } },
     slugs: { L: 'localizador-mysearch', T: 'tarjeta-localizadora-mysearch-1pxep', K: 'key-tag', F: 'funda-imantada-para-localizador-mysearch-1rekf',
       C: 'cargador-inalambrico-mysearch-83pei', P: 'collar-perro', G: 'collar-gato' },
-    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', KT: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato' },
+    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', KT: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato',
+      L2: 'Pack 2 localizadores', L3: 'Pack 3 localizadores', T2: 'Pack 2 tarjetas', T3: 'Pack 3 tarjetas', PN: 'Pack Navidad' },
     razones: {
       F: 'Para el auto: se pega al metal.',
       K: 'Para colgarlo en tus llaves.',
@@ -177,6 +181,12 @@
     var S = { L: 0, T: 0, P3: 0, KT: 0, K: 0, F: 0, C: 0, P: 0, G: 0, v: { iOS: 0, Android: 0, '': 0 }, ult: '' };
     ls.forEach(function (l) {
       if (!l.k) return;
+      var pk = CFG.packs[l.k];
+      if (pk) {
+        for (var u in pk) S[u] += pk[u] * l.q;
+        l.vt.replace(/(\d+)\s*(iphone|android)/gi, function (x, n, o) { o = /iphone/i.test(o) ? 'iOS' : 'Android'; S.v[o] += n * l.q; S.ult = o; });
+        return;
+      }
       S[l.k] += l.q;
       if (l.k === 'L') { S.v[l.v] += l.q; S.ult = l.v; }
     });
@@ -252,7 +262,9 @@
   }
   function filaLinea(l, conKit) {
     var q = l.ex, dto = l.dto || 0, pr = q * l.unit - dto;
-    var vr = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : l.k === 'KT' ? '' : l.vt;
+    var pk = CFG.packs[l.k];
+    var vr = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : l.k === 'KT' ? '' : pk && pk.L ? (l.k === 'PN' ? '2 localizadores, 2 tarjetas y 2 Key Tag' + (l.vt ? ' · para ' + l.vt : '') : l.vt ? 'Para ' + l.vt : '') : l.vt;
+    if (pk && !dto && l.cmpU > l.unit) dto = (l.cmpU - l.unit) * q, pr = q * l.unit;
     if (conKit && l.kq) vr = (vr ? vr + ' · ' : '') + 'además del kit';
     var chip = l.k === 'L' && l.lab && !(conKit && l.kq) ? '<span class="ch">' + esc(l.lab) + '</span>' : '';
     return '<div class="msn-r" data-id="' + esc(l.id) + '" data-q="' + l.q + '" data-ex="' + q + '" data-m="' + (l.modal ? 1 : 0) + '">' +
@@ -451,11 +463,6 @@
         if (S[k]) { if (S.porta >= S.L) return; otro = true; }
       } else if (S[k]) return;
       c.push({ t: 'acc', k: k, otro: otro });
-    }
-    if (S.L > 0 && S.L < 3 && !S.kit) {
-      var v = S.v.iOS > S.v.Android ? 'iOS' : S.v.Android > S.v.iOS ? 'Android' : (S.ult || 'Android');
-      c.push({ t: 'x2', v: v, falta: 3 - S.L, k: 'L' });
-      c.push({ t: 'x2', v: v === 'iOS' ? 'Android' : 'iOS', falta: 3 - S.L, k: 'L' });
     }
     if (S.L > 0) {
       acce(CFG.porUso[u]);

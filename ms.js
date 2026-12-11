@@ -359,7 +359,7 @@ try {
   var path = location.pathname;
   function texto() {
     if (ahora >= DESDE) return null;
-    return { href: LOC, html: '<span><b>Kit Navidad</b>&nbsp;·&nbsp;40% menos&nbsp;·&nbsp;<u>Regalalo</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
+    return { href: LOC, html: '<span><b>Pack Navidad</b>&nbsp;·&nbsp;36% menos&nbsp;·&nbsp;<u>Regalalo</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
   }
   var t = texto();
   var bar = null;
@@ -597,7 +597,8 @@ try {
     resenas: '4,8 · 467 reseñas',
     envioDesde: 95000,
     transf: 0.10,
-    kit: { precio: 134040, hasta: '2026-12-31T23:59:59-03:00', locs: 3, keytags: 2 },
+    kit: { precio: 149800, hasta: '2026-12-31T23:59:59-03:00', locs: 2, tarjs: 2, keytags: 2 },
+    pack3: { loc: 111900, tarj: 139900 },
     // Solo si la tarjeta nativa no trae el dato.
     precios: { loc: 49900, tarj: 59900, keytag: 6900 },
     locUrl: '/productos/localizador-mysearch/',
@@ -848,12 +849,12 @@ try {
         '<div class="bd">' + tag + '<div class="nm">' + esc(p.n.replace(/ MySearch$/i, '')) + '</div><div class="pr">' + money(Math.round(p.p * (1 - CFG.transf))) + '<small>por transferencia</small></div>' + (of3 ? '<div class="of3">' + of3 + '</div>' : '') + '<div class="pt">' + money(p.p) + ' con tarjeta</div>' + (of3 ? '' : '<div class="of3">&nbsp;</div>') + '<dl>' + rows + '</dl><a class="mshn-btn ' + cls + '" href="' + esc(p.u) + '">' + btn + '</a></div></div>';
     }
     function fila(t, v) { return '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>'; }
-    var of3 = '3 por ' + money(Math.round(2 * L.p * (1 - CFG.transf)));
+    function of3(p, x) { return '3 por ' + money(Math.round(x * (1 - CFG.transf))) + ' · ahorrás ' + Math.round((3 * p.p - x) / (3 * p.p) * 100) + '%'; }
     s.innerHTML = '<div class="w"><h2>Elegí el tuyo</h2><p class="sb">Dos formatos, la misma tranquilidad.</p><div class="mshn-g">' +
-      card(L, '<span class="tg of">3x2</span>', esc(of3),
+      card(L, '<span class="tg of">Ahorrá hasta ' + Math.round((3 * L.p - CFG.pack3.loc) / (3 * L.p) * 100) + '%</span>', esc(of3(L, CFG.pack3.loc)),
         fila('Ideal para', 'Llaves, auto, mascota, mochila') + fila('Batería', '10 a 12 meses · pila reemplazable') + fila('Tamaño', '32 mm'),
         'Ver localizador', 'a') +
-      card(T, '<span class="tg nu">Nuevo</span>', '',
+      card(T, '<span class="tg nu">Nuevo</span>', esc(of3(T, CFG.pack3.tarj)),
         fila('Ideal para', 'Billetera, documentos, valija') + fila('Batería', '3 a 6 meses · recargable') + fila('Tamaño', '1,8 mm de espesor'),
         'Ver tarjeta', 'a') +
       '</div></div>';
@@ -863,17 +864,17 @@ try {
   function kit(L, T, K) {
     var hasta = Date.parse(CFG.kit.hasta), ahora = +window.msAhora || Date.now();
     if (window.msBF === 0 || window.msBF === false || ahora > hasta) return null;
-    var base = CFG.kit.locs * L.p + T.p + CFG.kit.keytags * (K ? K.p : CFG.precios.keytag);
+    var base = CFG.kit.locs * L.p + CFG.kit.tarjs * T.p + CFG.kit.keytags * (K ? K.p : CFG.precios.keytag);
     var pct = Math.round((base - CFG.kit.precio) / base * 100);
     var tr = Math.round(CFG.kit.precio * (1 - CFG.transf));
     function cu(p) { return '<i' + (p && p.i ? ' style="background-image:url(' + esc(p.i) + ')"' : '') + '></i>'; }
     var s = d.createElement('section');
     s.id = 'mshn-kit';
-    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Kit Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis</span></div>' +
-      '<div class="bd"><div class="t"><b>Kit: ' + CFG.kit.locs + ' localizadores + tarjeta + ' + CFG.kit.keytags + '&nbsp;Key&nbsp;Tag</b>' +
+    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Pack Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis' + (CFG.kit.precio >= 145000 ? ' · 3 cuotas' : '') + '</span></div>' +
+      '<div class="bd"><div class="t"><b>Pack: ' + CFG.kit.locs + ' localizadores + ' + CFG.kit.tarjs + ' tarjetas + ' + CFG.kit.keytags + '&nbsp;Key&nbsp;Tag</b>' +
       '<span><strong>' + money(tr) + '</strong> por transferencia' + (pct > 0 ? ' · ' + pct + '% menos que por separado' : '') + '</span></div>' +
       '<div class="cx" aria-hidden="true">' + cu(L) + '<u>+</u>' + cu(T) + '<u>+</u>' + cu(K) + '</div>' +
-      '<a href="' + esc(L.u || CFG.locUrl) + '">Ver el kit</a></div></div>';
+      '<a href="' + esc(L.u || CFG.locUrl) + '">Ver el pack</a></div></div>';
     return s;
   }
 
@@ -1055,7 +1056,7 @@ try {
   var ahora = +window.msAhora || Date.now();
   if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2027-01-01T00:00:00-03:00')) return;
   var IMG = 'https://media.mysearchoficial.com/explica/navidad-v3-', KIT = '/productos/localizador-mysearch/';
-  var PRECIO = 134040, TRANSF = 120636, PCT = 40;
+  var PRECIO = 149800, TRANSF = 134820, ANTES = 210060, PCT = 36;
   var quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var css =
     '#msnd-hero{--h-fondo:#F1EADC;--h-piso:#E9E0CF;--h-tinta:#13294b;--h-tinta2:#4b5870;position:relative;background:var(--h-fondo);color:var(--h-tinta);font-family:Inter,system-ui,sans-serif}' +
@@ -1071,6 +1072,7 @@ try {
     '#msnd-hero .hx-cta{display:flex;align-items:center;gap:14px;margin-top:16px}' +
     '#msnd-hero .hx-bt{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:#13294b;color:#fff;text-decoration:none;font:700 16px/1 "Plus Jakarta Sans",Inter,sans-serif;white-space:nowrap}' +
     '#msnd-hero .hx-pr{font-size:12px;line-height:1.3;color:var(--h-tinta2)}' +
+    '#msnd-hero .hx-pr del{display:block;font-weight:600;color:var(--h-tinta2);opacity:.75}' +
     '#msnd-hero .hx-pr b{display:block;font:800 19px/1.1 "Plus Jakarta Sans",Inter,sans-serif;color:var(--h-tinta)}' +
     '#msnd-hero .hx-esc{position:relative;height:340px;margin:0 -18px;z-index:1}' +
     '#msnd-hero .hx-st{position:absolute;left:0;top:0;width:0;height:0}' +
@@ -1194,7 +1196,7 @@ try {
     { f: 'tarjeta', w: .80, x: .07, y: -.90, g: -12, en: 1, t0: .30, px: .05, py: -1.16, giro: 12 },
     { f: 'disco', w: .32, x: -.35, y: -.755, g: -12, en: 1, t0: .36, px: -.34, py: -1.10, giro: -60 },
     { f: 'keytag', w: .235, x: .66, y: -.17, g: -15, en: 0, t0: .42, px: .56, py: -1.12, giro: 70 },
-    { f: 'disco', w: .34, x: -.72, y: .02, g: 12, en: 0, t0: .48, px: -.60, py: -1.08, giro: -110 },
+    { f: 'tarjeta', w: .52, x: -.66, y: .04, g: 16, en: 0, t0: .48, px: -.60, py: -1.08, giro: -110 },
     { f: 'keytag', w: .235, x: -.33, y: .235, g: 74, en: 0, t0: .54, px: -.62, py: -1.10, giro: -120 },
     { f: 'disco', w: .36, x: .33, y: .17, g: -8, en: 0, t0: .60, px: .34, py: -1.05, giro: 120, gorro: 1 }
   ];
@@ -1394,10 +1396,10 @@ try {
     if (!cont) return false;
     var s = d.createElement('section'), fa = faltan();
     s.id = 'msnd-hero';
-    s.setAttribute('aria-label', 'Kit Navidad');
-    s.innerHTML = '<div class="hx-fijo"><div class="hx-in"><div class="hx-tx"><div class="hx-fila"><span class="hx-et">KIT NAVIDAD · ' + PCT + '% MENOS</span>' + (fa ? '<span class="hx-dias">' + fa + '</span>' : '') + '</div>' +
-      '<h2>El regalo que nunca se pierde.</h2><p class="hx-baj">3 localizadores, 1 tarjeta y 2 Key Tag. Se encuentran desde el celular, iPhone o Android.</p>' +
-      '<div class="hx-cta"><a class="hx-bt" href="' + KIT + '" data-n3ata>Regalar el kit</a><div class="hx-pr"><b>' + money(TRANSF) + '</b>por transferencia<br>' + money(PRECIO) + ' con tarjeta</div></div></div>' +
+    s.setAttribute('aria-label', 'Pack Navidad');
+    s.innerHTML = '<div class="hx-fijo"><div class="hx-in"><div class="hx-tx"><div class="hx-fila"><span class="hx-et">PACK NAVIDAD · ' + PCT + '% MENOS</span>' + (fa ? '<span class="hx-dias">' + fa + '</span>' : '') + '</div>' +
+      '<h2>El regalo que nunca se pierde.</h2><p class="hx-baj">2 localizadores, 2 tarjetas y 2 Key Tag. Se encuentran desde el celular, iPhone o Android.</p>' +
+      '<div class="hx-cta"><a class="hx-bt" href="' + KIT + '" data-n3ata>Regalar el pack</a><div class="hx-pr"><del>' + money(ANTES) + '</del><b>' + money(TRANSF) + '</b>por transferencia<br>' + money(PRECIO) + ' con tarjeta</div></div></div>' +
       '<div class="hx-esc" aria-hidden="true"></div></div></div>';
     cont.insertBefore(s, cont.firstChild);
     H.classList.add('msnd');

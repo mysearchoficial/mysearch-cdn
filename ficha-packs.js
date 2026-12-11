@@ -15,8 +15,13 @@
     precios: { loc: { lista: 54900, precio: 49900 }, tarj: { lista: 79900, precio: 59900 } },
     keytag: { id: '334472124', variante: 'Negro', precio: 6900, cant: 2 },
     cargador: { id: '375890360', precio: 19900 },
-    pack3Tarj: { id: '383780051', componente: 71589, variante: 1624006946, precio: 138369 },
-    kit: { hasta: '2026-12-31T23:59:59-03:00', tarjeta: '383743858', precio: 134040 },
+    // Packs: productos propios (no listados) con el precio exacto; la variante dice para qué celulares es cada uno.
+    packs: {
+      loc: { 2: { id: '387590954', precio: 89900 }, 3: { id: '387590963', precio: 111900 } },
+      tarj: { 2: { id: '387590970', precio: 109900 }, 3: { id: '387590975', precio: 139900 } }
+    },
+    kit: { hasta: '2026-12-31T23:59:59-03:00', id: '387590981', precio: 149800, locs: 2, tarjs: 2 },
+    envio: 95000, cuotas: 145000,
     // Valores reales de la variante del Localizador y cómo se muestran.
     os: [['iOS', 'iPhone'], ['Android', 'Android']],
     locUrl: '/productos/localizador-mysearch/',
@@ -34,8 +39,10 @@
     ],
     img: {
       loc: 'https://media.mysearchoficial.com/packs/loc-1.webp',
+      loc2: 'https://media.mysearchoficial.com/packs/loc-2.webp',
       loc3: 'https://media.mysearchoficial.com/packs/loc-3.webp',
       tarj: 'https://media.mysearchoficial.com/packs/tarj-1.webp',
+      tarj2: 'https://media.mysearchoficial.com/packs/tarj-2.webp',
       tarj3: 'https://media.mysearchoficial.com/packs/tarj-3.webp',
       kit: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp',
       key: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/ms-th-keytag.jpg',
@@ -138,22 +145,28 @@
 
     // ---------- packs ----------
     var L = CFG.precios.loc, T = CFG.precios.tarj;
-    function pack(k, titulo, sub, base, precio, thumb, etiqueta) {
-      var t = tr(precio), bt = tr(base);
-      return { k: k, titulo: titulo, sub: sub, precio: precio, transf: t, ahorro: bt - t, pct: bt > 0 ? Math.round((bt - t) / bt * 100) : 0, etiqueta: etiqueta, thumb: thumb };
+    // base: lo que costarían las unidades sueltas. «Ahorrás» y el precio tachado se comparan contra eso, por transferencia.
+    function pack(k, titulo, n, base, precio, thumb) {
+      var t = tr(precio), bt = tr(base), x = { k: k, titulo: titulo, n: n, precio: precio, transf: t, base: bt, ahorro: bt - t, pct: bt > 0 ? Math.round((bt - t) / bt * 100) : 0, thumb: thumb };
+      x.etiqueta = x.ahorro > 0 ? 'Ahorrás ' + plata(x.ahorro) + ' · ' + x.pct + '%' : '';
+      x.sub = k === 'kit' ? '' : n > 1 ? plata(Math.round(t / n)) + ' c/u' : '';
+      return x;
     }
-    var KITB = 3 * L.precio + T.precio + CFG.keytag.cant * CFG.keytag.precio;
-    var PACKS = esLoc ? [
-      pack('1', '1 localizador', '', L.precio, L.precio, CFG.img.loc, ''),
-      pack('3', '3 localizadores', 'Pagás 2', 3 * L.precio, 2 * L.precio, CFG.img.loc3, ''),
-      pack('kit', '3 localizadores<br>+ 1 tarjeta<br>+ 2 Key Tag', '', KITB, CFG.kit.precio, CFG.img.loc, '')
-    ] : [
-      pack('1', '1 tarjeta', '', T.precio, T.precio, CFG.img.tarj, ''),
-      pack('3', '3 tarjetas', '', 3 * T.precio, CFG.pack3Tarj.precio, CFG.img.tarj3, ''),
-      pack('kit', 'Esta tarjeta<br>+ 3 localizadores<br>+ 2 Key Tag', '', KITB, CFG.kit.precio, CFG.img.tarj, '')
+    var KITB = CFG.kit.locs * L.precio + CFG.kit.tarjs * T.precio + CFG.keytag.cant * CFG.keytag.precio;
+    var PP = CFG.packs[esLoc ? 'loc' : 'tarj'], U = esLoc ? L : T;
+    function nombre(n) { return esLoc ? (n === 1 ? '1 localizador' : n + ' localizadores') : (n === 1 ? '1 tarjeta' : n + ' tarjetas'); }
+    var PACKS = [
+      pack('1', nombre(1), 1, U.precio, U.precio, CFG.img[esLoc ? 'loc' : 'tarj']),
+      pack('2', nombre(2), 2, 2 * U.precio, PP[2].precio, CFG.img[esLoc ? 'loc2' : 'tarj2']),
+      pack('3', nombre(3), 3, 3 * U.precio, PP[3].precio, CFG.img[esLoc ? 'loc3' : 'tarj3']),
+      pack('kit', esLoc ? '2 localizadores<br>+ 2 tarjetas<br>+ 2 Key Tag' : '2 tarjetas<br>+ 2 localizadores<br>+ 2 Key Tag', 0, KITB, CFG.kit.precio, CFG.img.kit)
     ];
-    PACKS.forEach(function (x) { if (x.ahorro > 0) x.etiqueta = 'Ahorrás ' + plata(x.ahorro) + ' · ' + x.pct + '%'; });
-    var RIB = { '3': '<span>MÁS ELEGIDO</span><span class="p-env">' + IC.camion + 'ENVÍO GRATIS</span>', kit: '<span>KIT NAVIDAD</span><span class="p-env">' + IC.camion + 'ENVÍO GRATIS</span>' };
+    function cinta(x) {
+      var env = x.precio >= CFG.envio, cu = x.precio >= CFG.cuotas;
+      var izq = x.k === 'kit' ? 'PACK NAVIDAD' : x.k === '3' ? 'MÁS ELEGIDO' : '';
+      var der = env ? IC.camion + 'ENVÍO GRATIS' + (cu ? ' · 3 CUOTAS' : '') : '';
+      return izq || der ? '<span>' + izq + '</span><span class="p-env">' + der + '</span>' : '';
+    }
     if (!kitVigente()) PACKS = PACKS.filter(function (x) { return x.k !== 'kit'; });
 
     // ---------- estado ----------
@@ -167,8 +180,8 @@
 
     function pk() { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].k === est.k) return PACKS[i]; return PACKS[0]; }
     function visibles() { return PACKS.filter(function (x) { return x.k !== 'kit' || kitVigente(); }); }
-    function nLoc(k) { return esLoc ? (k === '1' ? 1 : 3) : (k === 'kit' ? 3 : 0); }
-    function unidades(k) { return k === 'kit' ? 3 : esLoc ? (k === '1' ? 1 : 3) : (k === '1' ? 1 : 3); }
+    function nLoc(k) { return k === 'kit' ? CFG.kit.locs : esLoc ? +k : 0; }
+    function unidades(k) { return k === 'kit' ? CFG.kit.locs : +k; }
     function hayTotal(n) { var s = 0; OSV.forEach(function (o) { s += Math.min(cap(o), 1e9); }); return s >= n; }
     function sinStock(k) { var n = nLoc(k); return n > 0 && !hayTotal(n); }
     function cuenta(lista) { var c = {}; OSV.forEach(function (o) { c[o] = 0; }); lista.forEach(function (o) { c[o]++; }); return c; }
@@ -191,23 +204,23 @@
     function acomodar() {
       var n = nLoc(est.k);
       if (!n) return;
-      if (est.mezcla && n === 3) {
-        var c = cuenta(est.mix), mal = est.mix.length !== 3;
+      if (est.mezcla && n > 1) {
+        var c = cuenta(est.mix.slice(0, n)), mal = est.mix.length < n;
         OSV.forEach(function (o) { if (c[o] > cap(o)) mal = true; });
-        if (mal) est.mix = repartir(3, est.os);
+        if (mal) est.mix = repartir(n, est.os);
         return;
       }
       if (cap(est.os) >= n) return;
-      // Le queda stock de su sistema pero no alcanza para los 3: se muestra el reparto en vez de cambiarle el celular.
-      if (n === 3 && cap(est.os) > 0 && hayTotal(3)) { est.mezcla = true; est.mix = repartir(3, est.os); return; }
+      // Le queda stock de su sistema pero no alcanza para todos: se muestra el reparto en vez de cambiarle el celular.
+      if (n > 1 && cap(est.os) > 0 && hayTotal(n)) { est.mezcla = true; est.mix = repartir(n, est.os); return; }
       var otro = OSV.filter(function (o) { return o !== est.os && cap(o) >= n; })[0];
       if (otro) { est.os = otro; return; }
-      if (n === 3 && hayTotal(3)) { est.mezcla = true; est.mix = repartir(3, est.os); }
+      if (n > 1 && hayTotal(n)) { est.mezcla = true; est.mix = repartir(n, est.os); }
     }
     function osLista() {
       var n = nLoc(est.k);
       if (!n) return [];
-      if (est.mezcla && n === 3) return est.mix.slice(0, 3);
+      if (est.mezcla && n > 1) return est.mix.slice(0, n);
       var o = []; for (var i = 0; i < n; i++) o.push(est.os);
       return o;
     }
@@ -288,8 +301,7 @@
       return a.length === 1 ? ' + ' + a[0].cfg.corto + (u > 1 ? ' ×' + u : '') : a.length ? ' + ' + u + ' accesorios' : '';
     }
     function etiqueta() {
-      var k = est.k, n = unidades(k);
-      var x = k === 'kit' ? 'el kit' : esLoc ? (n === 1 ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
+      var k = est.k, x = k === 'kit' ? 'el pack' : nombre(+k);
       var o = osTexto();
       return 'Agregar ' + x + (o ? ' · ' + o : '') + textoAcc();
     }
@@ -345,16 +357,19 @@
       S + ' .p-c.k .p-m{grid-column:2 / 4}' +
       S + ' .p-c.k .p-m b{font-size:16px}' +
       S + ' .p-m small{display:block;margin-top:2px;font:600 12px ' + IN + ';color:var(--ms-a70)}' +
+      S + ' .p-c.k .p-m small{margin-top:6px}' +
       S + ' .p-c.k .p-m small{color:rgba(255,255,255,.65)}' +
       S + ' .p-pr{text-align:right;line-height:1.15;white-space:nowrap}' +
       S + ' .p-pr small{display:block;font:500 11px ' + IN + ';color:var(--ms-a70)}' +
       S + ' .p-pr strong{display:block;font:800 23px ' + JK + ';color:var(--ms-azul);letter-spacing:0}' +
       S + ' .p-pr s{display:block;text-decoration:none;margin-top:3px;font:500 11.5px ' + IN + ';color:var(--ms-a70)}' +
+      S + ' .p-pr del{display:block;margin:1px 0 -1px;font:600 13px ' + IN + ';color:var(--ms-a45);text-decoration:line-through;text-decoration-thickness:1.5px}' +
+      S + ' .p-c.k .p-pr del{color:rgba(255,255,255,.5)}' +
       S + ' .p-c.k .p-pr small,' + S + ' .p-c.k .p-pr s{color:rgba(255,255,255,.65)}' +
       S + ' .p-c.k .p-pr strong{color:#fff}' +
       S + ' .p-c.g .p-pr strong{font:700 14px ' + IN + ';color:var(--ms-a45)}' +
       S + ' .p-fo{grid-column:2 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
-      S + ' .p-ah{display:inline-block;max-width:100%;margin-left:auto;background:var(--ms-hueso);color:var(--ms-azul);font:700 11.5px ' + IN + ';border-radius:4px;padding:4px 8px;white-space:nowrap}' +
+      S + ' .p-ah{display:inline-block;max-width:100%;margin-left:auto;background:var(--ms-lima);color:var(--ms-azul);font:800 12.5px ' + IN + ';border-radius:6px;padding:5px 10px;white-space:nowrap}' +
       S + ' .p-c.k .p-ah{background:var(--ms-rojo);color:#fff}' +
       S + ' .p-th{display:flex;align-items:center;gap:4px}' +
       S + ' .p-th i{display:block;width:40px;height:40px;padding:3px;border-radius:10px;background:#fff center/contain no-repeat;background-origin:content-box}' +
@@ -498,11 +513,13 @@
     h += '<div class="p-box" role="radiogroup" aria-label="Pack">';
     PACKS.forEach(function (x) {
       var kit = x.k === 'kit', n = unidades(x.k);
-      h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' + (RIB[x.k] ? '<div class="p-rib">' + RIB[x.k] + '</div>' : '') +
+      var rib = cinta(x);
+      h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' + (rib ? '<div class="p-rib">' + rib + '</div>' : '') +
         '<div class="p-hd" role="radio" tabindex="-1" aria-checked="false" data-r="' + x.k + '">' +
         '<i class="p-rd"></i>' +
         (kit ? '' : '<span class="p-im" style="background-image:url(' + x.thumb + ')"></span>') +
-        '<div class="p-m"><b>' + x.titulo + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</div>' +
+        '<div class="p-m"><b>' + x.titulo + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') +
+          (kit && x.precio >= CFG.cuotas ? '<small>3 cuotas sin interés de ' + plata(Math.floor(x.precio / 3)) + '</small>' : '') + '</div>' +
         '<div class="p-pr"></div>' +
         (x.etiqueta || kit ? '<div class="p-fo">' +
           (kit ? '<div class="p-th"><i style="background-image:url(' + CFG.img.loc + ')"></i><b>+</b><i style="background-image:url(' + CFG.img.tarj + ')"></i><b>+</b><i style="background-color:#f9f8f3;background-image:url(' + CFG.img.key + ')"></i></div>' : '') +
@@ -545,13 +562,13 @@
     function htmlCelular() {
       var n = nLoc(est.k);
       if (!n) return '';
-      if (est.mezcla && n === 3) {
+      if (est.mezcla && n > 1) {
         var s = '<p class="p-ql">¿Para qué celular es cada uno?</p>';
-        for (var i = 0; i < 3; i++) s += '<div class="p-u"><span>Localizador ' + (i + 1) + '</span>' + botonesOs('mos', est.mix[i], i) + '</div>';
+        for (var i = 0; i < n; i++) s += '<div class="p-u"><span>Localizador ' + (i + 1) + '</span>' + botonesOs('mos', est.mix[i], i) + '</div>';
         return s + '<button type="button" class="p-lk l" data-act="unica" data-f="unica">' + IC.chevI + 'Mismo celular para todos</button>';
       }
       return '<p class="p-ql">¿Qué celular usás?</p>' + botonesOs('os', est.os, -1) +
-        (n === 3 && hayTotal(3) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk l" data-act="cada" data-f="cada">¿iPhone y Android en casa? Elegí uno por uno' + IC.chev + '</button>' : '');
+        (n > 1 && hayTotal(n) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk l" data-act="cada" data-f="cada">¿iPhone y Android en casa? Elegí uno por uno' + IC.chev + '</button>' : '');
     }
     function nomOpcion(c, x) { if (c.os) for (var i = 0; i < CFG.os.length; i++) if (CFG.os[i][0] === x) return CFG.os[i][1]; return x; }
     function htmlControlVar(c, i, nom, vals, v, modo) {
@@ -615,13 +632,13 @@
     }
     function htmlPrecio(x) {
       if (sinStock(x.k)) return '<strong>Sin stock</strong>';
-      return '<small>por transferencia</small><strong>' + plata(x.transf) + '</strong><s>' + plata(x.precio) + ' con tarjeta</s>';
+      return '<small>por transferencia</small>' + (x.ahorro > 0 ? '<del>' + plata(x.base) + '</del>' : '') + '<strong>' + plata(x.transf) + '</strong><s>' + plata(x.precio) + ' con tarjeta</s>';
     }
 
     // ---------- pintar ----------
     function nombreBarra() {
       var k = est.k;
-      return k === 'kit' ? 'Kit Navidad' : esLoc ? (k === '1' ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
+      return k === 'kit' ? 'Pack Navidad' : nombre(+k);
     }
     var ultimo = '', ultimoEl = '';
     function pintar() {
@@ -702,7 +719,7 @@
         if (b.disabled) return;
         if (a === 'os') { est.os = v; est.mezcla = false; }
         else if (a === 'mos') { est.mix[i] = v; }
-        else if (a === 'cada') { est.mezcla = true; est.mix = repartir(3, est.os); }
+        else if (a === 'cada') { est.mezcla = true; est.mix = repartir(Math.max(2, nLoc(est.k)), est.os); }
         else if (a === 'unica') { est.mezcla = false; est.os = est.mix[0] || est.os; }
         else if (a === 'mas') { est.mas = !est.mas; }
         else if (a === 'varb') { fijarVar(b.getAttribute('data-k'), i, v); }
@@ -742,19 +759,22 @@
         return [['add_to_cart', CFG.loc], ['variation[0]', o], ['quantity', String(c[o])]];
       });
     }
+    // Variante de los packs con localizadores: "2 iPhone", "1 iPhone y 1 Android", "3 Android"...
+    function varCelulares() {
+      var c = cuenta(osLista()), i = c.iOS || 0, a = c.Android || 0;
+      return !a ? i + ' iPhone' : !i ? a + ' Android' : i + ' iPhone y ' + a + ' Android';
+    }
     function pasos() {
       var p;
       if (est.k === 'kit') {
-        p = pasosLoc().concat([[['add_to_cart', CFG.kit.tarjeta], ['quantity', '1']],
-          [['add_to_cart', CFG.keytag.id], ['variation[0]', CFG.keytag.variante], ['quantity', String(CFG.keytag.cant)]]]);
-      } else if (esLoc) {
-        p = pasosLoc();
+        p = [[['add_to_cart', CFG.kit.id], ['variation[0]', varCelulares()], ['quantity', '1']]];
       } else if (est.k === '1') {
-        p = [[['add_to_cart', CFG.tarj], ['quantity', '1']]];
+        p = esLoc ? pasosLoc() : [[['add_to_cart', CFG.tarj], ['quantity', '1']]];
       } else {
-        p = [[['add_to_cart', CFG.pack3Tarj.id],
-          ['kit_selections', JSON.stringify([{ kit_component_id: CFG.pack3Tarj.componente, variant_id: CFG.pack3Tarj.variante, quantity: 3 }])],
-          ['quantity', '1']]];
+        var c = [['add_to_cart', PP[est.k].id]];
+        if (esLoc) c.push(['variation[0]', varCelulares()]);
+        c.push(['quantity', '1']);
+        p = [c];
       }
       accActivos().forEach(function (a) {
         var s = [['add_to_cart', a.cfg.id]];
@@ -801,8 +821,6 @@
       var e = esperado(ps), ok = true;
       Object.keys(e).forEach(function (id) {
         var dl = (despues[id] || 0) - (antes[id] || 0);
-        // El pack de 3 tarjetas puede figurar como el kit o como 3 tarjetas dentro de él.
-        if (id === CFG.pack3Tarj.id && (despues[CFG.tarj] || 0) - (antes[CFG.tarj] || 0) >= 3 * e[id]) return;
         if (dl < e[id]) ok = false;
       });
       return ok;
@@ -882,7 +900,7 @@
     }
     function sumarHoja() { cerrarHoja(); agregarYa(); }
     function resumenHoja() {
-      var k = est.k, x = k === 'kit' ? 'Kit' : esLoc ? (k === '1' ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas'), o = osTexto();
+      var k = est.k, x = k === 'kit' ? 'Pack Navidad' : nombre(+k), o = osTexto();
       return x + (o ? ' · ' + o : '');
     }
     function ofrecerHoja() {

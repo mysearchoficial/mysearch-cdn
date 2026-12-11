@@ -132,7 +132,7 @@
   var path = location.pathname;
   function texto() {
     if (ahora >= DESDE) return null;
-    return { href: LOC, html: '<span><b>Kit Navidad</b>&nbsp;·&nbsp;40% menos&nbsp;·&nbsp;<u>Regalalo</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
+    return { href: LOC, html: '<span><b>Pack Navidad</b>&nbsp;·&nbsp;36% menos&nbsp;·&nbsp;<u>Regalalo</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
   }
   var t = texto();
   var bar = null;

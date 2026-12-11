@@ -16,7 +16,7 @@
   var ahora = +window.msAhora || Date.now();
   if (ahora < Date.parse('2026-12-01T00:00:00-03:00') || ahora >= Date.parse('2027-01-01T00:00:00-03:00')) return;
   var IMG = 'https://media.mysearchoficial.com/explica/navidad-v3-', KIT = '/productos/localizador-mysearch/';
-  var PRECIO = 134040, TRANSF = 120636, PCT = 40;
+  var PRECIO = 149800, TRANSF = 134820, ANTES = 210060, PCT = 36;
   var quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var css =
     '#msnd-hero{--h-fondo:#F1EADC;--h-piso:#E9E0CF;--h-tinta:#13294b;--h-tinta2:#4b5870;position:relative;background:var(--h-fondo);color:var(--h-tinta);font-family:Inter,system-ui,sans-serif}' +
@@ -32,6 +32,7 @@
     '#msnd-hero .hx-cta{display:flex;align-items:center;gap:14px;margin-top:16px}' +
     '#msnd-hero .hx-bt{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:#13294b;color:#fff;text-decoration:none;font:700 16px/1 "Plus Jakarta Sans",Inter,sans-serif;white-space:nowrap}' +
     '#msnd-hero .hx-pr{font-size:12px;line-height:1.3;color:var(--h-tinta2)}' +
+    '#msnd-hero .hx-pr del{display:block;font-weight:600;color:var(--h-tinta2);opacity:.75}' +
     '#msnd-hero .hx-pr b{display:block;font:800 19px/1.1 "Plus Jakarta Sans",Inter,sans-serif;color:var(--h-tinta)}' +
     '#msnd-hero .hx-esc{position:relative;height:340px;margin:0 -18px;z-index:1}' +
     '#msnd-hero .hx-st{position:absolute;left:0;top:0;width:0;height:0}' +
@@ -155,7 +156,7 @@
     { f: 'tarjeta', w: .80, x: .07, y: -.90, g: -12, en: 1, t0: .30, px: .05, py: -1.16, giro: 12 },
     { f: 'disco', w: .32, x: -.35, y: -.755, g: -12, en: 1, t0: .36, px: -.34, py: -1.10, giro: -60 },
     { f: 'keytag', w: .235, x: .66, y: -.17, g: -15, en: 0, t0: .42, px: .56, py: -1.12, giro: 70 },
-    { f: 'disco', w: .34, x: -.72, y: .02, g: 12, en: 0, t0: .48, px: -.60, py: -1.08, giro: -110 },
+    { f: 'tarjeta', w: .52, x: -.66, y: .04, g: 16, en: 0, t0: .48, px: -.60, py: -1.08, giro: -110 },
     { f: 'keytag', w: .235, x: -.33, y: .235, g: 74, en: 0, t0: .54, px: -.62, py: -1.10, giro: -120 },
     { f: 'disco', w: .36, x: .33, y: .17, g: -8, en: 0, t0: .60, px: .34, py: -1.05, giro: 120, gorro: 1 }
   ];
@@ -355,10 +356,10 @@
     if (!cont) return false;
     var s = d.createElement('section'), fa = faltan();
     s.id = 'msnd-hero';
-    s.setAttribute('aria-label', 'Kit Navidad');
-    s.innerHTML = '<div class="hx-fijo"><div class="hx-in"><div class="hx-tx"><div class="hx-fila"><span class="hx-et">KIT NAVIDAD · ' + PCT + '% MENOS</span>' + (fa ? '<span class="hx-dias">' + fa + '</span>' : '') + '</div>' +
-      '<h2>El regalo que nunca se pierde.</h2><p class="hx-baj">3 localizadores, 1 tarjeta y 2 Key Tag. Se encuentran desde el celular, iPhone o Android.</p>' +
-      '<div class="hx-cta"><a class="hx-bt" href="' + KIT + '" data-n3ata>Regalar el kit</a><div class="hx-pr"><b>' + money(TRANSF) + '</b>por transferencia<br>' + money(PRECIO) + ' con tarjeta</div></div></div>' +
+    s.setAttribute('aria-label', 'Pack Navidad');
+    s.innerHTML = '<div class="hx-fijo"><div class="hx-in"><div class="hx-tx"><div class="hx-fila"><span class="hx-et">PACK NAVIDAD · ' + PCT + '% MENOS</span>' + (fa ? '<span class="hx-dias">' + fa + '</span>' : '') + '</div>' +
+      '<h2>El regalo que nunca se pierde.</h2><p class="hx-baj">2 localizadores, 2 tarjetas y 2 Key Tag. Se encuentran desde el celular, iPhone o Android.</p>' +
+      '<div class="hx-cta"><a class="hx-bt" href="' + KIT + '" data-n3ata>Regalar el pack</a><div class="hx-pr"><del>' + money(ANTES) + '</del><b>' + money(TRANSF) + '</b>por transferencia<br>' + money(PRECIO) + ' con tarjeta</div></div></div>' +
       '<div class="hx-esc" aria-hidden="true"></div></div></div>';
     cont.insertBefore(s, cont.firstChild);
     H.classList.add('msnd');

@@ -1374,8 +1374,13 @@ try {
     precios: { loc: { lista: 54900, precio: 49900 }, tarj: { lista: 79900, precio: 59900 } },
     keytag: { id: '334472124', variante: 'Negro', precio: 6900, cant: 2 },
     cargador: { id: '375890360', precio: 19900 },
-    pack3Tarj: { id: '383780051', componente: 71589, variante: 1624006946, precio: 138369 },
-    kit: { hasta: '2026-12-31T23:59:59-03:00', tarjeta: '383743858', precio: 134040 },
+    // Packs: productos propios (no listados) con el precio exacto; la variante dice para qué celulares es cada uno.
+    packs: {
+      loc: { 2: { id: '387590954', precio: 89900 }, 3: { id: '387590963', precio: 111900 } },
+      tarj: { 2: { id: '387590970', precio: 109900 }, 3: { id: '387590975', precio: 139900 } }
+    },
+    kit: { hasta: '2026-12-31T23:59:59-03:00', id: '387590981', precio: 149800, locs: 2, tarjs: 2 },
+    envio: 95000, cuotas: 145000,
     // Valores reales de la variante del Localizador y cómo se muestran.
     os: [['iOS', 'iPhone'], ['Android', 'Android']],
     locUrl: '/productos/localizador-mysearch/',
@@ -1393,8 +1398,10 @@ try {
     ],
     img: {
       loc: 'https://media.mysearchoficial.com/packs/loc-1.webp',
+      loc2: 'https://media.mysearchoficial.com/packs/loc-2.webp',
       loc3: 'https://media.mysearchoficial.com/packs/loc-3.webp',
       tarj: 'https://media.mysearchoficial.com/packs/tarj-1.webp',
+      tarj2: 'https://media.mysearchoficial.com/packs/tarj-2.webp',
       tarj3: 'https://media.mysearchoficial.com/packs/tarj-3.webp',
       kit: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp',
       key: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/ms-th-keytag.jpg',
@@ -1497,22 +1504,28 @@ try {
 
     // ---------- packs ----------
     var L = CFG.precios.loc, T = CFG.precios.tarj;
-    function pack(k, titulo, sub, base, precio, thumb, etiqueta) {
-      var t = tr(precio), bt = tr(base);
-      return { k: k, titulo: titulo, sub: sub, precio: precio, transf: t, ahorro: bt - t, pct: bt > 0 ? Math.round((bt - t) / bt * 100) : 0, etiqueta: etiqueta, thumb: thumb };
+    // base: lo que costarían las unidades sueltas. «Ahorrás» y el precio tachado se comparan contra eso, por transferencia.
+    function pack(k, titulo, n, base, precio, thumb) {
+      var t = tr(precio), bt = tr(base), x = { k: k, titulo: titulo, n: n, precio: precio, transf: t, base: bt, ahorro: bt - t, pct: bt > 0 ? Math.round((bt - t) / bt * 100) : 0, thumb: thumb };
+      x.etiqueta = x.ahorro > 0 ? 'Ahorrás ' + plata(x.ahorro) + ' · ' + x.pct + '%' : '';
+      x.sub = k === 'kit' ? '' : n > 1 ? plata(Math.round(t / n)) + ' c/u' : '';
+      return x;
     }
-    var KITB = 3 * L.precio + T.precio + CFG.keytag.cant * CFG.keytag.precio;
-    var PACKS = esLoc ? [
-      pack('1', '1 localizador', '', L.precio, L.precio, CFG.img.loc, ''),
-      pack('3', '3 localizadores', 'Pagás 2', 3 * L.precio, 2 * L.precio, CFG.img.loc3, ''),
-      pack('kit', '3 localizadores<br>+ 1 tarjeta<br>+ 2 Key Tag', '', KITB, CFG.kit.precio, CFG.img.loc, '')
-    ] : [
-      pack('1', '1 tarjeta', '', T.precio, T.precio, CFG.img.tarj, ''),
-      pack('3', '3 tarjetas', '', 3 * T.precio, CFG.pack3Tarj.precio, CFG.img.tarj3, ''),
-      pack('kit', 'Esta tarjeta<br>+ 3 localizadores<br>+ 2 Key Tag', '', KITB, CFG.kit.precio, CFG.img.tarj, '')
+    var KITB = CFG.kit.locs * L.precio + CFG.kit.tarjs * T.precio + CFG.keytag.cant * CFG.keytag.precio;
+    var PP = CFG.packs[esLoc ? 'loc' : 'tarj'], U = esLoc ? L : T;
+    function nombre(n) { return esLoc ? (n === 1 ? '1 localizador' : n + ' localizadores') : (n === 1 ? '1 tarjeta' : n + ' tarjetas'); }
+    var PACKS = [
+      pack('1', nombre(1), 1, U.precio, U.precio, CFG.img[esLoc ? 'loc' : 'tarj']),
+      pack('2', nombre(2), 2, 2 * U.precio, PP[2].precio, CFG.img[esLoc ? 'loc2' : 'tarj2']),
+      pack('3', nombre(3), 3, 3 * U.precio, PP[3].precio, CFG.img[esLoc ? 'loc3' : 'tarj3']),
+      pack('kit', esLoc ? '2 localizadores<br>+ 2 tarjetas<br>+ 2 Key Tag' : '2 tarjetas<br>+ 2 localizadores<br>+ 2 Key Tag', 0, KITB, CFG.kit.precio, CFG.img.kit)
     ];
-    PACKS.forEach(function (x) { if (x.ahorro > 0) x.etiqueta = 'Ahorrás ' + plata(x.ahorro) + ' · ' + x.pct + '%'; });
-    var RIB = { '3': '<span>MÁS ELEGIDO</span><span class="p-env">' + IC.camion + 'ENVÍO GRATIS</span>', kit: '<span>KIT NAVIDAD</span><span class="p-env">' + IC.camion + 'ENVÍO GRATIS</span>' };
+    function cinta(x) {
+      var env = x.precio >= CFG.envio, cu = x.precio >= CFG.cuotas;
+      var izq = x.k === 'kit' ? 'PACK NAVIDAD' : x.k === '3' ? 'MÁS ELEGIDO' : '';
+      var der = env ? IC.camion + 'ENVÍO GRATIS' + (cu ? ' · 3 CUOTAS' : '') : '';
+      return izq || der ? '<span>' + izq + '</span><span class="p-env">' + der + '</span>' : '';
+    }
     if (!kitVigente()) PACKS = PACKS.filter(function (x) { return x.k !== 'kit'; });
 
     // ---------- estado ----------
@@ -1526,8 +1539,8 @@ try {
 
     function pk() { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].k === est.k) return PACKS[i]; return PACKS[0]; }
     function visibles() { return PACKS.filter(function (x) { return x.k !== 'kit' || kitVigente(); }); }
-    function nLoc(k) { return esLoc ? (k === '1' ? 1 : 3) : (k === 'kit' ? 3 : 0); }
-    function unidades(k) { return k === 'kit' ? 3 : esLoc ? (k === '1' ? 1 : 3) : (k === '1' ? 1 : 3); }
+    function nLoc(k) { return k === 'kit' ? CFG.kit.locs : esLoc ? +k : 0; }
+    function unidades(k) { return k === 'kit' ? CFG.kit.locs : +k; }
     function hayTotal(n) { var s = 0; OSV.forEach(function (o) { s += Math.min(cap(o), 1e9); }); return s >= n; }
     function sinStock(k) { var n = nLoc(k); return n > 0 && !hayTotal(n); }
     function cuenta(lista) { var c = {}; OSV.forEach(function (o) { c[o] = 0; }); lista.forEach(function (o) { c[o]++; }); return c; }
@@ -1550,23 +1563,23 @@ try {
     function acomodar() {
       var n = nLoc(est.k);
       if (!n) return;
-      if (est.mezcla && n === 3) {
-        var c = cuenta(est.mix), mal = est.mix.length !== 3;
+      if (est.mezcla && n > 1) {
+        var c = cuenta(est.mix.slice(0, n)), mal = est.mix.length < n;
         OSV.forEach(function (o) { if (c[o] > cap(o)) mal = true; });
-        if (mal) est.mix = repartir(3, est.os);
+        if (mal) est.mix = repartir(n, est.os);
         return;
       }
       if (cap(est.os) >= n) return;
-      // Le queda stock de su sistema pero no alcanza para los 3: se muestra el reparto en vez de cambiarle el celular.
-      if (n === 3 && cap(est.os) > 0 && hayTotal(3)) { est.mezcla = true; est.mix = repartir(3, est.os); return; }
+      // Le queda stock de su sistema pero no alcanza para todos: se muestra el reparto en vez de cambiarle el celular.
+      if (n > 1 && cap(est.os) > 0 && hayTotal(n)) { est.mezcla = true; est.mix = repartir(n, est.os); return; }
       var otro = OSV.filter(function (o) { return o !== est.os && cap(o) >= n; })[0];
       if (otro) { est.os = otro; return; }
-      if (n === 3 && hayTotal(3)) { est.mezcla = true; est.mix = repartir(3, est.os); }
+      if (n > 1 && hayTotal(n)) { est.mezcla = true; est.mix = repartir(n, est.os); }
     }
     function osLista() {
       var n = nLoc(est.k);
       if (!n) return [];
-      if (est.mezcla && n === 3) return est.mix.slice(0, 3);
+      if (est.mezcla && n > 1) return est.mix.slice(0, n);
       var o = []; for (var i = 0; i < n; i++) o.push(est.os);
       return o;
     }
@@ -1647,8 +1660,7 @@ try {
       return a.length === 1 ? ' + ' + a[0].cfg.corto + (u > 1 ? ' ×' + u : '') : a.length ? ' + ' + u + ' accesorios' : '';
     }
     function etiqueta() {
-      var k = est.k, n = unidades(k);
-      var x = k === 'kit' ? 'el kit' : esLoc ? (n === 1 ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
+      var k = est.k, x = k === 'kit' ? 'el pack' : nombre(+k);
       var o = osTexto();
       return 'Agregar ' + x + (o ? ' · ' + o : '') + textoAcc();
     }
@@ -1704,16 +1716,19 @@ try {
       S + ' .p-c.k .p-m{grid-column:2 / 4}' +
       S + ' .p-c.k .p-m b{font-size:16px}' +
       S + ' .p-m small{display:block;margin-top:2px;font:600 12px ' + IN + ';color:var(--ms-a70)}' +
+      S + ' .p-c.k .p-m small{margin-top:6px}' +
       S + ' .p-c.k .p-m small{color:rgba(255,255,255,.65)}' +
       S + ' .p-pr{text-align:right;line-height:1.15;white-space:nowrap}' +
       S + ' .p-pr small{display:block;font:500 11px ' + IN + ';color:var(--ms-a70)}' +
       S + ' .p-pr strong{display:block;font:800 23px ' + JK + ';color:var(--ms-azul);letter-spacing:0}' +
       S + ' .p-pr s{display:block;text-decoration:none;margin-top:3px;font:500 11.5px ' + IN + ';color:var(--ms-a70)}' +
+      S + ' .p-pr del{display:block;margin:1px 0 -1px;font:600 13px ' + IN + ';color:var(--ms-a45);text-decoration:line-through;text-decoration-thickness:1.5px}' +
+      S + ' .p-c.k .p-pr del{color:rgba(255,255,255,.5)}' +
       S + ' .p-c.k .p-pr small,' + S + ' .p-c.k .p-pr s{color:rgba(255,255,255,.65)}' +
       S + ' .p-c.k .p-pr strong{color:#fff}' +
       S + ' .p-c.g .p-pr strong{font:700 14px ' + IN + ';color:var(--ms-a45)}' +
       S + ' .p-fo{grid-column:2 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
-      S + ' .p-ah{display:inline-block;max-width:100%;margin-left:auto;background:var(--ms-hueso);color:var(--ms-azul);font:700 11.5px ' + IN + ';border-radius:4px;padding:4px 8px;white-space:nowrap}' +
+      S + ' .p-ah{display:inline-block;max-width:100%;margin-left:auto;background:var(--ms-lima);color:var(--ms-azul);font:800 12.5px ' + IN + ';border-radius:6px;padding:5px 10px;white-space:nowrap}' +
       S + ' .p-c.k .p-ah{background:var(--ms-rojo);color:#fff}' +
       S + ' .p-th{display:flex;align-items:center;gap:4px}' +
       S + ' .p-th i{display:block;width:40px;height:40px;padding:3px;border-radius:10px;background:#fff center/contain no-repeat;background-origin:content-box}' +
@@ -1857,11 +1872,13 @@ try {
     h += '<div class="p-box" role="radiogroup" aria-label="Pack">';
     PACKS.forEach(function (x) {
       var kit = x.k === 'kit', n = unidades(x.k);
-      h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' + (RIB[x.k] ? '<div class="p-rib">' + RIB[x.k] + '</div>' : '') +
+      var rib = cinta(x);
+      h += '<div class="p-c' + (kit ? ' k' : '') + '" data-c="' + x.k + '">' + (rib ? '<div class="p-rib">' + rib + '</div>' : '') +
         '<div class="p-hd" role="radio" tabindex="-1" aria-checked="false" data-r="' + x.k + '">' +
         '<i class="p-rd"></i>' +
         (kit ? '' : '<span class="p-im" style="background-image:url(' + x.thumb + ')"></span>') +
-        '<div class="p-m"><b>' + x.titulo + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') + '</div>' +
+        '<div class="p-m"><b>' + x.titulo + '</b>' + (x.sub ? '<small>' + x.sub + '</small>' : '') +
+          (kit && x.precio >= CFG.cuotas ? '<small>3 cuotas sin interés de ' + plata(Math.floor(x.precio / 3)) + '</small>' : '') + '</div>' +
         '<div class="p-pr"></div>' +
         (x.etiqueta || kit ? '<div class="p-fo">' +
           (kit ? '<div class="p-th"><i style="background-image:url(' + CFG.img.loc + ')"></i><b>+</b><i style="background-image:url(' + CFG.img.tarj + ')"></i><b>+</b><i style="background-color:#f9f8f3;background-image:url(' + CFG.img.key + ')"></i></div>' : '') +
@@ -1904,13 +1921,13 @@ try {
     function htmlCelular() {
       var n = nLoc(est.k);
       if (!n) return '';
-      if (est.mezcla && n === 3) {
+      if (est.mezcla && n > 1) {
         var s = '<p class="p-ql">¿Para qué celular es cada uno?</p>';
-        for (var i = 0; i < 3; i++) s += '<div class="p-u"><span>Localizador ' + (i + 1) + '</span>' + botonesOs('mos', est.mix[i], i) + '</div>';
+        for (var i = 0; i < n; i++) s += '<div class="p-u"><span>Localizador ' + (i + 1) + '</span>' + botonesOs('mos', est.mix[i], i) + '</div>';
         return s + '<button type="button" class="p-lk l" data-act="unica" data-f="unica">' + IC.chevI + 'Mismo celular para todos</button>';
       }
       return '<p class="p-ql">¿Qué celular usás?</p>' + botonesOs('os', est.os, -1) +
-        (n === 3 && hayTotal(3) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk l" data-act="cada" data-f="cada">¿iPhone y Android en casa? Elegí uno por uno' + IC.chev + '</button>' : '');
+        (n > 1 && hayTotal(n) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk l" data-act="cada" data-f="cada">¿iPhone y Android en casa? Elegí uno por uno' + IC.chev + '</button>' : '');
     }
     function nomOpcion(c, x) { if (c.os) for (var i = 0; i < CFG.os.length; i++) if (CFG.os[i][0] === x) return CFG.os[i][1]; return x; }
     function htmlControlVar(c, i, nom, vals, v, modo) {
@@ -1974,13 +1991,13 @@ try {
     }
     function htmlPrecio(x) {
       if (sinStock(x.k)) return '<strong>Sin stock</strong>';
-      return '<small>por transferencia</small><strong>' + plata(x.transf) + '</strong><s>' + plata(x.precio) + ' con tarjeta</s>';
+      return '<small>por transferencia</small>' + (x.ahorro > 0 ? '<del>' + plata(x.base) + '</del>' : '') + '<strong>' + plata(x.transf) + '</strong><s>' + plata(x.precio) + ' con tarjeta</s>';
     }
 
     // ---------- pintar ----------
     function nombreBarra() {
       var k = est.k;
-      return k === 'kit' ? 'Kit Navidad' : esLoc ? (k === '1' ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas');
+      return k === 'kit' ? 'Pack Navidad' : nombre(+k);
     }
     var ultimo = '', ultimoEl = '';
     function pintar() {
@@ -2061,7 +2078,7 @@ try {
         if (b.disabled) return;
         if (a === 'os') { est.os = v; est.mezcla = false; }
         else if (a === 'mos') { est.mix[i] = v; }
-        else if (a === 'cada') { est.mezcla = true; est.mix = repartir(3, est.os); }
+        else if (a === 'cada') { est.mezcla = true; est.mix = repartir(Math.max(2, nLoc(est.k)), est.os); }
         else if (a === 'unica') { est.mezcla = false; est.os = est.mix[0] || est.os; }
         else if (a === 'mas') { est.mas = !est.mas; }
         else if (a === 'varb') { fijarVar(b.getAttribute('data-k'), i, v); }
@@ -2101,19 +2118,22 @@ try {
         return [['add_to_cart', CFG.loc], ['variation[0]', o], ['quantity', String(c[o])]];
       });
     }
+    // Variante de los packs con localizadores: "2 iPhone", "1 iPhone y 1 Android", "3 Android"...
+    function varCelulares() {
+      var c = cuenta(osLista()), i = c.iOS || 0, a = c.Android || 0;
+      return !a ? i + ' iPhone' : !i ? a + ' Android' : i + ' iPhone y ' + a + ' Android';
+    }
     function pasos() {
       var p;
       if (est.k === 'kit') {
-        p = pasosLoc().concat([[['add_to_cart', CFG.kit.tarjeta], ['quantity', '1']],
-          [['add_to_cart', CFG.keytag.id], ['variation[0]', CFG.keytag.variante], ['quantity', String(CFG.keytag.cant)]]]);
-      } else if (esLoc) {
-        p = pasosLoc();
+        p = [[['add_to_cart', CFG.kit.id], ['variation[0]', varCelulares()], ['quantity', '1']]];
       } else if (est.k === '1') {
-        p = [[['add_to_cart', CFG.tarj], ['quantity', '1']]];
+        p = esLoc ? pasosLoc() : [[['add_to_cart', CFG.tarj], ['quantity', '1']]];
       } else {
-        p = [[['add_to_cart', CFG.pack3Tarj.id],
-          ['kit_selections', JSON.stringify([{ kit_component_id: CFG.pack3Tarj.componente, variant_id: CFG.pack3Tarj.variante, quantity: 3 }])],
-          ['quantity', '1']]];
+        var c = [['add_to_cart', PP[est.k].id]];
+        if (esLoc) c.push(['variation[0]', varCelulares()]);
+        c.push(['quantity', '1']);
+        p = [c];
       }
       accActivos().forEach(function (a) {
         var s = [['add_to_cart', a.cfg.id]];
@@ -2160,8 +2180,6 @@ try {
       var e = esperado(ps), ok = true;
       Object.keys(e).forEach(function (id) {
         var dl = (despues[id] || 0) - (antes[id] || 0);
-        // El pack de 3 tarjetas puede figurar como el kit o como 3 tarjetas dentro de él.
-        if (id === CFG.pack3Tarj.id && (despues[CFG.tarj] || 0) - (antes[CFG.tarj] || 0) >= 3 * e[id]) return;
         if (dl < e[id]) ok = false;
       });
       return ok;
@@ -2241,7 +2259,7 @@ try {
     }
     function sumarHoja() { cerrarHoja(); agregarYa(); }
     function resumenHoja() {
-      var k = est.k, x = k === 'kit' ? 'Kit' : esLoc ? (k === '1' ? '1 localizador' : '3 localizadores') : (k === '1' ? '1 tarjeta' : '3 tarjetas'), o = osTexto();
+      var k = est.k, x = k === 'kit' ? 'Pack Navidad' : nombre(+k), o = osTexto();
       return x + (o ? ' · ' + o : '');
     }
     function ofrecerHoja() {
@@ -4165,10 +4183,14 @@ try {
 
   var CFG = {
     envio: 95000, cuotas: 145000, transf: 0.10, kitNombre: 'Kit Navidad',
-    ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089 },
+    ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089,
+      L2: 387590954, L3: 387590963, T2: 387590970, T3: 387590975, PN: 387590981 },
+    // Qué trae cada pack (productos propios con su precio): cuenta como esas unidades para las sugerencias.
+    packs: { L2: { L: 2 }, L3: { L: 3 }, T2: { T: 2 }, T3: { T: 3 }, PN: { L: 2, T: 2, K: 2 } },
     slugs: { L: 'localizador-mysearch', T: 'tarjeta-localizadora-mysearch-1pxep', K: 'key-tag', F: 'funda-imantada-para-localizador-mysearch-1rekf',
       C: 'cargador-inalambrico-mysearch-83pei', P: 'collar-perro', G: 'collar-gato' },
-    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', KT: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato' },
+    nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', KT: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato',
+      L2: 'Pack 2 localizadores', L3: 'Pack 3 localizadores', T2: 'Pack 2 tarjetas', T3: 'Pack 3 tarjetas', PN: 'Pack Navidad' },
     razones: {
       F: 'Para el auto: se pega al metal.',
       K: 'Para colgarlo en tus llaves.',
@@ -4330,6 +4352,12 @@ try {
     var S = { L: 0, T: 0, P3: 0, KT: 0, K: 0, F: 0, C: 0, P: 0, G: 0, v: { iOS: 0, Android: 0, '': 0 }, ult: '' };
     ls.forEach(function (l) {
       if (!l.k) return;
+      var pk = CFG.packs[l.k];
+      if (pk) {
+        for (var u in pk) S[u] += pk[u] * l.q;
+        l.vt.replace(/(\d+)\s*(iphone|android)/gi, function (x, n, o) { o = /iphone/i.test(o) ? 'iOS' : 'Android'; S.v[o] += n * l.q; S.ult = o; });
+        return;
+      }
       S[l.k] += l.q;
       if (l.k === 'L') { S.v[l.v] += l.q; S.ult = l.v; }
     });
@@ -4405,7 +4433,9 @@ try {
   }
   function filaLinea(l, conKit) {
     var q = l.ex, dto = l.dto || 0, pr = q * l.unit - dto;
-    var vr = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : l.k === 'KT' ? '' : l.vt;
+    var pk = CFG.packs[l.k];
+    var vr = l.k === 'L' ? (l.v ? 'Para ' + cel(l.v) : '') : l.k === 'KT' ? '' : pk && pk.L ? (l.k === 'PN' ? '2 localizadores, 2 tarjetas y 2 Key Tag' + (l.vt ? ' · para ' + l.vt : '') : l.vt ? 'Para ' + l.vt : '') : l.vt;
+    if (pk && !dto && l.cmpU > l.unit) dto = (l.cmpU - l.unit) * q, pr = q * l.unit;
     if (conKit && l.kq) vr = (vr ? vr + ' · ' : '') + 'además del kit';
     var chip = l.k === 'L' && l.lab && !(conKit && l.kq) ? '<span class="ch">' + esc(l.lab) + '</span>' : '';
     return '<div class="msn-r" data-id="' + esc(l.id) + '" data-q="' + l.q + '" data-ex="' + q + '" data-m="' + (l.modal ? 1 : 0) + '">' +
@@ -4604,11 +4634,6 @@ try {
         if (S[k]) { if (S.porta >= S.L) return; otro = true; }
       } else if (S[k]) return;
       c.push({ t: 'acc', k: k, otro: otro });
-    }
-    if (S.L > 0 && S.L < 3 && !S.kit) {
-      var v = S.v.iOS > S.v.Android ? 'iOS' : S.v.Android > S.v.iOS ? 'Android' : (S.ult || 'Android');
-      c.push({ t: 'x2', v: v, falta: 3 - S.L, k: 'L' });
-      c.push({ t: 'x2', v: v === 'iOS' ? 'Android' : 'iOS', falta: 3 - S.L, k: 'L' });
     }
     if (S.L > 0) {
       acce(CFG.porUso[u]);
@@ -4895,7 +4920,7 @@ try {
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement, B = d.body;
   if (!B || d.getElementById('mspu-css')) return;
-  var KIT = { precio: 134040, transf: .9, hasta: '2026-12-31T23:59:59-03:00', url: '/productos/localizador-mysearch/', img: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp' };
+  var KIT = { precio: 149800, transf: .9, hasta: '2026-12-31T23:59:59-03:00', url: '/productos/localizador-mysearch/', img: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp' };
   var WA = 'https://wa.me/5493816155468?text=';
   var JK = '"Plus Jakarta Sans",Inter,sans-serif', N = 'html.msnuevo ', T = N + '.template-category ';
   var PIN = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2744%27 height=%2744%27 viewBox=%270 0 44 44%27 fill=%27none%27 stroke=%27%23fff%27 stroke-opacity=%27.11%27 stroke-width=%271.4%27%3E%3Cpath d=%27M11 5a5 5 0 0 1 5 5c0 4-5 8-5 8s-5-4-5-8a5 5 0 0 1 5-5zM33 27a5 5 0 0 1 5 5c0 4-5 8-5 8s-5-4-5-8a5 5 0 0 1 5-5z%27/%3E%3C/svg%3E")';
@@ -5085,7 +5110,7 @@ try {
       var a = d.createElement('a');
       if (kitVivo()) {
         a.className = 'mspu-kit'; a.href = KIT.url;
-        a.innerHTML = '<span class="im" style="background-image:url(' + KIT.img + ')"></span><span class="tx"><span class="et">Kit Navidad · 40% menos</span><span class="t">3 localizadores, 1 tarjeta y 2 Key Tag</span><span class="p">' + plata(KIT.precio * KIT.transf) + '</span><span class="s">por transferencia<br>' + plata(KIT.precio) + ' con tarjeta</span><span class="b">Ver el kit</span></span>';
+        a.innerHTML = '<span class="im" style="background-image:url(' + KIT.img + ')"></span><span class="tx"><span class="et">Pack Navidad · 36% menos</span><span class="t">2 localizadores, 2 tarjetas y 2 Key Tag</span><span class="p">' + plata(KIT.precio * KIT.transf) + '</span><span class="s">por transferencia<br>' + plata(KIT.precio) + ' con tarjeta</span><span class="b">Ver el pack</span></span>';
       } else {
         a.className = 'mspu-kit ay'; a.href = WA + encodeURIComponent('Hola Matías y Franco! No sé cuál elegir'); a.target = '_blank'; a.rel = 'noopener';
         a.innerHTML = '<span class="tx"><span class="t">¿No sabés cuál te conviene?</span><span class="s">Contanos qué querés cuidar y te decimos.</span><span class="b">Escribinos por WhatsApp</span></span>';
@@ -5455,6 +5480,7 @@ try {
     'html.msn3 .mshn-k.n3 .t b{font-size:18px;line-height:1.22;letter-spacing:-.01em;text-wrap:balance}' +
     'html.msn3 .mshn-k.n3 .t .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:8px 0 0;color:rgba(255,255,255,.88)}' +
     'html.msn3 .mshn-k.n3 .t .pr strong{font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}' +
+    'html.msn3 .mshn-k.n3 .t .pr del{flex-basis:100%;font:600 14px Inter,sans-serif;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}' +
     'html.msn3 .mshn-k.n3 .t small{display:block;margin-top:6px;font:500 13px/1.35 Inter,sans-serif;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums}' +
     'html.msn3 .mshn-k.n3 .t em{font-style:normal;font-weight:700;color:#fff}' +
     'html.msn3 .mshn-k.n3 a{align-self:flex-start;min-width:176px;height:50px;background:#F4EEE2;color:#13294b;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}' +
@@ -5465,7 +5491,7 @@ try {
     '@media(max-width:359px){html.msn3 .n3-tr{gap:0 4px;padding:8px}}' +
     '@media(min-width:768px){html.msn3 .n3-v{width:26px;right:38px}html.msn3 .mshn-k.n3>.n3-mono{width:118px;height:90px;top:-30px;right:-8px}html.msn3 .mshn-k.n3 .bn{padding:0 130px 0 20px}html.msn3 .mshn-k.n3 .bd{flex-direction:row;align-items:center;gap:28px;padding:24px 118px 24px 24px}html.msn3 .n3-ma{flex:0 0 300px}html.msn3 .n3-ma .n3-tr{display:none}html.msn3 .mshn-k.n3 .t b{font-size:22px}' +
     'html.msn3 .n3-ba{display:grid;flex:1 1 auto;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;padding:14px;border-radius:8px;background:var(--crema);box-shadow:inset 0 2px 8px rgba(90,60,30,.18)}html.msn3 .n3-ba i{display:block;height:72px;background:center/contain no-repeat}}' +
-    '@media(min-width:1000px){html.msn3 .n3-ma{flex-basis:400px}html.msn3 .n3-ba{grid-template-columns:1fr 1fr 1fr 1.5fr .62fr .62fr;gap:6px 14px;min-height:170px;padding:22px 26px;align-content:center}html.msn3 .n3-ba i{height:112px}}' +
+    '@media(min-width:1000px){html.msn3 .n3-ma{flex-basis:400px}html.msn3 .n3-ba{grid-template-columns:1fr 1fr 1.5fr 1.5fr .62fr .62fr;gap:6px 14px;min-height:170px;padding:22px 26px;align-content:center}html.msn3 .n3-ba i{height:112px}}' +
     '.n3-at{position:absolute;z-index:5;pointer-events:none;--k:var(--at);--k2:var(--ats)}' +
     '.n3-at>div{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden}' +
     '.n3-at i{position:absolute;top:0;bottom:0;right:var(--r,40px);width:8px;background:linear-gradient(rgba(0,0,0,.14),rgba(0,0,0,.14)) 1px 0/1px 100% no-repeat,linear-gradient(rgba(0,0,0,.14),rgba(0,0,0,.14)) calc(100% - 2px) 0/1px 100% no-repeat,var(--at);transform:scaleY(0);transform-origin:50% 0;transition:transform .16s cubic-bezier(.65,0,.35,1)}' +
@@ -5533,21 +5559,21 @@ try {
   }
 
   /* kit en la home */
-  var TRAE = ' role="img" aria-label="3 localizadores, 1 tarjeta y 2 Key Tag"';
+  var TRAE = ' role="img" aria-label="2 localizadores, 2 tarjetas y 2 Key Tag"';
   function kitHome() {
     var k = $('#mshn-kit .mshn-k');
     if (!k || k.classList.contains('n3') || !k.getAttribute('data-tr')) return;
     var bd = $('.bd', k), a = $('a', bd);
     if (!bd || !a) return;
     var antes = [].slice.call(bd.childNodes), p = +k.getAttribute('data-precio'), tr = +k.getAttribute('data-tr'), ah = +k.getAttribute('data-ahorro'), pct = +k.getAttribute('data-pct');
-    var ma = crear('div', 'n3-ma', '<div class="t"><b>3 localizadores, 1 tarjeta y 2 Key Tag</b><div class="pr"><strong>' + money(tr) + '</strong>por transferencia</div>' +
+    var ma = crear('div', 'n3-ma', '<div class="t"><b>2 localizadores, 2 tarjetas y 2 Key Tag</b><div class="pr">' + (ah > 0 ? '<del>' + money(tr + ah) + '</del>' : '') + '<strong>' + money(tr) + '</strong>por transferencia</div>' +
       '<small>' + money(p) + ' con tarjeta' + (ah > 0 ? '<br><em>Ahorrás ' + money(ah) + ' · ' + pct + '%</em>' : '') + '</small></div>' +
-      '<div class="n3-tr"' + TRAE + '>' + im('loc-x3') + '<b>+</b>' + im('tarjeta') + '<b>+</b>' + im('key-x2') + '</div>');
-    var ba = crear('div', 'n3-ba', im('disco') + im('disco') + im('disco') + im('tarjeta') + im('keytag') + im('keytag'));
-    ba.setAttribute('role', 'img'); ba.setAttribute('aria-label', '3 localizadores, 1 tarjeta y 2 Key Tag');
+      '<div class="n3-tr"' + TRAE + '>' + im('loc-x2') + '<b>+</b>' + im('tarj-x2') + '<b>+</b>' + im('key-x2') + '</div>');
+    var ba = crear('div', 'n3-ba', im('disco') + im('disco') + im('tarjeta') + im('tarjeta') + im('keytag') + im('keytag'));
+    ba.setAttribute('role', 'img'); ba.setAttribute('aria-label', '2 localizadores, 2 tarjetas y 2 Key Tag');
     var tx = a.textContent;
     bd.textContent = ''; bd.appendChild(ma); ma.appendChild(a); bd.appendChild(ba);
-    a.textContent = 'Regalar el kit'; a.setAttribute('data-n3ata', '');
+    a.textContent = 'Regalar el pack'; a.setAttribute('data-n3ata', '');
     k.classList.add('n3');
     var v = poner(k, crear('div', 'n3-v')), m = poner(k, crear('span', '', MONO).firstChild);
     v.setAttribute('aria-hidden', 'true'); m.setAttribute('aria-hidden', 'true');
@@ -5561,11 +5587,11 @@ try {
     var th = $('.p-th', k), tit = $('.p-m b', k);
     if (!th || !tit) return;
     k.__n3 = 1;
-    var tarj = /^\s*esta tarjeta/i.test(tit.textContent), ant = th.innerHTML, cls = th.className;
-    th.className = 'n3-tr'; th.setAttribute('role', 'img'); th.setAttribute('aria-label', '3 localizadores, 1 tarjeta y 2 Key Tag');
+    var tarj = /^\s*2 tarjetas/i.test(tit.textContent), ant = th.innerHTML, cls = th.className;
+    th.className = 'n3-tr'; th.setAttribute('role', 'img'); th.setAttribute('aria-label', '2 localizadores, 2 tarjetas y 2 Key Tag');
     if (tarj) th.style.gridTemplateColumns = '1.4fr auto 1.85fr auto 1.1fr';
-    th.innerHTML = (tarj ? im('tarjeta') + '<b>+</b>' + im('loc-x3') : im('loc-x3') + '<b>+</b>' + im('tarjeta')) + '<b>+</b>' + im('key-x2');
-    var w = poner(k.parentNode, crear('div', 'n3-pw', '<p class="n3-tx"><b>¿Es para regalar?</b>El kit trae todo.</p><div class="n3-pj" aria-hidden="true">' + reno[0] + '</div>'), k);
+    th.innerHTML = (tarj ? im('tarj-x2') + '<b>+</b>' + im('loc-x2') : im('loc-x2') + '<b>+</b>' + im('tarj-x2')) + '<b>+</b>' + im('key-x2');
+    var w = poner(k.parentNode, crear('div', 'n3-pw', '<p class="n3-tx"><b>¿Es para regalar?</b>El pack trae todo.</p><div class="n3-pj" aria-hidden="true">' + reno[0] + '</div>'), k);
     poner(k.parentNode, crear('div', 'n3-pf', '<div class="n3-pj" aria-hidden="true">' + reno[1] + '</div>'), k);
     deshacer.push(function () { th.className = cls; th.removeAttribute('role'); th.removeAttribute('aria-label'); th.style.gridTemplateColumns = ''; th.innerHTML = ant; });
     if (quieto || !window.IntersectionObserver) return;

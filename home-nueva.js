@@ -19,7 +19,8 @@
     resenas: '4,8 · 467 reseñas',
     envioDesde: 95000,
     transf: 0.10,
-    kit: { precio: 134040, hasta: '2026-12-31T23:59:59-03:00', locs: 3, keytags: 2 },
+    kit: { precio: 149800, hasta: '2026-12-31T23:59:59-03:00', locs: 2, tarjs: 2, keytags: 2 },
+    pack3: { loc: 111900, tarj: 139900 },
     // Solo si la tarjeta nativa no trae el dato.
     precios: { loc: 49900, tarj: 59900, keytag: 6900 },
     locUrl: '/productos/localizador-mysearch/',
@@ -270,12 +271,12 @@
         '<div class="bd">' + tag + '<div class="nm">' + esc(p.n.replace(/ MySearch$/i, '')) + '</div><div class="pr">' + money(Math.round(p.p * (1 - CFG.transf))) + '<small>por transferencia</small></div>' + (of3 ? '<div class="of3">' + of3 + '</div>' : '') + '<div class="pt">' + money(p.p) + ' con tarjeta</div>' + (of3 ? '' : '<div class="of3">&nbsp;</div>') + '<dl>' + rows + '</dl><a class="mshn-btn ' + cls + '" href="' + esc(p.u) + '">' + btn + '</a></div></div>';
     }
     function fila(t, v) { return '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>'; }
-    var of3 = '3 por ' + money(Math.round(2 * L.p * (1 - CFG.transf)));
+    function of3(p, x) { return '3 por ' + money(Math.round(x * (1 - CFG.transf))) + ' · ahorrás ' + Math.round((3 * p.p - x) / (3 * p.p) * 100) + '%'; }
     s.innerHTML = '<div class="w"><h2>Elegí el tuyo</h2><p class="sb">Dos formatos, la misma tranquilidad.</p><div class="mshn-g">' +
-      card(L, '<span class="tg of">3x2</span>', esc(of3),
+      card(L, '<span class="tg of">Ahorrá hasta ' + Math.round((3 * L.p - CFG.pack3.loc) / (3 * L.p) * 100) + '%</span>', esc(of3(L, CFG.pack3.loc)),
         fila('Ideal para', 'Llaves, auto, mascota, mochila') + fila('Batería', '10 a 12 meses · pila reemplazable') + fila('Tamaño', '32 mm'),
         'Ver localizador', 'a') +
-      card(T, '<span class="tg nu">Nuevo</span>', '',
+      card(T, '<span class="tg nu">Nuevo</span>', esc(of3(T, CFG.pack3.tarj)),
         fila('Ideal para', 'Billetera, documentos, valija') + fila('Batería', '3 a 6 meses · recargable') + fila('Tamaño', '1,8 mm de espesor'),
         'Ver tarjeta', 'a') +
       '</div></div>';
@@ -285,17 +286,17 @@
   function kit(L, T, K) {
     var hasta = Date.parse(CFG.kit.hasta), ahora = +window.msAhora || Date.now();
     if (window.msBF === 0 || window.msBF === false || ahora > hasta) return null;
-    var base = CFG.kit.locs * L.p + T.p + CFG.kit.keytags * (K ? K.p : CFG.precios.keytag);
+    var base = CFG.kit.locs * L.p + CFG.kit.tarjs * T.p + CFG.kit.keytags * (K ? K.p : CFG.precios.keytag);
     var pct = Math.round((base - CFG.kit.precio) / base * 100);
     var tr = Math.round(CFG.kit.precio * (1 - CFG.transf));
     function cu(p) { return '<i' + (p && p.i ? ' style="background-image:url(' + esc(p.i) + ')"' : '') + '></i>'; }
     var s = d.createElement('section');
     s.id = 'mshn-kit';
-    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Kit Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis</span></div>' +
-      '<div class="bd"><div class="t"><b>Kit: ' + CFG.kit.locs + ' localizadores + tarjeta + ' + CFG.kit.keytags + '&nbsp;Key&nbsp;Tag</b>' +
+    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Pack Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis' + (CFG.kit.precio >= 145000 ? ' · 3 cuotas' : '') + '</span></div>' +
+      '<div class="bd"><div class="t"><b>Pack: ' + CFG.kit.locs + ' localizadores + ' + CFG.kit.tarjs + ' tarjetas + ' + CFG.kit.keytags + '&nbsp;Key&nbsp;Tag</b>' +
       '<span><strong>' + money(tr) + '</strong> por transferencia' + (pct > 0 ? ' · ' + pct + '% menos que por separado' : '') + '</span></div>' +
       '<div class="cx" aria-hidden="true">' + cu(L) + '<u>+</u>' + cu(T) + '<u>+</u>' + cu(K) + '</div>' +
-      '<a href="' + esc(L.u || CFG.locUrl) + '">Ver el kit</a></div></div>';
+      '<a href="' + esc(L.u || CFG.locUrl) + '">Ver el pack</a></div></div>';
     return s;
   }
 
