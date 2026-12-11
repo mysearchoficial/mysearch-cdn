@@ -403,7 +403,12 @@ try {
     });
     return p.then(function () {
       var J = window.jQueryNuvem, L = window.LS;
-      if (!ult || !J || !L || typeof L.addToCartEnhanced !== 'function' || !d.getElementById('modal-cart')) throw new Error('sin carrito lateral');
+      if (!ult) throw new Error('sin pasos');
+      // En /comprar/ no hay carrito lateral: se agrega igual y el catch recarga la página.
+      if (!J || !L || typeof L.addToCartEnhanced !== 'function' || !d.getElementById('modal-cart')) {
+        return fetch('/comprar/', { method: 'POST', body: fd(ult), credentials: 'same-origin', redirect: 'manual' })
+          .then(function () { throw new Error('sin carrito lateral'); });
+      }
       var f = d.createElement('form');
       f.action = '/comprar/'; f.method = 'post'; f.style.display = 'none';
       ult.forEach(function (x) { var i = d.createElement('input'); i.type = 'hidden'; i.name = x[0]; i.value = x[1]; f.appendChild(i); });
