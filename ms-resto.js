@@ -1805,6 +1805,8 @@ try {
       S + ' .p-qt button:disabled,#msp-hoja .p-qt button:disabled{color:var(--ms-a45);cursor:default}' +
       S + ' .p-qt output,#msp-hoja .p-qt output{display:block;min-width:36px;text-align:center;font:700 15px ' + JK + ';color:var(--ms-azul)}' +
       S + ' .p-ar.h,#msp-hoja .p-ar.h{grid-template-columns:48px minmax(0,1fr) auto auto;cursor:default}' +
+      // En la hoja el botón Sumar es ancho: el precio va abajo del nombre para que no se pisen.
+      '#msp-hoja .p-ar.h{grid-template-columns:48px minmax(0,1fr) auto}#msp-hoja .p-ar.h .p-ai{grid-row:1 / 3}#msp-hoja .p-ar.h .p-ap{grid-column:2;grid-row:2;text-align:left}#msp-hoja .p-ar.h>:nth-child(4){grid-column:3;grid-row:1 / 3}' +
       // boton principal
       S + ' .p-x{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border:1px solid var(--ms-linea);border-radius:10px;background:#fff;font:600 13.5px ' + IN + ';cursor:pointer}' +
       S + ' .p-add,#msp-hoja .p-add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:0;padding:8px 16px;border:0;border-radius:10px;background:var(--ms-azul);color:#fff;font:700 16px ' + JK + ';line-height:1.2;letter-spacing:0;cursor:pointer;box-shadow:var(--ms-sb);text-align:center}' +
@@ -2242,7 +2244,8 @@ try {
     // ---------- hoja "¿Le sumás algo?" (una vez por sesión, solo si no sumó ningún accesorio) ----------
     var hoja = null, hojaPrev = null;
     function hojaVista() {
-      return porOrden(accOfrecidos().filter(function (a) { return a.cfg.hoja; })).slice(0, 3);
+      // El Pack Navidad ya trae Key Tag: no se ofrece de nuevo.
+      return porOrden(accOfrecidos().filter(function (a) { return a.cfg.hoja && !(est.k === 'kit' && a.cfg.k === 'keytag'); })).slice(0, 3);
     }
     function pintarHoja() {
       if (!hoja) return;
@@ -4203,7 +4206,8 @@ try {
       G: 'Collar con lugar para el localizador.',
       C: 'Para cargar la tarjeta sin cables.',
       T: 'Entra en cualquier billetera.',
-      L: 'Los accesorios se usan con un localizador.'
+      L: 'Los accesorios se usan con un localizador.',
+      LT: 'Para las llaves, la mochila o el auto.'
     },
     colores: { negro: '#111114', azul: '#1d4a9c', rosa: '#f2a7c3', rojo: '#d62d36', blanco: '#ffffff', gris: '#9aa0a8', verde: '#2e8b57', celeste: '#8ec9ee', amarillo: '#f2c94c', violeta: '#7a4fb5', marron: '#7a5230', naranja: '#ef8a2a' },
     porUso: { auto: 'F', llaves: 'K', 'mascota-perro': 'P', 'mascota-gato': 'G', billetera: 'T' },
@@ -4257,11 +4261,13 @@ try {
     '.msn-r .ah{display:block;margin-top:3px;font:600 12.5px/1.3 Inter,sans-serif;color:var(--ms-ok)}' +
     '.msn-r .ch{display:inline-block;max-width:100%;margin:0 0 4px;padding:2px 6px;border-radius:4px;background:var(--ms-lima);font:700 10px/14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}' +
     '.msn-r .msn-ac{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}' +
-    '.msn-st{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff}' +
-    '.msn-st button{display:grid;place-items:center;width:32px;height:31px;padding:0;border:0;background:none;color:var(--ms-azul);cursor:pointer}.msn-st button svg{width:14px;height:14px}.msn-st button[disabled]{opacity:.3;cursor:default}' +
+    '.msn-st{display:inline-flex;align-items:center;height:38px;box-sizing:border-box;border:1.5px solid var(--ms-linea-2);border-radius:10px;background:#fff}' +
+    '.msn-st button{display:grid;place-items:center;width:36px;height:35px;padding:0;border:0;background:none;color:var(--ms-azul);cursor:pointer}.msn-st button svg{width:14px;height:14px}.msn-st button[disabled]{opacity:.3;cursor:default}' +
     '.msn-st span{min-width:20px;text-align:center;font:600 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}' +
-    '.msn-r .qt{padding:3px 2px;border:0;background:none;font:500 12.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45);text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
+    '.msn-r .qt{min-height:32px;padding:6px 4px;border:0;background:none;font:500 12.5px/1.2 Inter,sans-serif;color:var(--ms-azul-45);text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
     '@media(hover:hover){.msn-r .qt:hover{color:var(--ms-azul)}.msn-st button:not([disabled]):hover{background:#f1f4f9}}' +
+    '.msn-os{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font:600 12.5px/1.3 Inter,sans-serif;color:var(--ms-azul)}.msn-os button{min-height:34px;padding:0 12px;border:1.5px solid var(--ms-azul);border-radius:8px;background:#fff;color:var(--ms-azul);font:700 13px/1 Inter,sans-serif;cursor:pointer}' +
+    'html.msn-on .msn-gratis{opacity:1!important;color:var(--ms-ok)!important;font-weight:700!important}' +
     '.msn-aviso{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--ms-lima);font:600 13.5px/1.35 Inter,sans-serif;color:var(--ms-azul)}.msn-aviso b{font-weight:800;font-variant-numeric:tabular-nums}' +
     '.msn-r.kit{margin:12px 0 4px;padding:12px;border:1.5px solid var(--ms-azul);border-radius:14px;background:#fff}' +
     '.msn-r .kim{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:3px}.msn-r .kim img{padding:1px}.msn-r .kim img:first-child{grid-row:span 2}' +
@@ -4387,27 +4393,36 @@ try {
     return R;
   }
 
-  /* Packs automáticos: si los mismos localizadores (o tarjetas) salen menos en packs, el carrito los cambia solo,
-     respetando cuántos son para iPhone y cuántos para Android. 4 = pack 3 + 1 suelto; 5 = pack 3 + pack 2.
-     Solo con los precios conocidos: si un renglón cuesta otra cosa, no se toca. */
+  /* Packs automáticos: los localizadores (y las tarjetas) del carrito quedan siempre en la combinación más barata,
+     respetando cuántos son para iPhone y cuántos para Android: 4 = pack 3 + 1 suelto; 5 = pack 3 + pack 2.
+     El + y el − de un pack suman o sacan de a una unidad. Solo con los precios conocidos: si un renglón cuesta otra
+     cosa, no se toca. */
   var PRE = { L: 49900, L2: 89900, L3: 111900, T: 59900, T2: 109900, T3: 139900 };
+  var OS_EQUIPO = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'iOS' : 'Android';
   function nomCel(i, a) { return !a ? i + ' iPhone' : !i ? a + ' Android' : i + ' iPhone y ' + a + ' Android'; }
-  function clavePack(l) { return l.k + '|' + (l.k === 'L' ? l.v : l.k === 'L2' || l.k === 'L3' ? l.vt : ''); }
-  function planPacks(ls, fam) {
-    var mias = ls.filter(function (l) { return l.k === fam || l.k === fam + '2' || l.k === fam + '3'; });
-    if (!mias.length) return null;
-    var us = [], hoy = 0, ok = true;
+  function famDe(k) { return /^[LT][23]?$/.test(k || '') ? k.charAt(0) : ''; }
+  function tamDe(k) { return k.length > 1 ? +k.charAt(1) : 1; }
+  function clavePack(l) { return l.k + '|' + (l.k === 'L' ? l.v : famDe(l.k) === 'L' ? l.vt : ''); }
+  // Unidades de un renglón: ['iOS', 'iOS', 'Android']; las tarjetas, ''. null si no se puede leer.
+  function unidadesDe(l) {
+    var t = tamDe(l.k), us = [], j;
+    if (famDe(l.k) === 'T') { for (j = 0; j < t; j++) us.push(''); return us; }
+    if (t === 1) return l.v ? [l.v] : null;
+    l.vt.replace(/(\d+)\s*(iphone|android)/gi, function (x, c, o) { for (j = 0; j < +c; j++) us.push(/iphone/i.test(o) ? 'iOS' : 'Android'); });
+    return us.length === t ? us : null;
+  }
+  // delta {os, n}: suma (n = 1) o saca (n = -1) una unidad antes de armar.
+  function planPacks(ls, fam, delta) {
+    var mias = ls.filter(function (l) { return famDe(l.k) === fam; }), us = [], hoy = 0, ok = true;
     mias.forEach(function (l) {
-      var t = l.k === fam ? 1 : +l.k.charAt(1), j;
-      if (Math.abs(l.unit - PRE[l.k]) > 1) ok = false;
+      var u = unidadesDe(l);
+      if (!u || Math.abs(l.unit - PRE[l.k]) > 1) { ok = false; return; }
       hoy += PRE[l.k] * l.q;
-      if (fam === 'T') { for (j = 0; j < t * l.q; j++) us.push(''); return; }
-      if (t === 1) { if (!l.v) ok = false; for (j = 0; j < l.q; j++) us.push(l.v); return; }
-      var n = 0;
-      l.vt.replace(/(\d+)\s*(iphone|android)/gi, function (x, c, o) { n += +c; for (j = 0; j < c * l.q; j++) us.push(/iphone/i.test(o) ? 'iOS' : 'Android'); });
-      if (n !== t) ok = false;
+      for (var j = 0; j < l.q; j++) us = us.concat(u);
     });
-    if (!ok) return null;
+    if (!ok || !mias.length) return null;
+    if (delta && delta.n > 0) us.push(delta.os);
+    if (delta && delta.n < 0) { var i = us.lastIndexOf(delta.os); if (i < 0) return null; us.splice(i, 1); }
     us.sort(function (x, y) { return (x === 'iOS' ? 0 : 1) - (y === 'iOS' ? 0 : 1); });
     var tam = [], r = us.length;
     for (; r >= 3; r -= 3) tam.push(3);
@@ -4420,42 +4435,45 @@ try {
       meta[k + '|' + v] = (meta[k + '|' + v] || 0) + 1;
       nuevo += PRE[k];
     });
-    return nuevo < hoy ? { mias: mias, meta: meta, ah: hoy - nuevo } : null;
+    return { mias: mias, meta: meta, ah: hoy - nuevo };
   }
-  var armando = false, firmaVista = '', firmaDesde = 0;
-  function avisoPack() {
-    try { var a = JSON.parse(sessionStorage.getItem('msn-pack-aviso') || 'null'); return a && Date.now() - a.t < 120000 ? a.ah : 0; } catch (e) { return 0; }
-  }
-  function vigilarPacks(ls) {
-    var firma = ls.map(function (l) { return l.id + ':' + l.q; }).join(',');
-    if (firma !== firmaVista) { firmaVista = firma; firmaDesde = Date.now(); return; }
-    if (armando || agregando || activos || ocupado || Date.now() - firmaDesde < 900 || typeof window.msCarrito !== 'function') return;
-    var planes = [planPacks(ls, 'L'), planPacks(ls, 'T')].filter(Boolean);
-    if (!planes.length) return;
-    var hechos = {};
-    try { hechos = JSON.parse(sessionStorage.getItem('msn-pack-hechos') || '{}'); } catch (e) { }
-    if (hechos[firma]) return;
-    hechos[firma] = 1;
-    try { sessionStorage.setItem('msn-pack-hechos', JSON.stringify(hechos)); } catch (e) { }
-    var upd = {}, adds = [], ah = 0;
+  function cambios(planes) {
+    var upd = {}, adds = [];
     planes.forEach(function (P) {
-      ah += P.ah;
+      var meta = {}, c;
+      for (c in P.meta) meta[c] = P.meta[c];
       P.mias.forEach(function (l) {
-        var c = clavePack(l), q = P.meta[c] || 0;
-        delete P.meta[c];
+        var q = meta[clavePack(l)] || 0;
+        delete meta[clavePack(l)];
         if (q !== l.q) upd[l.id] = q;
-        else if (q) l.igual = c;
       });
-      for (var c in P.meta) adds.push([c, P.meta[c]]);
+      for (c in meta) adds.push([c, meta[c]]);
     });
-    // El último paso tiene que ser un agregado: es el que redibuja el carrito lateral con todo.
-    if (!adds.length) {
-      var l0 = ls.filter(function (l) { return upd[l.id] > 0 || l.igual; })[0];
-      if (!l0) return;
-      adds.push([clavePack(l0), upd[l0.id] > 0 ? upd[l0.id] : l0.q]);
-      upd[l0.id] = 0;
+    return { upd: upd, adds: adds };
+  }
+  // Ahorro de los packs del carrito contra comprar las mismas unidades sueltas.
+  function ahorroPacks(ls) {
+    return ls.reduce(function (s, l) { var f = famDe(l.k); return f && l.k !== f ? s + l.q * (tamDe(l.k) * PRE[f] - PRE[l.k]) : s; }, 0);
+  }
+  function firmaDe(ls) { return ls.map(function (l) { return l.id + ':' + l.q; }).join(','); }
+  function avisoLeer() { try { return JSON.parse(sessionStorage.getItem('msn-pack-aviso') || 'null'); } catch (e) { return null; } }
+  function avisoPoner(a) { try { if (a) sessionStorage.setItem('msn-pack-aviso', JSON.stringify(a)); else sessionStorage.removeItem('msn-pack-aviso'); } catch (e) { } }
+  var armando = false, firmaVista = '', firmaDesde = 0;
+  function ejecutar(ls, C, modal, avisar) {
+    var ids = Object.keys(C.upd);
+    if (!C.adds.length) {
+      if (!ids.length) return;
+      if (ids.every(function (i) { return C.upd[i] === 0; })) {
+        borrarJuntos(ids, modal, [].filter.call(d.querySelectorAll('.msn-r[data-id]'), function (f) { return ids.indexOf(f.getAttribute('data-id')) >= 0; }));
+        return;
+      }
+      if (ids.length === 1) { cambiarQ(ids[0], C.upd[ids[0]], modal); return; }
+      // El último paso tiene que ser un agregado: es el que redibuja el carrito lateral con todo.
+      var l0 = ls.filter(function (l) { return C.upd[l.id] > 0; })[0];
+      C.adds.push([clavePack(l0), C.upd[l0.id]]);
+      C.upd[l0.id] = 0;
     }
-    var pasos = adds.map(function (a) {
+    var pasos = C.adds.map(function (a) {
       var k = a[0].split('|')[0], v = a[0].split('|')[1], p = [['add_to_cart', String(CFG.ids[k])]];
       if (v) p.push(['variation[0]', v]);
       p.push(['quantity', String(a[1])]);
@@ -4469,19 +4487,44 @@ try {
       cad = cad.then(function () { return fetch('/comprar/', { method: 'POST', body: fd(c), credentials: 'same-origin', redirect: 'manual' }); });
     });
     cad.then(function () {
+      if (!ids.length) return { success: true };
       var gr = (window.LS && window.LS.cart && window.LS.cart.grouped_items) || [];
-      var body = Object.keys(upd).map(function (i) {
+      var body = ids.map(function (i) {
         var kit = gr.some(function (g) { return g.is_kit && g.item_id == i; });
-        return (kit ? 'kit_quantities[' : 'quantity[') + i + ']=' + upd[i];
+        return (kit ? 'kit_quantities[' : 'quantity[') + i + ']=' + C.upd[i];
       }).join('&') + '&cart_page=' + (d.querySelector('#shoppingCartPage') ? 1 : 0);
       return fetch('/cart/update/', { method: 'POST', credentials: 'same-origin', body: body,
         headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' } }).then(function (r) { return r.json(); });
     }).then(function (j) {
       if (!j || !j.success) throw new Error('no se actualizó');
-      try { sessionStorage.setItem('msn-pack-aviso', JSON.stringify({ t: Date.now(), ah: ah })); } catch (e) { }
+      avisoPoner(avisar ? { pend: Date.now(), antes: firmaDe(ls) } : null);
       return window.msCarrito([pasos[pasos.length - 1]]);
     }).catch(function () { location.href = '/comprar/'; })
       .then(function () { armando = false; agregando = 0; programar(); });
+  }
+  // + y − de los renglones de localizadores y tarjetas: se rearma todo con una unidad más o menos.
+  function rearmar(ls, l, n, os, modal) {
+    var P = planPacks(ls, famDe(l.k), { os: os, n: n });
+    if (!P) return false;
+    ejecutar(ls, cambios([P]), modal, n > 0);
+    return true;
+  }
+  // Cuando lo agregado desde la ficha sale menos en packs, se arma solo (una vez por estado del carrito).
+  function vigilarPacks(ls) {
+    var firma = firmaDe(ls);
+    if (firma !== firmaVista) { firmaVista = firma; firmaDesde = Date.now(); return; }
+    if (armando || agregando || activos || ocupado || Date.now() - firmaDesde < 400 || typeof window.msCarrito !== 'function') return;
+    var av = avisoLeer();
+    if (av && av.pend) { if (firma !== av.antes) avisoPoner(Date.now() - av.pend < 30000 ? { firma: firma } : null); }
+    else if (av && av.firma !== firma) avisoPoner(null);
+    var planes = [planPacks(ls, 'L'), planPacks(ls, 'T')].filter(function (P) { return P && P.ah > 0; });
+    if (!planes.length) return;
+    var hechos = {};
+    try { hechos = JSON.parse(sessionStorage.getItem('msn-pack-hechos') || '{}'); } catch (e) { }
+    if (hechos[firma]) return;
+    hechos[firma] = 1;
+    try { sessionStorage.setItem('msn-pack-hechos', JSON.stringify(hechos)); } catch (e) { }
+    ejecutar(ls, cambios(planes), ls[0].modal, true);
   }
 
   /* Kit y extras: cuántos kits hay, qué unidades de cada renglón son del kit y cuánto vale cada parte */
@@ -4546,7 +4589,7 @@ try {
       '<a class="nm" href="' + esc(l.href) + '">' + esc(l.nom) + '</a>' + (vr ? '<span class="vr">' + esc(vr) + '</span>' : '') +
       (dto && pr <= 0 ? '<span class="pz" data-lista="0"><b>Gratis</b></span>' : precioFila(pr)) +
       (dto ? '<span class="ah">' + (pr <= 0 ? 'De regalo con el 3x2' : 'Ahorrás ' + plata(conTransf(dto))) + '</span>' : '') + '</div>' +
-      '<div class="msn-ac"><div class="msn-st"><button type="button" data-a="menos" aria-label="Uno menos"' + (q <= 1 && !l.kq ? ' disabled' : '') + '>' + MENOS + '</button>' +
+      '<div class="msn-ac"><div class="msn-st"><button type="button" data-a="menos" aria-label="Uno menos"' + (q <= 1 && !l.kq && !(famDe(l.k) && l.k.length > 1) ? ' disabled' : '') + '>' + MENOS + '</button>' +
       '<span>' + q + '</span><button type="button" data-a="mas" aria-label="Uno más">' + MAS + '</button></div>' +
       '<button type="button" class="qt" data-a="quitar">Quitar</button></div></div>';
   }
@@ -4562,7 +4605,7 @@ try {
     if (!lista) return false;
     var ml = ctx.querySelector('.msn-lista');
     if (!ml || ml.parentNode !== lista.parentNode) { if (ml) ml.remove(); ml = d.createElement('div'); ml.className = 'msn-lista'; lista.parentNode.insertBefore(ml, lista); }
-    var av = avisoPack();
+    var avs = avisoLeer(), av = avs && avs.firma === firmaDe(ls) ? ahorroPacks(ls) : 0;
     poner(ml, (av ? '<div class="msn-aviso" role="status">Lo armamos como pack: ahorrás <b>' + plata(conTransf(av)) + '</b></div>' : '') + (A.n ? filaKit(A) : '') +ls.filter(function (l) { return l.ex > 0; }).map(function (l) { return filaLinea(l, A.n > 0); }).join(''));
     ml.classList.toggle('ocupado', ocupado > 0);
     ctx.classList.add('msn-l');
@@ -4688,6 +4731,12 @@ try {
     var tr = despues(fila, 'msn-transf');
     poner(tr, '<span>Total por transferencia</span><b>' + plata(conTransf(prod) + envio) + '</b>');
     poner(despues(tr, 'msn-tnota', 'p'), 'Es 10% menos. Elegís cómo pagar en el próximo paso.');
+    // Con envío gratis, el "Calculalo para verlo" del tema confunde: dice Gratis (si el tema pone un precio, queda el suyo).
+    [].forEach.call(ctx.querySelectorAll('.cart-shipping-costs-price,.js-shipping-cost-empty'), function (e) {
+      var cur = e.textContent.trim();
+      if (prod >= CFG.envio && /calcul/i.test(cur)) { cambiar(e, 'Gratis'); e.classList.add('msn-gratis'); }
+      else if (prod < CFG.envio && cur === 'Gratis' && e.hasAttribute('data-msn-orig')) { texto(e, e.getAttribute('data-msn-orig')); e.removeAttribute('data-msn-orig'); e.classList.remove('msn-gratis'); }
+    });
   }
 
   /* Agregando: lo avisa carrito-lateral.js */
@@ -4735,7 +4784,7 @@ try {
       if (k === 'L' && S.L) return;
       var otro = false;
       if (PORTA.indexOf(k) >= 0) {
-        if (S[k]) { if (S.porta >= S.L) return; otro = true; }
+        if (S[k]) return;
       } else if (S[k]) return;
       c.push({ t: 'acc', k: k, otro: otro });
     }
@@ -4746,6 +4795,7 @@ try {
       acce('T');
     } else if (S.tarjeta) {
       acce('C'); acce('L');
+      if (c.length && c[c.length - 1].k === 'L' && !S.porta) c[c.length - 1].r = 'LT';
     } else acce('L');
     return c;
   }
@@ -4762,7 +4812,7 @@ try {
         if (x.t === 'x2') {
           var v = ok.filter(function (z) { return z.option0 === x.v; })[0];
           if (v && (v.stock == null || v.stock >= x.falta)) { out.push({ t: 'x2', v: v, falta: x.falta, total: precio(v) * 2, unit: precio(v) }); x2 = true; }
-        } else if (ok.length) out.push({ t: 'acc', k: x.k, vs: ok, otro: x.otro });
+        } else if (ok.length) out.push({ t: 'acc', k: x.k, vs: ok, otro: x.otro, r: x.r });
         return sig();
       });
     }
@@ -4833,7 +4883,7 @@ try {
     } else {
       var vs = r.vs, pref = CFG.preferida[r.k], v0 = vs.filter(function (z) { return z.option0 === pref; })[0] || vs[0];
       nom = CFG.nombres[r.k];
-      ayuda = r.otro ? 'Para el localizador que te queda sin accesorio.' : CFG.razones[r.k];
+      ayuda = r.otro ? 'Para el localizador que te queda sin accesorio.' : CFG.razones[r.r || r.k];
       precioTxt = plata(conTransf(precio(v0))) + '<small>' + plata(precio(v0)) + ' con tarjeta</small>'; img = v0.image_url;
       var col = vs.every(function (z) { return z.option0 && !z.option1 && CFG.colores[String(z.option0).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')]; });
       if (vs.length > 1 && col) {
@@ -4891,6 +4941,22 @@ try {
         xs.forEach(function (x) { if (x[1] > 0) cambiarQ(x[0], x[1], !!x[2]); });
       } else {
         var id = r.getAttribute('data-id'), q = +r.getAttribute('data-q'), ex = +r.getAttribute('data-ex'), m = r.getAttribute('data-m') === '1';
+        if (a !== 'quitar' && !armando && !enCola[id]) {
+          var lsR = [], lr;
+          try { lsR = leer(r.closest('.msn-c') || d); } catch (er) { }
+          lr = lsR.filter(function (x) { return x.id === id; })[0];
+          if (lr && famDe(lr.k) && q === ex) {
+            var us = unidadesDe(lr) || [], tipos = us.filter(function (x, i) { return us.indexOf(x) === i; });
+            var os = a === 'sacar' ? ac.getAttribute('data-os') : tipos.length === 1 ? tipos[0] : a === 'mas' ? OS_EQUIPO : null;
+            if (os === null) {
+              var tx = r.querySelector('.tx');
+              if (tx && !tx.querySelector('.msn-os')) tx.insertAdjacentHTML('beforeend', '<div class="msn-os">¿Cuál sacamos?<button type="button" data-a="sacar" data-os="iOS">iPhone</button><button type="button" data-a="sacar" data-os="Android">Android</button></div>');
+              return;
+            }
+            if (rearmar(lsR, lr, a === 'mas' ? 1 : -1, os, m)) return;
+          }
+          if (a === 'sacar') return;
+        }
         var kq = q - ex, base = pend[id] != null ? pend[id] : q;
         var nq = a === 'mas' ? base + 1 : a === 'menos' ? base - 1 : kq;
         if (a === 'menos' && nq < Math.max(kq, 1)) return;

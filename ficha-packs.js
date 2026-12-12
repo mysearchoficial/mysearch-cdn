@@ -441,6 +441,8 @@
       S + ' .p-qt button:disabled,#msp-hoja .p-qt button:disabled{color:var(--ms-a45);cursor:default}' +
       S + ' .p-qt output,#msp-hoja .p-qt output{display:block;min-width:36px;text-align:center;font:700 15px ' + JK + ';color:var(--ms-azul)}' +
       S + ' .p-ar.h,#msp-hoja .p-ar.h{grid-template-columns:48px minmax(0,1fr) auto auto;cursor:default}' +
+      // En la hoja el botón Sumar es ancho: el precio va abajo del nombre para que no se pisen.
+      '#msp-hoja .p-ar.h{grid-template-columns:48px minmax(0,1fr) auto}#msp-hoja .p-ar.h .p-ai{grid-row:1 / 3}#msp-hoja .p-ar.h .p-ap{grid-column:2;grid-row:2;text-align:left}#msp-hoja .p-ar.h>:nth-child(4){grid-column:3;grid-row:1 / 3}' +
       // boton principal
       S + ' .p-x{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border:1px solid var(--ms-linea);border-radius:10px;background:#fff;font:600 13.5px ' + IN + ';cursor:pointer}' +
       S + ' .p-add,#msp-hoja .p-add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:0;padding:8px 16px;border:0;border-radius:10px;background:var(--ms-azul);color:#fff;font:700 16px ' + JK + ';line-height:1.2;letter-spacing:0;cursor:pointer;box-shadow:var(--ms-sb);text-align:center}' +
@@ -878,7 +880,8 @@
     // ---------- hoja "¿Le sumás algo?" (una vez por sesión, solo si no sumó ningún accesorio) ----------
     var hoja = null, hojaPrev = null;
     function hojaVista() {
-      return porOrden(accOfrecidos().filter(function (a) { return a.cfg.hoja; })).slice(0, 3);
+      // El Pack Navidad ya trae Key Tag: no se ofrece de nuevo.
+      return porOrden(accOfrecidos().filter(function (a) { return a.cfg.hoja && !(est.k === 'kit' && a.cfg.k === 'keytag'); })).slice(0, 3);
     }
     function pintarHoja() {
       if (!hoja) return;
