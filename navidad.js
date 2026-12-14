@@ -1,8 +1,9 @@
 /* My Search · Navidad: sello "Ideal para regalar" y aviso de fecha límite (version nueva).
    Corre solo con window.msNuevo (html.msnuevo). Se apaga solo desde el 01/01/2027 00:00 (hora argentina).
    - Sello: en las 7 fichas (debajo del titulo) y en las tarjetas "Elegí el tuyo" de la portada. En los accesorios de la portada no va.
-   - Aviso: APAGADO por defecto. Con window.msNavidad = { antes: 'AAAA-MM-DD' } en el sello, muestra "Pedí antes del jueves 18/12
-     y llega antes de Navidad" debajo del boton de compra y en el carrito (lateral y /comprar/), hasta las 23:59 de ese dia.
+   - Aviso: debajo del boton de compra y en el carrito (lateral y /comprar/), hasta las 23:59 del dia "antes".
+     Sin fecha que se pueda asegurar, va el texto fijo de AVISO. Con window.msNavidad = { antes: 'AAAA-MM-DD' } en el sello
+     y sin "texto", dice "Pedí antes del jueves 18/12 y llega antes de Navidad".
    - Falla abierta: el CSS solo aplica con html.msnv-on, que se pone cuando ya se inserto algo. Si algo falla, se saca lo insertado.
    Para probar fechas: window.msAhora = <ms> antes del script. */
 !function () {
@@ -34,8 +35,9 @@
   st.textContent = css;
 
   // Texto del aviso, o '' si esta apagado, mal escrito o la fecha ya paso (en hora argentina)
+  var AVISO = { antes: '2026-12-20', texto: 'Comprá hoy para que llegue antes de Navidad' };
   function aviso() {
-    var c = window.msNavidad;
+    var c = window.msNavidad || AVISO;
     if (!c || typeof c.antes !== 'string') return '';
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.antes);
     if (!m) return '';
@@ -44,6 +46,7 @@
     if (f.getUTCFullYear() !== y || f.getUTCMonth() !== mes - 1 || f.getUTCDate() !== dia) return '';
     var hoy = new Date(ahora() - 3 * 3600000).toISOString().slice(0, 10);
     if (hoy > c.antes) return '';
+    if (typeof c.texto === 'string') return c.texto;
     return 'Pedí antes del ' + DIAS[f.getUTCDay()] + ' ' + (dia < 10 ? '0' + dia : dia) + '/' + (mes < 10 ? '0' + mes : mes) + ' y llega antes de Navidad';
   }
 

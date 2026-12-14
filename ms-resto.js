@@ -1543,7 +1543,11 @@ try {
       if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iOS';
       return 'Android';
     }
-    var est = { k: kitVigente() ? 'kit' : '3', os: detectarOs(), mezcla: false, mix: [], accs: {}, mas: false, agregando: false, error: false };
+    // Desde una compu no se sabe qué celular tiene: lo elige antes de agregar (est.os queda solo para el stock).
+    function esCelu() {
+      return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    var est = { k: kitVigente() ? 'kit' : '3', os: detectarOs(), osOk: esCelu(), mezcla: false, mix: [], accs: {}, mas: false, agregando: false, error: false };
     var ACC = {};
 
     function pk() { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].k === est.k) return PACKS[i]; return PACKS[0]; }
@@ -1593,7 +1597,7 @@ try {
       return o;
     }
     function osTexto() {
-      var l = osLista(); if (!l.length) return '';
+      var l = osLista(); if (!l.length || !est.osOk) return '';
       var c = cuenta(l), vivos = OSV.filter(function (o) { return c[o] > 0; });
       if (vivos.length === 1) return osNombre(vivos[0]);
       return vivos.map(function (o) { return c[o] + ' ' + osNombre(o); }).join(', ');
@@ -1829,6 +1833,7 @@ try {
       '#msp-hoja .p-gr{display:block;width:36px;height:4px;margin:0 auto 14px;border-radius:2px;background:var(--ms-linea2)}' +
       '#msp-hoja .p-hs{margin:0 40px 4px 0;font:600 14px ' + IN + ';color:var(--ms-a70)}' +
       '#msp-hoja .p-ht{margin:0 40px 14px 0;font:800 20px ' + JK + '}' +
+      '#msp-hoja .p-herr{margin:0 0 10px;color:#a3121c;font:600 13px ' + IN + '}#msp-hoja .p-herr:empty{display:none}' +
       '#msp-hoja .p-x2{position:absolute;right:8px;top:14px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border:0;background:none;color:var(--ms-a70);cursor:pointer}' +
       '#msp-hoja .p-hl{margin:0}' +
       '#msp-hoja .p-su{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:84px;height:36px;margin:0;padding:0 12px;border:1px solid var(--ms-linea2);border-radius:10px;background:#fff;color:var(--ms-azul);font:600 13.5px ' + IN + ';cursor:pointer}' +
@@ -1937,28 +1942,30 @@ try {
         for (var i = 0; i < n; i++) s += '<div class="p-u"><span>Localizador ' + (i + 1) + '</span>' + botonesOs('mos', est.mix[i], i) + '</div>';
         return s + '<button type="button" class="p-lk l" data-act="unica" data-f="unica">' + IC.chevI + 'Mismo celular para todos</button>';
       }
-      return '<p class="p-ql">¿Qué celular usás?</p>' + botonesOs('os', est.os, -1) +
+      return '<p class="p-ql">¿Qué celular usás?</p>' + botonesOs('os', est.osOk ? est.os : '', -1) +
         (n > 1 && hayTotal(n) && OSV.every(function (o) { return cap(o) > 0; }) ? '<button type="button" class="p-lk l" data-act="cada" data-f="cada">¿iPhone y Android en casa? Elegí uno por uno' + IC.chev + '</button>' : '');
     }
     function nomOpcion(c, x) { if (c.os) for (var i = 0; i < CFG.os.length; i++) if (CFG.os[i][0] === x) return CFG.os[i][1]; return x; }
     function htmlControlVar(c, i, nom, vals, v, modo) {
       var f = modo + 'var' + c.k + i, s = '';
+      // El talle no se da por elegido: hasta que lo toque no aparece marcado y no deja agregar.
+      var vi = nom === 'Talle' && accSel(c.k)[i] === undefined ? null : v.o[i];
       var colores = nom === 'Color' && vals.every(function (x) { return COLORES[x]; });
       if (c.os && vals.length === 2) {
-        s = '<div class="p-vr"><span class="p-vl">Celular</span><div class="p-seg s" data-sel="' + vals.indexOf(v.o[i]) + '" role="group" aria-label="Celular">' + vals.map(function (x) {
-          return '<button type="button" data-act="varb" data-k="' + c.k + '" data-i="' + i + '" data-v="' + esc(x) + '" data-f="' + f + esc(x) + '" aria-pressed="' + (v.o[i] === x ? 'true' : 'false') + '">' + esc(nomOpcion(c, x)) + '</button>';
+        s = '<div class="p-vr"><span class="p-vl">Celular</span><div class="p-seg s" data-sel="' + vals.indexOf(vi) + '" role="group" aria-label="Celular">' + vals.map(function (x) {
+          return '<button type="button" data-act="varb" data-k="' + c.k + '" data-i="' + i + '" data-v="' + esc(x) + '" data-f="' + f + esc(x) + '" aria-pressed="' + (vi === x ? 'true' : 'false') + '">' + esc(nomOpcion(c, x)) + '</button>';
         }).join('') + '</div></div>';
       } else if (colores) {
         s = '<div class="p-vr"><span class="p-vl">' + esc(nom) + '</span>' + vals.map(function (x) {
-          return '<button type="button" class="p-sw" data-act="varb" data-k="' + c.k + '" data-i="' + i + '" data-v="' + esc(x) + '" data-f="' + f + esc(x) + '" aria-label="' + esc(x) + '" title="' + esc(x) + '" aria-pressed="' + (v.o[i] === x ? 'true' : 'false') + '" style="background:' + COLORES[x] + '"></button>';
-        }).join('') + '<span class="p-vn">' + esc(v.o[i] || '') + '</span></div>';
+          return '<button type="button" class="p-sw" data-act="varb" data-k="' + c.k + '" data-i="' + i + '" data-v="' + esc(x) + '" data-f="' + f + esc(x) + '" aria-label="' + esc(x) + '" title="' + esc(x) + '" aria-pressed="' + (vi === x ? 'true' : 'false') + '" style="background:' + COLORES[x] + '"></button>';
+        }).join('') + '<span class="p-vn">' + esc(vi || '') + '</span></div>';
       } else if (vals.length <= 4) {
         s = '<div class="p-vr"><span class="p-vl">' + esc(nom) + '</span>' + vals.map(function (x) {
-          return '<button type="button" class="p-tl" data-act="varb" data-k="' + c.k + '" data-i="' + i + '" data-v="' + esc(x) + '" data-f="' + f + esc(x) + '" aria-pressed="' + (v.o[i] === x ? 'true' : 'false') + '">' + esc(nomOpcion(c, x)) + '</button>';
+          return '<button type="button" class="p-tl" data-act="varb" data-k="' + c.k + '" data-i="' + i + '" data-v="' + esc(x) + '" data-f="' + f + esc(x) + '" aria-pressed="' + (vi === x ? 'true' : 'false') + '">' + esc(nomOpcion(c, x)) + '</button>';
         }).join('') + '</div>';
       } else {
-        s = '<label class="p-vr"><span class="p-vl">' + esc(nom) + '</span><select class="p-se" data-act="var" data-k="' + c.k + '" data-i="' + i + '" data-f="' + f + '">' + vals.map(function (x) {
-          return '<option value="' + esc(x) + '"' + (v.o[i] === x ? ' selected' : '') + '>' + esc(nomOpcion(c, x)) + '</option>';
+        s = '<label class="p-vr"><span class="p-vl">' + esc(nom) + '</span><select class="p-se" data-act="var" data-k="' + c.k + '" data-i="' + i + '" data-f="' + f + '">' + (vi === null ? '<option value="" selected disabled>Elegí</option>' : '') + vals.map(function (x) {
+          return '<option value="' + esc(x) + '"' + (vi === x ? ' selected' : '') + '>' + esc(nomOpcion(c, x)) + '</option>';
         }).join('') + '</select></label>';
       }
       return s;
@@ -2031,7 +2038,7 @@ try {
       elAdd.disabled = est.agregando || sinActual; elAdd.setAttribute('aria-busy', est.agregando ? 'true' : 'false');
       elAdd.classList.toggle('p-off', sinActual);
       elAdd.innerHTML = sinActual ? 'Sin stock' : est.agregando ? IC.spin + 'Agregando' : esc(etiqueta());
-      var msg = est.error ? '<p class="p-err">' + (est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : est.error === 'lento' ? 'Está tardando un poco más de lo normal, ya lo estamos agregando…' : est.error === 'tope' ? 'No pudimos agregarlo. Probá de nuevo o escribinos por <a href="https://wa.me/5493816155468" target="_blank" rel="noopener">WhatsApp</a>' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
+      var msg = est.error ? '<p class="p-err">' + (est.error === 'os' ? 'Elegí si es para iPhone o Android' : est.error === 'talle' ? 'Elegí el talle del collar' : est.error === 'kit' ? 'No pudimos agregar todo el kit, revisá el carrito' : est.error === 'lento' ? 'Está tardando un poco más de lo normal, ya lo estamos agregando…' : est.error === 'tope' ? 'No pudimos agregarlo. Probá de nuevo o escribinos por <a href="https://wa.me/5493816155468" target="_blank" rel="noopener">WhatsApp</a>' : 'No pudimos agregarlo, probá de nuevo') + '</p>' : '';
       ponerHtml(elErr, msg);
       ponerHtml(elU, htmlFilas());
       var nom = nombreBarra() + textoAcc();
@@ -2087,6 +2094,7 @@ try {
       if (b && root.contains(b)) {
         var a = b.getAttribute('data-act'), v = b.getAttribute('data-v'), i = +b.getAttribute('data-i');
         if (b.disabled) return;
+        if (a === 'os' || a === 'mos' || a === 'cada' || a === 'unica') est.osOk = true;
         if (a === 'os') { est.os = v; est.mezcla = false; }
         else if (a === 'mos') { est.mix[i] = v; }
         else if (a === 'cada') { est.mezcla = true; est.mix = repartir(Math.max(2, nLoc(est.k)), est.os); }
@@ -2207,9 +2215,24 @@ try {
         var kc = root.querySelector('[data-c="kit"]'); if (kc) kc.remove();
         PACKS = PACKS.filter(function (x) { return x.k !== 'kit'; }); est.k = '3'; pintar(); return;
       }
+      if (falta()) return;
       var abrio = false;
       try { abrio = ofrecerHoja(); } catch (e) { abrio = false; cerrarHoja(true); }
       if (!abrio) agregarYa();
+    }
+    function faltaTalle() {
+      return accActivos().some(function (a) {
+        return a.cfg.props.some(function (nom, i) { return nom === 'Talle' && accSel(a.clave)[i] === undefined && accValores(a.clave, i).length > 1; });
+      });
+    }
+    // Lo que falta elegir antes de agregar: se avisa al lado del botón y se lleva la vista al selector.
+    function falta() {
+      var e = nLoc(est.k) && !est.osOk ? 'os' : faltaTalle() ? 'talle' : '';
+      if (!e) return false;
+      est.error = e; pintar();
+      var n = root.querySelector(e === 'os' ? '.p-c.on .p-seg' : '.p-ar.on .p-vs');
+      if (n && n.scrollIntoView) try { n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { }
+      return true;
     }
     function agregarYa() {
       if (est.agregando || sinStock(est.k)) return;
@@ -2254,6 +2277,7 @@ try {
     function pintarHoja() {
       if (!hoja) return;
       ponerHtml(hoja.querySelector('.p-hl'), hojaVista().map(function (a) { return htmlFila(a, 'hoja'); }).join(''));
+      var m = hoja.querySelector('.p-herr'); if (m && m.textContent && !faltaTalle()) m.textContent = '';
     }
     function cerrarHoja(sinAgregar) {
       if (!hoja) return;
@@ -2269,7 +2293,14 @@ try {
       try { Object.keys(est.accs).forEach(function (k) { est.accs[k].on = false; }); guardarUso(); } catch (e) {}
       cerrarHoja(); agregarYa();
     }
-    function sumarHoja() { cerrarHoja(); agregarYa(); }
+    function sumarHoja() {
+      if (faltaTalle()) {
+        var m = hoja && hoja.querySelector('.p-herr');
+        if (m) m.textContent = 'Elegí el talle del collar';
+        return;
+      }
+      cerrarHoja(); agregarYa();
+    }
     function resumenHoja() {
       var k = est.k, x = k === 'kit' ? 'Pack Navidad' : nombre(+k), o = osTexto();
       return x + (o ? ' · ' + o : '');
@@ -2285,7 +2316,7 @@ try {
       hoja = d.createElement('div');
       hoja.id = 'msp-hoja'; hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-modal', 'true'); hoja.setAttribute('aria-label', '¿Le sumás algo?');
       hoja.innerHTML = '<div class="p-bg" data-hoja="no"></div><div class="p-sh"><button type="button" class="p-x2" data-hoja="no" aria-label="Cerrar">' + IC.cruz + '</button><span class="p-gr"></span>' +
-        '<p class="p-hs">' + esc(resumenHoja()) + '</p><p class="p-ht">¿Le sumás algo?</p><div class="p-hl"></div>' +
+        '<p class="p-hs">' + esc(resumenHoja()) + '</p><p class="p-ht">¿Le sumás algo?</p><div class="p-hl"></div><p class="p-herr" role="alert"></p>' +
         '<button type="button" class="p-add" data-hoja="si">Agregar al carrito</button><button type="button" class="p-lk p-no" data-hoja="no">No, gracias</button></div>';
       hoja.addEventListener('click', function (e) {
         var t = e.target, b = t.closest && t.closest('[data-hoja],[data-act]');
@@ -5391,8 +5422,9 @@ try {
 /* My Search · Navidad: sello "Ideal para regalar" y aviso de fecha límite (version nueva).
    Corre solo con window.msNuevo (html.msnuevo). Se apaga solo desde el 01/01/2027 00:00 (hora argentina).
    - Sello: en las 7 fichas (debajo del titulo) y en las tarjetas "Elegí el tuyo" de la portada. En los accesorios de la portada no va.
-   - Aviso: APAGADO por defecto. Con window.msNavidad = { antes: 'AAAA-MM-DD' } en el sello, muestra "Pedí antes del jueves 18/12
-     y llega antes de Navidad" debajo del boton de compra y en el carrito (lateral y /comprar/), hasta las 23:59 de ese dia.
+   - Aviso: debajo del boton de compra y en el carrito (lateral y /comprar/), hasta las 23:59 del dia "antes".
+     Sin fecha que se pueda asegurar, va el texto fijo de AVISO. Con window.msNavidad = { antes: 'AAAA-MM-DD' } en el sello
+     y sin "texto", dice "Pedí antes del jueves 18/12 y llega antes de Navidad".
    - Falla abierta: el CSS solo aplica con html.msnv-on, que se pone cuando ya se inserto algo. Si algo falla, se saca lo insertado.
    Para probar fechas: window.msAhora = <ms> antes del script. */
 !function () {
@@ -5424,8 +5456,9 @@ try {
   st.textContent = css;
 
   // Texto del aviso, o '' si esta apagado, mal escrito o la fecha ya paso (en hora argentina)
+  var AVISO = { antes: '2026-12-20', texto: 'Comprá hoy para que llegue antes de Navidad' };
   function aviso() {
-    var c = window.msNavidad;
+    var c = window.msNavidad || AVISO;
     if (!c || typeof c.antes !== 'string') return '';
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.antes);
     if (!m) return '';
@@ -5434,6 +5467,7 @@ try {
     if (f.getUTCFullYear() !== y || f.getUTCMonth() !== mes - 1 || f.getUTCDate() !== dia) return '';
     var hoy = new Date(ahora() - 3 * 3600000).toISOString().slice(0, 10);
     if (hoy > c.antes) return '';
+    if (typeof c.texto === 'string') return c.texto;
     return 'Pedí antes del ' + DIAS[f.getUTCDay()] + ' ' + (dia < 10 ? '0' + dia : dia) + '/' + (mes < 10 ? '0' + mes : mes) + ' y llega antes de Navidad';
   }
 
