@@ -656,6 +656,18 @@
     return n;
   }
 
+  // "Medios de envío" arranca abierto: se ve el campo del CP sin tocar el "+". Una sola vez por bloque: si lo cierra, queda cerrado.
+  function envioAbierto(ctx) {
+    var ac = ctx.querySelector('.js-toggle-shipping');
+    if (!ac || ac.hasAttribute('data-msn-ab')) return;
+    ac.setAttribute('data-msn-ab', '');
+    var c = ac.querySelector('.js-accordion-content'), on = ac.querySelector('.js-accordion-toggle-active'), off = ac.querySelector('.js-accordion-toggle-inactive');
+    if (!c || c.style.display !== 'none') return;
+    c.style.display = 'block';
+    if (on) on.style.display = '';
+    if (off) off.style.display = 'none';
+  }
+
   function pintarLlena(ctx, ls, S) {
     var tot = ctx.querySelector('.js-cart-total');
     var total = num(tot.textContent);
@@ -669,6 +681,7 @@
       metas(ctx, prod);
       totales(ctx, tot, prod, envio);
     } else { quitarLista(ctx); sacar(ctx, '.msn-meta,.msn-transf,.msn-tnota'); }
+    envioAbierto(ctx);
     var seg = [].filter.call(ctx.querySelectorAll('a.js-modal-close.btn-link'), function (x) { return !x.classList.contains('msn-h'); })[0];
     cambiar(seg, 'Seguir comprando');
     encabezado(ctx, ls.reduce(function (n, l) { return n + l.q; }, 0));
