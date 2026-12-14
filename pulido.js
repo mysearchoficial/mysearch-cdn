@@ -41,6 +41,8 @@
     N + 'footer.js-footer{margin-top:0;padding-top:48px;border:0;background:#13294b;color:rgba(255,255,255,.72)}' +
     N + 'footer .h4,' + N + 'footer .js-accordion-toggle-mobile .h4{color:#fff!important;font:700 15px/1.3 ' + JK + '!important;margin:0 0 14px!important;padding:0!important}' +
     N + 'footer a,' + N + 'footer .footer-menu-link,' + N + 'footer .contact-link{color:rgba(255,255,255,.72)!important;transition:color .16s}' +
+    /* en celu, links y desplegables del tamaño de un dedo */
+    '@media(max-width:767px){' + N + 'footer .footer-menu-link,' + N + 'footer .contact-link{display:inline-flex;align-items:center;min-height:32px}' + N + 'footer .js-accordion-toggle-mobile{min-height:44px}}' +
     N + 'footer .footer-menu-item{margin:0 0 10px;font:400 14px/1.45 Inter,sans-serif;color:rgba(255,255,255,.72)}' +
     N + 'footer .list,' + N + 'footer .contact-info{margin:0;padding:0}' +
     '@media(hover:hover){' + N + 'footer a:hover{color:#fff!important}}' +

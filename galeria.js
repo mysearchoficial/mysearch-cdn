@@ -113,10 +113,14 @@
     f = sl.querySelector('iframe[data-src]');
     return f && f.getAttribute('data-src');
   }
+  /* miniaturas propias, livianas: la de YouTube es de 1080x1920 */
+  var MINI = { '-1bADc4OJhk': 1, 'Bn510IFfQjM': 1 };
+  var MINI_URL = 'https://cdn.jsdelivr.net/gh/mysearchoficial/mysearch-cdn@779766722b8c0577f6d317e957bba980cfd6920f/img/desc/';
   function miniaturas(el) {
     [].forEach.call(el.querySelectorAll('.js-product-video-slide'), function (sl) {
       /* fuera del grupo de la ampliación: ahí la miniatura salía recortada */
       [].forEach.call(sl.querySelectorAll('[data-fancybox]'), function (a) { a.removeAttribute('data-fancybox'); });
+      [].forEach.call(sl.querySelectorAll('a'), function (a) { if (!a.getAttribute('aria-label')) a.setAttribute('aria-label', 'Ver el video'); });
       var y = ytId(sl), im = sl.querySelector('img.video-image');
       if (!y || !im) return;
       var p = new Image();
@@ -124,7 +128,7 @@
         if (p.naturalWidth > p.naturalHeight * 1.2) return;
         im.removeAttribute('srcset'); im.setAttribute('data-src', p.src); im.src = p.src; im.style.display = '';
       };
-      p.src = 'https://img.youtube.com/vi/' + y + '/oardefault.jpg';
+      p.src = MINI[y] ? MINI_URL + 'yt-' + y + '.webp' : 'https://img.youtube.com/vi/' + y + '/oardefault.jpg';
     });
   }
   var capa, foco;
