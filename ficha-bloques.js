@@ -701,8 +701,8 @@
   "foto": "https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-matias-franco.jpg",
   "como": {
    "loc": {
-    "img43": "https://media.mysearchoficial.com/explica/como-funciona-loc-43.webp?v=2",
-    "img11": "https://media.mysearchoficial.com/explica/como-funciona-loc-11.webp?v=2",
+    "img43": (window.msViaje ? window.msViaje.img + 'como-loc-43.webp' : "https://media.mysearchoficial.com/explica/como-funciona-loc-43.webp?v=2"),
+    "img11": (window.msViaje ? window.msViaje.img + 'como-loc-11.webp' : "https://media.mysearchoficial.com/explica/como-funciona-loc-11.webp?v=2"),
     "alt": "El localizador emite una señal Bluetooth, cualquier celular que pasa cerca avisa dónde está, de forma anónima, y vos lo ves en tu mapa",
     "t": "¿Cómo sabe dónde está?",
     "x": [

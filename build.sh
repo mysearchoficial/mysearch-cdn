@@ -22,7 +22,7 @@ salida=ms.js
   encabezar
   echo "window.msPrimero = function () {"
   echo "window.msPrimero = null;"
-  modulos nuevo-flag.js sin-popup.js tira-acc.js huecos.js encabezado.js portadas.js home-nueva.js navidad-portada.js
+  modulos nuevo-flag.js viaje.js sin-popup.js tira-acc.js huecos.js encabezado.js portadas.js home-nueva.js viaje-home.js
   echo "};"
   echo "if (location.pathname === '/' || location.pathname === '') window.msPrimero();"
 } > "$salida"
@@ -31,5 +31,5 @@ salida=ms-resto.js
 {
   encabezar
   echo "if (window.msPrimero) window.msPrimero();"
-  modulos faq-plegable.js paginas.js contacto.js carrito-lateral.js autopack-tarjeta.js transf-carrito.js accesorios.js galeria.js ficha-packs.js ficha-bloques.js ficha-videos.js carrito-nuevo.js pulido.js navidad.js navidad-deco.js navidad-fx.js navidad-regalo.js
+  modulos faq-plegable.js paginas.js contacto.js carrito-lateral.js autopack-tarjeta.js transf-carrito.js accesorios.js galeria.js ficha-packs.js ficha-bloques.js ficha-videos.js carrito-nuevo.js pulido.js viaje-ficha.js viaje-regalo.js
 } > "$salida"

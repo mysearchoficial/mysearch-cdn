@@ -3,8 +3,7 @@
    carrusel · franja de confianza · Elegí el tuyo (Localizador y Tarjeta) · franja del Kit · accesorios · ¿Qué querés cuidar? (videos) ·
    reseñas · preguntas frecuentes · Matías y Franco · (Instagram, fuera del contenedor).
    Precios, fotos y enlaces se leen de las tarjetas nativas de "productos destacados"; lo que no está en la página va en CFG.
-   Falla abierta: la clase html.mshn-on (que oculta lo repetido y reordena) se pone recién cuando todo se dibujó bien.
-   Para probar fechas: window.msAhora = <ms> antes del script. */
+   Falla abierta: la clase html.mshn-on (que oculta lo repetido y reordena) se pone recién cuando todo se dibujó bien. */
 !function () {
   if (!window.msNuevo) return;
   if (location.pathname !== '/' && location.pathname !== '') return;
@@ -19,7 +18,7 @@
     resenas: '4,8 · 467 reseñas',
     envioDesde: 95000,
     transf: 0.10,
-    kit: { precio: 149800, hasta: '2026-12-31T23:59:59-03:00', locs: 2, tarjs: 2, keytags: 2 },
+    kit: { precio: 149800, locs: 2, tarjs: 2, keytags: 2 },
     pack3: { loc: 111900, tarj: 139900 },
     // Solo si la tarjeta nativa no trae el dato.
     precios: { loc: 49900, tarj: 59900, keytag: 6900 },
@@ -284,15 +283,14 @@
   }
 
   function kit(L, T, K) {
-    var hasta = Date.parse(CFG.kit.hasta), ahora = +window.msAhora || Date.now();
-    if (window.msBF === 0 || window.msBF === false || ahora > hasta) return null;
+    if (!window.msViaje) return null;
     var base = CFG.kit.locs * L.p + CFG.kit.tarjs * T.p + CFG.kit.keytags * (K ? K.p : CFG.precios.keytag);
     var pct = Math.round((base - CFG.kit.precio) / base * 100);
     var tr = Math.round(CFG.kit.precio * (1 - CFG.transf));
     function cu(p) { return '<i' + (p && p.i ? ' style="background-image:url(' + esc(p.i) + ')"' : '') + '></i>'; }
     var s = d.createElement('section');
     s.id = 'mshn-kit';
-    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Pack Navidad</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis' + (CFG.kit.precio >= 145000 ? ' · 3 cuotas' : '') + '</span></div>' +
+    s.innerHTML = '<div class="mshn-k" data-precio="' + CFG.kit.precio + '" data-tr="' + tr + '" data-ahorro="' + (Math.round(base * (1 - CFG.transf)) - tr) + '" data-pct="' + pct + '"><div class="bn"><span>Kit Viaje</span><span>' + svg('truck', 14, 1.75) + 'Envío gratis' + (CFG.kit.precio >= 145000 ? ' · 3 cuotas' : '') + '</span></div>' +
       '<div class="bd"><div class="t"><b>Pack: ' + CFG.kit.locs + ' localizadores + ' + CFG.kit.tarjs + ' tarjetas + ' + CFG.kit.keytags + '&nbsp;Key&nbsp;Tag</b>' +
       '<span><strong>' + money(tr) + '</strong> por transferencia' + (pct > 0 ? ' · ' + pct + '% menos que por separado' : '') + '</span></div>' +
       '<div class="cx" aria-hidden="true">' + cu(L) + '<u>+</u>' + cu(T) + '<u>+</u>' + cu(K) + '</div>' +

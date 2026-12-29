@@ -10,7 +10,7 @@
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement, B = d.body;
   if (!B || d.getElementById('mspu-css')) return;
-  var KIT = { precio: 149800, transf: .9, hasta: '2026-12-31T23:59:59-03:00', url: '/productos/localizador-mysearch/', img: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp' };
+  var VJ = window.msViaje, KIT = VJ && { precio: VJ.precio, transf: VJ.transf, url: VJ.url, img: VJ.img + 'kit.webp', pct: VJ.pct };
   var WA = 'https://wa.me/5493816155468?text=';
   var JK = '"Plus Jakarta Sans",Inter,sans-serif', N = 'html.msnuevo ', T = N + '.template-category ';
   var PIN = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2744%27 height=%2744%27 viewBox=%270 0 44 44%27 fill=%27none%27 stroke=%27%23fff%27 stroke-opacity=%27.11%27 stroke-width=%271.4%27%3E%3Cpath d=%27M11 5a5 5 0 0 1 5 5c0 4-5 8-5 8s-5-4-5-8a5 5 0 0 1 5-5zM33 27a5 5 0 0 1 5 5c0 4-5 8-5 8s-5-4-5-8a5 5 0 0 1 5-5z%27/%3E%3C/svg%3E")';
@@ -190,7 +190,7 @@
     ['¿Lo puedo compartir con mi familia?', 'Sí, lo podés compartir con hasta 5 personas desde la app.'],
     ['¿Y si no me sirve?', 'Tenés 30 días de garantía en toda la tienda. Y si te trabás al vincularlo, escribinos y lo hacemos juntos.']
   ];
-  function kitVivo() { return !(window.msBF === 0 || window.msBF === false) && (+window.msAhora || Date.now()) <= Date.parse(KIT.hasta); }
+  function kitVivo() { return !!KIT; }
   function categoria() {
     var g = d.querySelector('.js-product-table'), sec = d.querySelector('.category-body');
     if (!g || !sec || d.querySelector('.mspu-fq')) return;
@@ -202,7 +202,7 @@
       var a = d.createElement('a');
       if (kitVivo()) {
         a.className = 'mspu-kit'; a.href = KIT.url;
-        a.innerHTML = '<span class="im" style="background-image:url(' + KIT.img + ')"></span><span class="tx"><span class="et">Pack Navidad · 36% menos</span><span class="t">2 localizadores, 2 tarjetas y 2 Key Tag</span><span class="p">' + plata(KIT.precio * KIT.transf) + '</span><span class="s">por transferencia<br>' + plata(KIT.precio) + ' con tarjeta</span><span class="b">Ver el pack</span></span>';
+        a.innerHTML = '<span class="im" style="background-image:url(' + KIT.img + ')"></span><span class="tx"><span class="et">Kit Viaje · ' + KIT.pct + '% menos</span><span class="t">2 localizadores, 2 tarjetas y 2 Key Tag</span><span class="p">' + plata(KIT.precio * KIT.transf) + '</span><span class="s">por transferencia<br>' + plata(KIT.precio) + ' con tarjeta</span><span class="b">Ver el kit</span></span>';
       } else {
         a.className = 'mspu-kit ay'; a.href = WA + encodeURIComponent('Hola Matías y Franco! No sé cuál elegir'); a.target = '_blank'; a.rel = 'noopener';
         a.innerHTML = '<span class="tx"><span class="t">¿No sabés cuál te conviene?</span><span class="s">Contanos qué querés cuidar y te decimos.</span><span class="b">Escribinos por WhatsApp</span></span>';

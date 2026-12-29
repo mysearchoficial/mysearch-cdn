@@ -6,8 +6,7 @@
    - Menu en PC: texto al 70 %, hover y pagina actual en blanco con linea de 2 px; submenu en tarjeta blanca. Menu de celular con activo y toque claros.
    - Reemplaza a #msbt de bf-timer.js (que queda oculto por CSS).
    - Ficha desde 1024 px: galeria 58 % y columna de compra 42 %. Aviso de cookies en una linea.
-   Con una excepcion, se deshace todo y queda el encabezado del tema.
-   Para probar fechas: window.msAhora = <ms> antes del script. */
+   Con una excepcion, se deshace todo y queda el encabezado del tema. */
 !function () {
   if (!window.msNuevo) return;
   var d = document, H = d.documentElement;
@@ -15,9 +14,6 @@
   try {
 
   var AZ = '#13294b', LIMA = '#d6f367', R = '#E3262F';
-  var LOC = '/productos/localizador-mysearch/';
-  var DESDE = Date.parse('2027-01-01T00:00:00-03:00');
-  var ahora = +window.msAhora || Date.now();
 
   var HD = 'header.js-head-main';
   var NAV = HD + ' .nav-desktop-list';
@@ -131,8 +127,9 @@
   /* Barra de aviso */
   var path = location.pathname;
   function texto() {
-    if (ahora >= DESDE) return null;
-    return { href: LOC, html: '<span><b>Pack Navidad</b>&nbsp;·&nbsp;36% menos&nbsp;·&nbsp;<u>Regalalo</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
+    var V = window.msViaje;
+    if (!V) return null;
+    return { href: V.url, html: '<span><b>Kit Viaje</b>&nbsp;·&nbsp;' + V.pct + '% menos&nbsp;·&nbsp;<u>Ver qué trae</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>' };
   }
   var t = texto();
   var bar = null;
@@ -143,7 +140,7 @@
       bar.href = t.href;
       bar.addEventListener('click', function (e) {
         var p = d.getElementById('msp');
-        if (p && path.indexOf('/productos/localizador-mysearch') === 0) { e.preventDefault(); p.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        if (p && path.indexOf('/productos/localizador-mysearch') === 0) { e.preventDefault(); d.dispatchEvent(new CustomEvent('ms:kit')); }
       });
     }
     bar.innerHTML = t.html;

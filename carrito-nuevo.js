@@ -11,7 +11,7 @@
   var d = document, de = d.documentElement;
 
   var CFG = {
-    envio: 95000, cuotas: 145000, transf: 0.10, kitNombre: 'Kit Navidad',
+    envio: 95000, cuotas: 145000, transf: 0.10, kitNombre: 'Kit Viaje',
     ids: { L: 334471967, T: 375874883, P3: 383780051, KT: 383743858, K: 334472124, F: 375889757, C: 375890360, P: 334472039, G: 334472089,
       L2: 387590954, L3: 387590963, T2: 387590970, T3: 387590975, PN: 387590981 },
     // Qué trae cada pack (productos propios con su precio): cuenta como esas unidades para las sugerencias.
@@ -19,7 +19,7 @@
     slugs: { L: 'localizador-mysearch', T: 'tarjeta-localizadora-mysearch-1pxep', K: 'key-tag', F: 'funda-imantada-para-localizador-mysearch-1rekf',
       C: 'cargador-inalambrico-mysearch-83pei', P: 'collar-perro', G: 'collar-gato' },
     nombres: { L: 'Localizador MySearch', T: 'Tarjeta localizadora', KT: 'Tarjeta localizadora', K: 'Key Tag', F: 'Funda imantada', C: 'Cargador inalámbrico', P: 'Collar para perro', G: 'Collar para gato',
-      L2: 'Pack 2 localizadores', L3: 'Pack 3 localizadores', T2: 'Pack 2 tarjetas', T3: 'Pack 3 tarjetas', PN: 'Pack Navidad' },
+      L2: 'Pack 2 localizadores', L3: 'Pack 3 localizadores', T2: 'Pack 2 tarjetas', T3: 'Pack 3 tarjetas', PN: 'Kit Viaje' },
     razones: {
       F: 'Para el auto: se pega al metal.',
       K: 'Para colgarlo en tus llaves.',

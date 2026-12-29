@@ -20,7 +20,7 @@
       loc: { 2: { id: '387590954', precio: 89900 }, 3: { id: '387590963', precio: 111900 } },
       tarj: { 2: { id: '387590970', precio: 109900 }, 3: { id: '387590975', precio: 139900 } }
     },
-    kit: { hasta: '2026-12-31T23:59:59-03:00', id: '387590981', precio: 149800, locs: 2, tarjs: 2 },
+    kit: { id: '387590981', precio: 149800, locs: 2, tarjs: 2 },
     envio: 95000, cuotas: 145000,
     // Valores reales de la variante del Localizador y cómo se muestran.
     os: [['iOS', 'iPhone'], ['Android', 'Android']],
@@ -34,7 +34,7 @@
       { k: 'perro', en: 'loc tarj', ord: { loc: 3, tarj: 4 }, id: '334472039', url: '/productos/collar-perro/', nombre: 'Collar para perro', corto: 'collar', uso: 'mascota-perro', props: ['Color', 'Talle'], hoja: 3 },
       { k: 'gato', en: 'loc tarj', ord: { loc: 4, tarj: 5 }, id: '334472089', url: '/productos/collar-gato/', nombre: 'Collar para gato', corto: 'collar', uso: 'mascota-gato', props: ['Color'] },
       { k: 'tarjeta', en: 'loc', ord: { loc: 6 }, id: '375874883', url: '/productos/tarjeta-localizadora-mysearch-1pxep/', nombre: 'Tarjeta Localizadora', corto: 'tarjeta', uso: 'billetera', props: [] },
-      { k: 'cargador', en: 'tarj', ord: { tarj: 1 }, id: '375890360', url: '/productos/cargador-inalambrico-mysearch-83pei/', nombre: 'Cargador inalámbrico', corto: 'cargador', props: [], hoja: 2, respaldo: { lista: 23900, precio: 19900 } },
+      { k: 'cargador', en: 'loc tarj', ord: { loc: 0, tarj: 1 }, conKit: 'loc', id: '375890360', url: '/productos/cargador-inalambrico-mysearch-83pei/', nombre: 'Cargador inalámbrico', corto: 'cargador', props: [], hoja: 2, respaldo: { lista: 23900, precio: 19900 } },
       { k: 'loc1', en: 'tarj', ord: { tarj: 2 }, id: '334471967', url: '/productos/localizador-mysearch/', nombre: 'Localizador MySearch', corto: 'localizador', props: ['Celular'], os: true, hoja: 3 }
     ],
     img: {
@@ -44,7 +44,7 @@
       tarj: 'https://media.mysearchoficial.com/packs/tarj-1.webp',
       tarj2: 'https://media.mysearchoficial.com/packs/tarj-2.webp',
       tarj3: 'https://media.mysearchoficial.com/packs/tarj-3.webp',
-      kit: 'https://media.mysearchoficial.com/explica/navidad-v3-kit.webp',
+      kit: window.msViaje ? window.msViaje.img + 'kit.webp' : '',
       key: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/ms-th-keytag.jpg',
       app: { iOS: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-app-findmy.png', Android: 'https://d1a9qnv764bsoo.cloudfront.net/stores/007/481/104/rte/mysearch-app-findhub.png' }
     },
@@ -137,8 +137,7 @@
     }
     function guardarCache(k, v) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} }
 
-    var kitHasta = Date.parse(CFG.kit.hasta);
-    function kitVigente() { return window.msBF !== 0 && window.msBF !== false && Date.now() < kitHasta; }
+    function kitVigente() { return !!window.msViaje; }
     function plata(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function tr(n) { return Math.round(n * (1 - CFG.transf)); }
@@ -159,11 +158,11 @@
       pack('1', nombre(1), 1, U.precio, U.precio, CFG.img[esLoc ? 'loc' : 'tarj']),
       pack('2', nombre(2), 2, 2 * U.precio, PP[2].precio, CFG.img[esLoc ? 'loc2' : 'tarj2']),
       pack('3', nombre(3), 3, 3 * U.precio, PP[3].precio, CFG.img[esLoc ? 'loc3' : 'tarj3']),
-      pack('kit', esLoc ? '2 localizadores<br>+ 2 tarjetas<br>+ 2 Key Tag' : '2 tarjetas<br>+ 2 localizadores<br>+ 2 Key Tag', 0, KITB, CFG.kit.precio, CFG.img.kit)
+      pack('kit', 'Kit Viaje', 0, KITB, CFG.kit.precio, CFG.img.kit)
     ];
     function cinta(x) {
       var env = x.precio >= CFG.envio, cu = x.precio >= CFG.cuotas;
-      var izq = x.k === 'kit' ? 'PACK NAVIDAD' : x.k === '3' ? 'MÁS ELEGIDO' : '';
+      var izq = x.k === '3' ? 'MÁS ELEGIDO' : '';
       var der = env ? IC.camion + 'ENVÍO GRATIS' + (cu ? ' · 3 CUOTAS' : '') : '';
       return izq || der ? '<span>' + izq + '</span><span class="p-env">' + der + '</span>' : '';
     }
@@ -179,7 +178,9 @@
     function esCelu() {
       return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
-    var est = { k: kitVigente() ? 'kit' : '3', os: detectarOs(), osOk: esCelu(), mezcla: false, mix: [], accs: {}, mas: false, agregando: false, error: false };
+    // El kit viene marcado solo si se llega desde uno de sus enlaces (#kit).
+    var delKit = kitVigente() && location.hash === '#kit';
+    var est = { k: delKit ? 'kit' : '3', os: detectarOs(), osOk: esCelu(), mezcla: false, mix: [], accs: {}, mas: false, agregando: false, error: false };
     var ACC = {};
 
     function pk() { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].k === est.k) return PACKS[i]; return PACKS[0]; }
@@ -265,12 +266,14 @@
       });
       return out;
     }
+    // El kit ya trae Key Tag. Y en el Localizador el cargador va solo con el kit, por las tarjetas.
+    function cabe(c) { return est.k === 'kit' ? c.k !== 'keytag' : !(esLoc && c.conKit === 'loc'); }
     // Los cargados que tienen alguna variante con stock, en el orden de CFG.
     function accOfrecidos() {
       var r = [];
       lista().forEach(function (c) {
         var v = accVariante(c.k);
-        if (v) r.push({ clave: c.k, cfg: c, v: v, A: ACC[c.k] });
+        if (v && cabe(c)) r.push({ clave: c.k, cfg: c, v: v, A: ACC[c.k] });
       });
       return r;
     }
@@ -305,7 +308,7 @@
       return a.length === 1 ? ' + ' + a[0].cfg.corto + (u > 1 ? ' ×' + u : '') : a.length ? ' + ' + u + ' accesorios' : '';
     }
     function etiqueta() {
-      var k = est.k, x = k === 'kit' ? 'el pack' : nombre(+k);
+      var k = est.k, x = k === 'kit' ? 'el Kit Viaje' : nombre(+k);
       var o = osTexto();
       return 'Agregar ' + x + (o ? ' · ' + o : '') + textoAcc();
     }
@@ -647,7 +650,7 @@
     // ---------- pintar ----------
     function nombreBarra() {
       var k = est.k;
-      return k === 'kit' ? 'Pack Navidad' : nombre(+k);
+      return k === 'kit' ? 'Kit Viaje' : nombre(+k);
     }
     var ultimo = '', ultimoEl = '';
     function pintar() {
@@ -903,8 +906,7 @@
     // ---------- hoja "¿Le sumás algo?" (una vez por sesión, solo si no sumó ningún accesorio) ----------
     var hoja = null, hojaPrev = null;
     function hojaVista() {
-      // El Pack Navidad ya trae Key Tag: no se ofrece de nuevo.
-      return porOrden(accOfrecidos().filter(function (a) { return a.cfg.hoja && !(est.k === 'kit' && a.cfg.k === 'keytag'); })).slice(0, 3);
+      return porOrden(accOfrecidos().filter(function (a) { return a.cfg.hoja; })).slice(0, 3);
     }
     function pintarHoja() {
       if (!hoja) return;
@@ -934,7 +936,7 @@
       cerrarHoja(); agregarYa();
     }
     function resumenHoja() {
-      var k = est.k, x = k === 'kit' ? 'Pack Navidad' : nombre(+k), o = osTexto();
+      var k = est.k, x = k === 'kit' ? 'Kit Viaje' : nombre(+k), o = osTexto();
       return x + (o ? ' · ' + o : '');
     }
     function ofrecerHoja() {
@@ -1017,6 +1019,19 @@
       new IntersectionObserver(function (es) { if (root.parentNode) H.classList.toggle('msp-sel', es[es.length - 1].isIntersecting); }).observe(root);
     }
     window.addEventListener('resize', barra);
+    // ---------- llegada desde un enlace del kit ----------
+    function irAlKit(suave) {
+      var c = root.querySelector('.p-c.k');
+      if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 84), behavior: suave ? 'smooth' : 'auto' });
+    }
+    d.addEventListener('ms:kit', function () { elegir('kit'); irAlKit(!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)); });
+    var nv = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (delKit && !(nv && nv.type === 'back_forward')) {
+      // La página se sigue acomodando mientras carga: se corrige hasta que la persona toca algo.
+      var quieto = false;
+      ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, function () { quieto = true; }, { passive: true, once: true }); });
+      [0, 300, 800, 1500, 2500].forEach(function (t) { setTimeout(function () { if (!quieto) irAlKit(false); }, t); });
+    }
     d.addEventListener('click', function () { setTimeout(barra, 80); }, true);
 
     // ---------- stock del Localizador ----------
